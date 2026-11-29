@@ -1,0 +1,38 @@
+# ArtGames: beveiligings- en privacyheaders, eigen 404-pagina en caching.
+# Gebaseerd op https://specification.website/ (Security, Privacy, Performance).
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Privacy: andere sites (zoals de App Store) zien niet van welke pagina een bezoeker komt.
+  Header always set Referrer-Policy "same-origin"
+
+  # Alleen bestanden van artgames.nl zelf. Een script, lettertype of plaatje van een andere
+  # partij wordt door de browser geblokkeerd, zodat er nooit ongemerkt iets meekijkt.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+  # Geen camera, microfoon, locatie en dergelijke: de site gebruikt ze niet.
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(self), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+
+  # Caching: pagina's altijd controleren op een nieuwe versie; de uitspraak-mp3's hebben een
+  # vaste naam per tekst en veranderen nooit; opmaak, scripts en plaatjes een dag.
+  <FilesMatch "\.(html|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|png|jpg|jpeg|svg|ico|webp)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^[0-9a-f]{14}\.mp3$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

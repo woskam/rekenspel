@@ -40,3 +40,8 @@ Geen installatie of build process nodig.
 ## 📝 Notities
 
 - Test deployment pipeline
+## Metadata, headers en 404
+
+- Na `tools/build_engels.py` en `tools/build_leerkrachten.py`: draai `python3 tools/meta.py`. Dat vult op elke pagina beschrijving, canonical en Open Graph-tags aan.
+- `.htaccess` regelt de beveiligings- en privacyheaders (alleen eigen bestanden toegestaan, geen referrer naar andere sites), caching en de eigen `404.html`.
+- Geen cookies, analytics of bestanden van derden toevoegen: de privacypagina belooft dat er niets wordt verzameld, en de Content-Security-Policy blokkeert externe bestanden.
