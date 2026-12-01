@@ -8,7 +8,7 @@ for d, dirs, files in os.walk(ROOT):
     dirs[:] = sorted(x for x in dirs if x not in SKIP and not x.startswith("."))
     rel = os.path.relpath(d, ROOT).replace(os.sep, "/")
     for f in sorted(files):
-        if not f.endswith(".html") or f.startswith("_"): continue
+        if not f.endswith(".html") or f.startswith("_") or f == "404.html": continue
         path = ("/" if rel == "." else "/" + rel + "/") + ("" if f == "index.html" else f)
         urls.append(path)
 today = datetime.date.today().isoformat()
