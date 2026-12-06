@@ -17,6 +17,7 @@ IMAGE = SITE + "/app/img/icon.png"
 
 # Pagina's zonder eigen beschrijving
 BESCHRIJVING = {
+    "topografie/privacy.html": "Het privacybeleid van ArtGames Topografie: geen account, geen tracking en geen internet nodig. Voortgang en woonplaats blijven op je eigen apparaat.",
     "app/privacy.html": "Het privacybeleid van ArtGames: geen account, geen cookies, geen analytics en geen tracking. Voortgang blijft op je eigen apparaat.",
     "rekenspel/index.html": "Oefen de tafels boven de 10 met spelletjes: memory, meerkeuze, een snelheidsrace en tafels oefenen. Gratis in de browser.",
     "rekenspel/spel-tafels.html": "Oefen de tafels boven de 10 stap voor stap. Gratis rekenspel in de browser, zonder account.",
