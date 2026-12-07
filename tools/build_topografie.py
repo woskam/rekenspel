@@ -16,7 +16,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 APPDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/ArtGamesTopografie")
 RES = os.path.join(APPDIR, "App", "Resources")
 OUT = os.path.join(ROOT, "topografie")
-V = "2"
+V = "4"
 
 # groep-id in de app → (map op de site, titel, niveaus op de homepage, korte uitleg)
 GROEPEN = {
@@ -26,6 +26,7 @@ GROEPEN = {
     "groep7": ("groep7", "Groep 7", ["groep7"], "Europa: landen, hoofdsteden, zeeën, rivieren en bergen."),
     "groep8": ("groep8", "Groep 8", ["groep8"], "De wereld: werelddelen, oceanen, de evenaar, landen en steden."),
     "bonus": ("alle-landen", "Bonus", ["groep8", "brugklas"], "Alle landen van de wereld met hun hoofdstad, per werelddeel."),
+    "vlaggen": ("vlaggen", "Vlaggen", ["groep7", "groep8", "brugklas"], "Alle 197 vlaggen van de wereld: leer ze herkennen en plak ze op de kaart."),
 }
 
 def e(s): return html.escape(str(s), quote=True)
@@ -48,6 +49,7 @@ APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2
 def pagina(gid, map_, naam, titel, uitleg, n_plaatsen, n_etappes):
     kop = f"Topografie {naam.lower() if naam.startswith('Groep') else naam}"
     if gid == "bonus": kop = "Alle landen van de wereld"
+    if gid == "vlaggen": kop = "Vlaggen van de wereld"
     beschrijving = f"Gratis topografie oefenen voor {naam.lower() if naam.startswith('Groep') else 'iedereen'}: {uitleg} Op een kaart die vanzelf kleur krijgt, zonder account."
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -100,6 +102,8 @@ def main():
         k = json.load(open(os.path.join(RES, naam + ".json"), encoding="utf-8"))
         kb = schrijf(os.path.join(OUT, "data", f"kaart-{naam}.json"), r1(k))
         print(f"kaart {naam}: {kb} kB")
+    w = json.load(open(os.path.join(RES, "woonplaatsen.json"), encoding="utf-8"))
+    print(f"woonplaatsen: {schrijf(os.path.join(OUT, 'data', 'woonplaatsen.json'), r1(w))} kB")
     for g in groepen:
         if g["id"] not in GROEPEN: continue
         map_, naam, _, uitleg = GROEPEN[g["id"]]

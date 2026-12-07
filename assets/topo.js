@@ -169,9 +169,10 @@
   function heeftStempel(e) { return S().st.indexOf(GID + "/" + e.id) >= 0; }
   function geefStempel(e) { var s = S(); if (!heeftStempel(e)) { s.st.push(GID + "/" + e.id); bewaar(); } }
   function plaatsenIn(e) { var m = {}; G.plaatsen.forEach(function (p) { m[p.id] = p; }); return e.plaatsen.map(function (id) { return m[id]; }).filter(Boolean); }
-  function speelbaar(e) { return !e.spel; }
+  function speelbaar(e) { return true; }
   function etappeStap(e) {
     if (heeftStempel(e)) return "klaar";
+    if (e.spel) { var r = rondes(e); return r === 0 ? "leren" : r === 1 ? "oefenen" : "proef"; }
     if (e.herhaling) return "proef";
     var ps = plaatsenIn(e);
     if (ps.some(function (p) { return !B(p.id); })) return "leren";
@@ -181,6 +182,7 @@
   var STAPNR = { leren: 1, oefenen: 2, proef: 3, klaar: 3 }, STAPNAAM = { leren: "Leren", oefenen: "Oefenen", proef: "Meesterproef", klaar: "Klaar" };
   function voortgang(e) {
     if (heeftStempel(e)) return 1;
+    if (e.spel) return rondes(e) / 3;
     var ps = plaatsenIn(e); if (!ps.length) return 0;
     var som = ps.reduce(function (t, p) { var b = B(p.id); return t + (!b ? 0 : gekend(p.id) ? 1 : b.r >= 1 ? 0.6 : 0.25); }, 0);
     return Math.min(0.95, som / ps.length);
@@ -268,13 +270,15 @@
     // Slepen, knijpen en tikken met pointer events
     var wijzers = {}, start = null, bewogen = false, knijp = null;
     this.svg.addEventListener("pointerdown", function (ev) {
-      self.svg.setPointerCapture(ev.pointerId);
+      try { self.svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (self.o.spoor) { self.trekt = true; self.o.spoor.start(self.naarKaart(ev.clientX, ev.clientY)); return; }
       wijzers[ev.pointerId] = [ev.clientX, ev.clientY];
       var ids = Object.keys(wijzers);
       if (ids.length === 1) { start = { x: ev.clientX, y: ev.clientY, pan: self.pan.slice() }; bewogen = false; }
       if (ids.length === 2) { var a = wijzers[ids[0]], b = wijzers[ids[1]]; knijp = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: self.zoom }; bewogen = true; }
     });
     this.svg.addEventListener("pointermove", function (ev) {
+      if (self.trekt) { self.o.spoor.beweeg(self.naarKaart(ev.clientX, ev.clientY)); return; }
       if (!wijzers[ev.pointerId]) return;
       wijzers[ev.pointerId] = [ev.clientX, ev.clientY];
       var ids = Object.keys(wijzers);
@@ -290,6 +294,7 @@
       }
     });
     function los(ev) {
+      if (self.trekt) { self.trekt = false; self.o.spoor.einde(); return; }
       var was = wijzers[ev.pointerId]; delete wijzers[ev.pointerId];
       if (Object.keys(wijzers).length < 2) knijp = null;
       if (!was) return;
@@ -643,18 +648,569 @@
     return '<div class="stempel"><span>' + e.icoon + "</span><b>" + esc(e.titel) + "</b></div>";
   }
 
+  // ================================================================ stap 2: meer spellen
+
+  /** Afstand van een tik tot een plaats; 0 = raak. Een punt telt als raak binnen `marge`. */
+  function afstandTot(p, q, marge) {
+    var v = vlakVan(p); if (v) return vlakAfstand(v, q);
+    if (p.vorm) return vormAfstand(p.vorm, q);
+    var a = punt(p); return a ? Math.max(0, Math.hypot(a[0] - q[0], a[1] - q[1]) - marge) : Infinity;
+  }
+  /** Het vak om het grootste stuk van een land (zonder verre eilanden). */
+  function hoofdVak(v) {
+    var g = v.buiten.reduce(function (a, r) { return !a || opp(r) > opp(a) ? r : a; }, null);
+    return g ? vak([g]) : v.bbox;
+  }
+  function samen(vakken, rand) {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    vakken.forEach(function (b) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[0] + b[2]); y1 = Math.max(y1, b[1] + b[3]); });
+    rand = rand || 0;
+    return [x0 - rand, y0 - rand, x1 - x0 + 2 * rand, y1 - y0 + 2 * rand];
+  }
+  function stempelKlaar(e, gehaald, regel) { return gehaald ? stempel(e) + "<h2>Meesterproef gehaald!</h2>" : '<div class="ts-groot">💪</div><h2>Bijna!</h2><p>' + esc(regel) + "</p>"; }
+  function eindKnoppen(gehaald) {
+    return gehaald ? '<button type="button" class="ts-knop geel" data-a="sluit">Verder →</button>'
+      : '<button type="button" class="ts-knop geel" data-a="opnieuw">Nog een keer</button><button type="button" class="ts-link" data-a="sluit">Terug naar de kaart</button>';
+  }
+  function resultaatAG(e, goed, totaal) { if (window.AG && AG.resultaat) AG.resultaat({ deel: e.titel, procent: Math.round(100 * goed / Math.max(totaal, 1)), tekst: goed + " van de " + totaal + " goed" }); }
+
+  /** Een zwevend stuk dat met de vinger of muis mee beweegt. */
+  function sleep(ev, maak, los) {
+    ev.preventDefault();
+    var zweef = maak(); zweef.classList.add("ts-zweef"); document.body.appendChild(zweef);
+    function zet(e) { zweef.style.left = e.clientX + "px"; zweef.style.top = (e.clientY - 34) + "px"; }
+    zet(ev);
+    function beweeg(e) { zet(e); }
+    function stop(e) {
+      window.removeEventListener("pointermove", beweeg); window.removeEventListener("pointerup", stop); window.removeEventListener("pointercancel", stop);
+      zweef.remove(); los(e.type === "pointercancel" ? null : { x: e.clientX, y: e.clientY - 34 });
+    }
+    window.addEventListener("pointermove", beweeg); window.addEventListener("pointerup", stop); window.addEventListener("pointercancel", stop);
+  }
+
+  // ---------------------------------------------------------------- plakken (Lichten aan, Waddeneilanden, vlaggen)
+  function plakSpel(e) {
+    var ps = plaatsenIn(e), k = kaartVan(ps[0]), nl = k.naam === "nederland";
+    var lichten = e.proef === "lichten", vlaggen = e.proef === "vlaggen";
+    var geplakt = {}, fouten = 0, foutBij = {}, klaar = false, mis = "", avond = false;
+    var stapel = schud(ps);
+    var s = openScherm(), view = null;
+    // Wat in beeld is: de eilanden van dichtbij, op Europa en de wereld de landen van de etappe.
+    var kader = null;
+    if (e.proef === "volgorde") { var b = samen(ps.map(plaatsVak).filter(Boolean)); kader = [b[0] - b[2] * 0.08, b[1] - b[3] * 0.4, b[2] * 1.16, b[3] * 2.2]; }
+    else if (!nl) {
+      var vakken = ps.map(function (p) { var v = vlakVan(p); if (v) { var h = hoofdVak(v); return h[2] > 300 ? null : h; } var a = punt(p); return a ? [a[0], a[1], 0, 0] : null; }).filter(Boolean);
+      kader = samen(vakken, 20);
+    }
+    function etiket(p, groot) {
+      if (p.vlag) return '<span class="ts-vlag' + (groot ? " groot" : "") + '" data-id="' + esc(p.id) + '" aria-label="Vlag van ' + esc(p.naam) + '">' + p.vlag + "</span>";
+      return '<span class="ts-etiket' + (p.provincie ? " lamp" : "") + '" data-id="' + esc(p.id) + '">' + (p.provincie ? "💡 " : "") + esc(p.naam) + "</span>";
+    }
+    function teken() {
+      if (!s.querySelector(".ts-kaart")) {
+        s.innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-titel"><b>' + (lichten ? "Lichten aan" : esc(e.titel)) +
+          '</b><small>🏅 Meesterproef</small></div><b class="ts-teller"></b></div><div class="ts-kaart"></div><div class="ts-melding" hidden></div><div class="ts-bak"></div>';
+        view = new KaartView(s.querySelector(".ts-kaart"), { kaart: k, kader: kader,
+          sets: function () {
+            var x = { gekend: {}, bezig: {}, lichten: {}, opgetild: {} };
+            ps.forEach(function (p) { if (p.vlak) x.bezig[p.vlak] = 1; if (geplakt[p.id]) { if (p.vlak) x.gekend[p.vlak] = 1; if (p.provincie) x.lichten[p.provincie] = 1; } });
+            return x;
+          },
+          html: function (vw) {
+            return ps.filter(function (p) { return geplakt[p.id]; }).map(function (p) {
+              var a = anker(p); if (!a) return ""; var sch = vw.naarScherm(a);
+              return '<span class="tk-plak" style="left:' + sch[0] + "px;top:" + (sch[1] + (p.provincie ? 18 : 0)) + 'px">' + (p.vlag ? '<span class="ts-vlag">' + p.vlag + "</span>" : esc(p.naam)) + "</span>";
+            }).join("");
+          } });
+        view.knoppen.hidden = true;
+      }
+      s.querySelector(".ts-teller").textContent = Object.keys(geplakt).length + "/" + ps.length;
+      var m = s.querySelector(".ts-melding"); m.hidden = !mis; m.textContent = mis;
+      s.querySelector(".ts-kaart").classList.toggle("avond", avond);
+      var bak = s.querySelector(".ts-bak");
+      if (klaar) {
+        var gehaald = fouten <= 2;
+        bak.innerHTML = '<div class="ts-plakeind">' + (gehaald ? stempel(e) : "") + "<b>" + (gehaald ? (lichten ? "Alle lichten zijn aan!" : "Meesterproef gehaald!") : "Bijna! Hoogstens 2 keer mis voor de stempel") + "</b>" +
+          (e.proef === "volgorde" ? "<p>Van west naar oost: <b>T</b>V <b>T</b>afel <b>O</b>p <b>S</b>choot → Texel, Vlieland, Terschelling, Ameland, Schiermonnikoog</p>" : "") +
+          '<div class="ts-rij">' + (gehaald ? "" : '<button type="button" class="ts-knop wit" data-a="opnieuw">Opnieuw</button>') + '<button type="button" class="ts-knop geel" data-a="sluit">' + (gehaald ? "Verder →" : "Stoppen") + "</button></div></div>";
+      } else {
+        bak.innerHTML = '<p class="ts-hint">' + (lichten ? "Sleep elke naam naar de goede plek. Hoofdsteden worden lampjes!" : vlaggen ? "Sleep elke vlag naar het goede land." : "Sleep elke naam naar het goede eiland.") +
+          '</p><div class="ts-etiketten">' + stapel.filter(function (p) { return !geplakt[p.id]; }).map(function (p) { return etiket(p); }).join("") + "</div>";
+      }
+      laterTekenen(function () { view.teken(); });
+    }
+    function laatLos(p, pos) {
+      if (!pos) return;
+      var r = view.box.getBoundingClientRect();
+      if (pos.x < r.left || pos.x > r.right || pos.y < r.top || pos.y > r.bottom) return; // terug in het bakje
+      var q = view.naarKaart(pos.x, pos.y), sch = view.beeld()[4];
+      var marge = nl ? 45 : 16 / sch, raak = nl ? 18 : 8 / sch;
+      var d = afstandTot(p, q, marge);
+      var dichtste = Math.min.apply(null, ps.filter(function (x) { return klasse(x.soort) === klasse(p.soort); }).map(function (x) { return afstandTot(x, q, marge); }));
+      if (d <= raak && d <= dichtste) {
+        registreer(p, !foutBij[p.id]); geplakt[p.id] = 1; mis = "";
+        if (Object.keys(geplakt).length === ps.length) einde();
+      } else {
+        fouten++; if (!foutBij[p.id]) { foutBij[p.id] = 1; registreer(p, false); }
+        var daar = ps.filter(function (x) { return x.id !== p.id && afstandTot(x, q, marge) === 0; })[0];
+        mis = daar ? "Daar ligt " + daar.naam + ". Probeer nog eens!" : "Net mis. Probeer nog eens!";
+        setTimeout(function () { if (mis) { mis = ""; if (s.parentNode) teken(); } }, 2200);
+      }
+      teken();
+    }
+    function einde() {
+      klaar = true;
+      if (fouten <= 2) geefStempel(e);
+      resultaatAG(e, ps.length - Object.keys(foutBij).length, ps.length);
+      if (lichten) { setTimeout(function () { avond = true; if (s.parentNode) teken(); }, 400); setTimeout(function () { avond = false; if (s.parentNode) teken(); }, 3400); }
+    }
+    s.addEventListener("pointerdown", function (ev) {
+      var t = ev.target.closest(".ts-bak [data-id]"); if (!t || klaar) return;
+      var p = ps.filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
+      t.classList.add("weg");
+      sleep(ev, function () { var d = el("div", "", etiket(p, true)); return d.firstChild; }, function (pos) { t.classList.remove("weg"); laatLos(p, pos); });
+    });
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a");
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (a === "opnieuw") { sluitScherm(); plakSpel(e); }
+    });
+    kies(e); teken();
+  }
+
+  // ---------------------------------------------------------------- puzzel (Nederland of Europa)
+  function puzzel(e) {
+    var k = groepKaart(), europa = k.naam === "europa";
+    var buiten = { isl: 1, rus: 1, tur: 1, cyp: 1 }, vooraf = {};
+    var kader = null;
+    if (europa) {
+      k.provincies.forEach(function (v) { if (buiten[v.id] || Math.max(v.bbox[2], v.bbox[3]) < 15) vooraf[v.id] = 1; });
+      var b = samen(k.provincies.filter(function (v) { return !buiten[v.id]; }).map(hoofdVak));
+      kader = [b[0] - b[2] * 0.03, b[1] - b[3] * 0.03, b[2] * 1.06, b[3] * 1.06];
+    }
+    var maxFout = europa ? 5 : 3;
+    var volgorde = schud(k.provincies.filter(function (v) { return !vooraf[v.id]; })), geplaatst = {}, fouten = 0, foutBij = {}, begin = Date.now(), klaarNa = null;
+    Object.keys(vooraf).forEach(function (id) { geplaatst[id] = 1; });
+    var s = openScherm(), view = null;
+    function plaatsVan(v) { return G.plaatsen.filter(function (p) { return p.vlak === v.id; })[0]; }
+    function huidig() { return volgorde.filter(function (v) { return !geplaatst[v.id]; })[0]; }
+    function stukSvg(v, breed, hoog) {
+      var b = v.bbox, sch = Math.min(breed / b[2], hoog / b[3]);
+      return '<svg width="' + b[2] * sch + '" height="' + b[3] * sch + '" viewBox="' + b.join(" ") + '" style="overflow:visible"><path d="' + v.d + '" fill-rule="evenodd" fill="' + donker(kleurVan(v), 0.72) + '" transform="translate(0 ' + 6 / sch + ')"/><path d="' + v.d +
+        '" fill-rule="evenodd" fill="' + kleurVan(v) + '" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+    }
+    function teken() {
+      var gedaan = volgorde.length - volgorde.filter(function (v) { return !geplaatst[v.id]; }).length;
+      if (!s.querySelector(".ts-kaart")) {
+        s.innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-titel"><b>' + (europa ? "Puzzel Europa" : "Puzzel Nederland") +
+          '</b></div><b class="ts-teller"></b></div><div class="ts-kaart"></div><div class="ts-bak puzzelbak"></div>';
+        view = new KaartView(s.querySelector(".ts-kaart"), { kaart: k, kader: kader,
+          sets: function () { return { gekend: geplaatst, bezig: {}, lichten: geplaatst, opgetild: {} }; },
+          overlay: function () { return k.provincies.filter(function (v) { return !geplaatst[v.id]; }).map(function (v) { return '<path d="' + v.d + '" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>'; }).join(""); } });
+        view.knoppen.hidden = true;
+      }
+      s.querySelector(".ts-teller").textContent = gedaan + "/" + volgorde.length;
+      var bak = s.querySelector(".ts-bak"), v = huidig();
+      if (klaarNa != null) {
+        var ok = !e || fouten <= maxFout;
+        bak.innerHTML = '<div class="ts-plakeind">' + (e && ok ? stempel(e) : "") + "<b>" + (ok ? "Puzzel klaar! 🧩" : "Bijna! Hoogstens " + maxFout + " keer mis voor de stempel") + "</b><p>In " + Math.floor(klaarNa / 60) + ":" + ("0" + (klaarNa % 60)).slice(-2) + " · " +
+          (fouten ? fouten + " keer mis" : "zonder foutjes") + '</p><div class="ts-rij"><button type="button" class="ts-knop wit" data-a="opnieuw">Nog een keer</button><button type="button" class="ts-knop geel" data-a="sluit">Terug naar de kaart</button></div></div>';
+      } else if (v) {
+        bak.innerHTML = '<p class="ts-hint">Sleep ' + esc((plaatsVan(v) || v).naam) + ' naar de goede plek</p><div class="ts-stuk" data-stuk="' + v.id + '">' + stukSvg(v, 260, 100) + "</div>";
+      }
+      laterTekenen(function () { view.teken(); });
+    }
+    s.addEventListener("pointerdown", function (ev) {
+      var t = ev.target.closest("[data-stuk]"); if (!t) return;
+      var v = k.byId[t.getAttribute("data-stuk")], sch = view.beeld()[4];
+      var w = v.bbox[2] * sch, h = v.bbox[3] * sch;
+      t.style.visibility = "hidden";
+      sleep(ev, function () { var d = el("div", "ts-stuk-zweef", stukSvg(v, w, h)); d.style.width = w + "px"; d.style.height = h + "px"; return d; }, function (pos) {
+        t.style.visibility = "";
+        if (!pos) return;
+        var r = view.box.getBoundingClientRect(), doel = view.naarScherm([v.bbox[0] + v.bbox[2] / 2, v.bbox[1] + v.bbox[3] / 2]);
+        var dist = Math.hypot(pos.x - (r.left + doel[0]), pos.y - (r.top + doel[1]));
+        var p = plaatsVan(v);
+        if (dist < 38) {
+          geplaatst[v.id] = 1; if (p) registreer(p, !foutBij[v.id]);
+          if (!huidig()) {
+            klaarNa = Math.round((Date.now() - begin) / 1000);
+            if (e && fouten <= maxFout) geefStempel(e);
+            if (e) resultaatAG(e, volgorde.length - Object.keys(foutBij).length, volgorde.length);
+          }
+        } else {
+          fouten++; if (!foutBij[v.id]) { foutBij[v.id] = 1; if (p) registreer(p, false); }
+          t.classList.remove("schud"); void t.offsetWidth; t.classList.add("schud");
+        }
+        teken();
+      });
+    });
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a");
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (a === "opnieuw") { sluitScherm(); puzzel(e); }
+    });
+    if (e) kies(e);
+    teken();
+  }
+  /** Het stuk vasthouden: het centrum van het stuk volgt de vinger. */
+  // (de zwevende puzzelstukken worden in topo.css gecentreerd op de vinger)
+
+  // ---------------------------------------------------------------- rivieren natrekken
+  function rivierSpel(e) {
+    var vragen = schud(plaatsenIn(e)), i = 0, spoor = [], uitkomst = null, fouten = 0;
+    var s = openScherm(), view = null, k = KAARTEN.nederland;
+    function isRivier() { return vragen[i] && vragen[i].soort === "rivier"; }
+    function monsters(vorm) {
+      var uit = [], kd = k.kader;
+      (vorm.lijnen || []).forEach(function (l) {
+        for (var j = 1; j < l.length; j++) {
+          var a = l[j - 1], b = l[j], n = Math.max(1, Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8));
+          for (var t = 0; t < n; t++) {
+            var q = [a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n];
+            if (q[0] >= kd[0] && q[0] <= kd[0] + kd[2] && q[1] >= kd[1] && q[1] <= kd[1] + kd[3] && !k.buurlanden.some(function (v) { return inRingen(q, v.rings); })) uit.push(q);
+          }
+        }
+      });
+      return uit;
+    }
+    function score(vorm) {
+      if (spoor.length < 5) return false;
+      var m = monsters(vorm); if (!m.length) return false;
+      var gedekt = m.filter(function (q) { return spoor.some(function (p) { return Math.hypot(p[0] - q[0], p[1] - q[1]) <= 32; }); }).length;
+      var op = spoor.filter(function (p) { return vormAfstand(vorm, p) <= 12; }).length;
+      return gedekt / m.length >= 0.5 && op / spoor.length >= 0.7;
+    }
+    function teken() {
+      var v = vragen[i];
+      if (!v) {
+        if (view) view.ro.disconnect();
+        var gehaald = fouten <= 2; if (gehaald) geefStempel(e);
+        resultaatAG(e, vragen.length - fouten, vragen.length);
+        s.innerHTML = '<div class="ts-eind">' + stempelKlaar(e, gehaald, "Voor de stempel mag je hoogstens 2 foutjes maken. Probeer het nog eens!") + "<p>" + (vragen.length - fouten) + " van de " + vragen.length + " goed</p>" + eindKnoppen(gehaald) + "</div>";
+        return;
+      }
+      if (!s.querySelector(".ts-kaart")) {
+        s.innerHTML = '<div class="ts-a"></div><div class="ts-kaart groot"></div><div class="ts-onder"></div>';
+        view = new KaartView(s.querySelector(".ts-kaart"), { kaart: k, sets: function () { var x = {}; k.provincies.forEach(function (p) { x[p.id] = 1; }); return { gekend: {}, bezig: x, lichten: {}, opgetild: {} }; },
+          spoor: {
+            start: function (q) { if (uitkomst) return; spoor = [q]; view.teken(); },
+            beweeg: function (q) { if (uitkomst) return; if (isRivier()) spoor.push(q); else spoor = [q]; view.teken(); },
+            einde: function () { if (!uitkomst && spoor.length) beoordeel(); }
+          },
+          overlay: function (vw) {
+            var w = vragen[i], m = "";
+            if (uitkomst && w) m += aanwijzing(w, vw, uitkomst.goed ? "#3FA7D6" : K.geel);
+            if (spoor.length > 1) m += '<path d="M' + spoor.map(function (q) { return q[0] + " " + q[1]; }).join("L") + '" fill="none" stroke="' + K.inkt + '" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+            return m;
+          } });
+        view.knoppen.hidden = true;
+      }
+      s.querySelector(".ts-a").innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-bar"><span style="width:' + Math.max(4, 100 * i / vragen.length) + '%"></span></div><b>🏅 ' + (i + 1) + "/" + vragen.length + "</b></div>" +
+        '<div class="ts-vraagkaart"><div><small>' + (v.soort === "rivier" ? "Trek met je vinger de rivier" : "Tik in " + (v.soort === "zee" ? "de zee" : "het meer")) + "</small><b>" + esc(v.naam) + "</b></div><span style=\"font-size:2rem\">" + (v.soort === "rivier" ? "〰️" : "💧") + "</span></div>";
+      s.querySelector(".ts-onder").innerHTML = !uitkomst ? '<p class="ts-hint">' + (isRivier() ? "Begin waar de rivier Nederland in komt en volg hem" : "Tik in het water") + "</p>"
+        : '<div class="ts-paneel ' + (uitkomst.goed ? "goed" : "fout") + '"><div><b>' + (uitkomst.goed ? (isRivier() ? "Het water stroomt! 🌊" : "Goed zo!") : "Net niet") + "</b><span>" + (uitkomst.goed ? "Dat is " + esc(v.naam) + "." : esc(v.naam) + " licht nu op.") +
+          '</span></div><button type="button" data-a="volgende">' + (i + 1 < vragen.length ? "Volgende" : "Klaar") + "</button></div>";
+      laterTekenen(function () { view.teken(); });
+    }
+    function beoordeel() {
+      var v = vragen[i], goed = isRivier() ? score(v.vorm) : vormAfstand(v.vorm, spoor[spoor.length - 1]) === 0;
+      if (!goed) fouten++;
+      registreer(v, goed); uitkomst = { goed: goed }; teken();
+    }
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a");
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (a === "volgende") { spoor = []; uitkomst = null; i++; teken(); }
+      if (a === "opnieuw") { sluitScherm(); rivierSpel(e); }
+    });
+    kies(e); teken();
+  }
+
+  // ---------------------------------------------------------------- kaartlezen (groep 3/4)
+  var DORP = [
+    ["huis", "het huis", "🏠", "⌂", "#C98B5B"], ["school", "de school", "🏫", "📖", "#3F7FD6"], ["kerk", "de kerk", "⛪", "🔔", "#8E6CC8"],
+    ["ziekenhuis", "het ziekenhuis", "🏥", "✚", "#E0565B"], ["winkel", "de winkel", "🏪", "🛒", "#F08A3C"], ["station", "het station", "🚉", "🚆", "#E8B100"],
+    ["bos", "het bos", "🌳", "🌲", "#3E9B4F"], ["speeltuin", "de speeltuin", "🛝", "🤸", "#EC6FA8"], ["vijver", "de vijver", "🦆", "💧", "#2BA8D8"],
+    ["brandweer", "de brandweer", "🚒", "🔥", "#D9472B"], ["politie", "de politie", "🚓", "🛡️", "#284B8C"], ["restaurant", "het restaurant", "🍽️", "🍴", "#9C6B3E"],
+    ["zwembad", "het zwembad", "🏊", "🏊", "#23B5B5"], ["voetbalveld", "het voetbalveld", "⚽", "⚽", "#4FAF5A"], ["haven", "de haven", "⛵", "⚓", "#1F6FA8"],
+    ["parkeren", "de parkeerplaats", "🅿️", "P", "#2E6FD0"]
+  ].map(function (d) { return { id: d[0], naam: d[1], emoji: d[2], teken: d[3], kleur: d[4], kaal: d[1].replace(/^(de|het) /, "").replace(/^./, function (c) { return c.toUpperCase(); }) }; });
+  var KANT = {
+    links: { dx: -1, dy: 0, woord: "links", knop: "Links", pijl: "←" }, rechts: { dx: 1, dy: 0, woord: "rechts", knop: "Rechts", pijl: "→" },
+    boven: { dx: 0, dy: -1, woord: "boven", knop: "Boven", pijl: "↑" }, onder: { dx: 0, dy: 1, woord: "onder", knop: "Onder", pijl: "↓" },
+    noord: { dx: 0, dy: -1, woord: "noorden", knop: "Noord", pijl: "↑" }, oost: { dx: 1, dy: 0, woord: "oosten", knop: "Oost", pijl: "→" },
+    zuid: { dx: 0, dy: 1, woord: "zuiden", knop: "Zuid", pijl: "↓" }, west: { dx: -1, dy: 0, woord: "westen", knop: "West", pijl: "←" }
+  };
+  var WINDROOS = [KANT.noord, KANT.oost, KANT.zuid, KANT.west];
+  function rondes(e) { return (S().rondes || {})[GID + "/" + e.id] || 0; }
+  function rondeKlaar(e, stap, goed, totaal) {
+    var st = S(); st.rondes = st.rondes || {}; var key = GID + "/" + e.id;
+    st.rondes[key] = Math.max(st.rondes[key] || 0, Math.min(stap, 2)); bewaar();
+    if (stap === 3 && totaal - goed <= (e.spel === "woonplaats" ? 1 : 2)) geefStempel(e);
+    resultaatAG(e, goed, totaal);
+  }
+  function dorpRonde(spel, stap) {
+    var ind = schud(DORP), aantal = stap === 1 ? 6 : stap === 2 ? 8 : 10, vragen = [], n = 0;
+    function plek(d) { var i = ind.indexOf(d); return [i % 4, Math.floor(i / 4)]; }
+    function op(x, y) { return x >= 0 && x < 4 && y >= 0 && y < 4 ? ind[y * 4 + x] : null; }
+    function kies1(a) { return a[Math.floor(Math.random() * a.length)]; }
+    while (vragen.length < aantal && n++ < 500) {
+      var v = null, van = kies1(ind), p = plek(van);
+      if (spel === "links-rechts" || (spel === "windroos" && (stap === 1 || Math.random() < 0.5))) {
+        var kanten = spel === "windroos" ? WINDROOS : stap === 1 ? [KANT.links, KANT.rechts] : [KANT.links, KANT.rechts, KANT.links, KANT.rechts, KANT.boven, KANT.onder];
+        var kk = kies1(kanten), ant = op(p[0] + kk.dx, p[1] + kk.dy);
+        if (ant) v = { type: "naast", van: van, kant: kk, antwoord: ant };
+      } else if (spel === "windroos") {
+        var kw = kies1(WINDROOS), st = 1 + Math.floor(Math.random() * 3), naar = op(p[0] + kw.dx * st, p[1] + kw.dy * st);
+        if (naar) v = { type: "kant", van: van, naar: naar, kant: kw };
+      } else {
+        var d = kies1(DORP);
+        v = Math.random() < 0.5 ? { type: "tik", van: d } : { type: "teken", van: d, keuzes: schud([d].concat(schud(DORP.filter(function (x) { return x !== d; })).slice(0, 2))) };
+      }
+      if (v && !vragen.some(function (w) { return w.type === v.type && w.van === v.van && w.kant === v.kant; }) && (!vragen.length || vragen[vragen.length - 1].van !== v.van)) vragen.push(v);
+    }
+    return { indeling: ind, vragen: vragen };
+  }
+  function vraagTekst(v) {
+    if (v.type === "naast") return /^(links|rechts)$/.test(v.kant.woord) ? "Tik op wat " + v.kant.woord + " van " + v.van.naam + " staat." : /^(boven|onder)$/.test(v.kant.woord) ? "Tik op wat " + v.kant.woord + " " + v.van.naam + " staat." : "Tik op wat ten " + v.kant.woord + " van " + v.van.naam + " ligt.";
+    if (v.type === "kant") return "Je loopt van " + v.van.naam + " naar " + v.naar.naam + ". Welke kant ga je op?";
+    if (v.type === "tik") return "Tik op " + v.van.naam + ".";
+    return "Wat betekent dit teken?";
+  }
+  function juist(v) { return v.type === "naast" ? v.antwoord.id : v.type === "kant" ? v.kant.woord : v.van.id; }
+  function tekenVak(d, klein) { return '<span class="dorp-teken' + (klein ? " klein" : "") + '" style="background:' + d.kleur + '">' + d.teken + "</span>"; }
+  function windroos(groot) { return '<span class="windroos' + (groot ? " groot" : "") + '" aria-label="Windroos: noord is boven"><i>▲</i><b class="n">N</b><b class="o">O</b><b class="z">Z</b><b class="w">W</b></span>'; }
+
+  function kaartlezen(e, stap) {
+    var spel = e.spel, leren = stap === 1, legenda = spel === "legenda";
+    var r = dorpRonde(spel, stap), i = 0, gekozen = null, goedAantal = 0;
+    var s = openScherm();
+    function uitleg(v, goed) {
+      if (v.type === "naast") { var w = v.kant.woord; return v.antwoord.kaal + " ligt " + (/^(links|rechts)$/.test(w) ? w + " van " + v.van.naam : /^(boven|onder)$/.test(w) ? w + " " + v.van.naam : "ten " + w + " van " + v.van.naam) + "."; }
+      if (v.type === "kant") return "Je gaat naar het " + v.kant.woord + ".";
+      if (v.type === "tik") return goed ? "Dit is het teken voor " + v.van.naam + "." : "Dit is " + v.van.naam + ". Kijk in de legenda.";
+      return "Dit teken betekent: " + v.van.naam + ".";
+    }
+    function teken() {
+      var v = r.vragen[i];
+      if (!v) {
+        rondeKlaar(e, stap, goedAantal, r.vragen.length);
+        var gehaald = stap === 3 && r.vragen.length - goedAantal <= 2;
+        s.innerHTML = '<div class="ts-eind">' + (stap === 3 ? stempelKlaar(e, gehaald, "Voor de stempel mag je hoogstens 2 foutjes maken. Probeer het nog eens!") : '<div class="ts-groot">' + (goedAantal === r.vragen.length ? "🏆" : "⭐") + "</div>") +
+          "<p>" + goedAantal + " van de " + r.vragen.length + " goed</p>" + (stap === 3 ? eindKnoppen(gehaald) : '<button type="button" class="ts-knop geel" data-a="sluit">Verder →</button>') + "</div>";
+        return;
+      }
+      var tikbaar = v.type === "naast" || v.type === "tik", j = juist(v);
+      var vakjes = r.indeling.map(function (d, n) {
+        var c = "";
+        if (gekozen) { if (d.id === j) c = " goed"; else if (d.id === gekozen) c = " fout"; }
+        else if ((v.type === "naast" && d === v.van) || (v.type === "kant" && (d === v.van || d === v.naar))) c = " doel";
+        var pijl = leren && !gekozen && v.type === "naast" && d === v.van ? '<i class="pijl p-' + v.kant.dx + "_" + v.kant.dy + '">' + v.kant.pijl + "</i>" : "";
+        return '<button type="button" class="dorp-vak' + c + '" data-id="' + d.id + '"' + (gekozen || !tikbaar ? " disabled" : "") + ">" +
+          (legenda ? tekenVak(d) : '<span class="emo">' + d.emoji + "</span>") + (leren && !legenda ? "<small>" + d.kaal + "</small>" : "") + pijl + "</button>";
+      }).join("");
+      var onder;
+      if (gekozen) {
+        var goed = gekozen === j;
+        onder = '<div class="ts-paneel ' + (goed ? "goed" : "fout") + '"><div><b>' + (goed ? "Goed zo!" : "Net niet") + "</b><span>" + esc(uitleg(v, goed)) + '</span></div><button type="button" data-a="volgende">' + (i + 1 < r.vragen.length ? "Volgende" : "Klaar") + "</button></div>";
+      } else if (v.type === "kant") {
+        onder = '<div class="ts-knoppen">' + WINDROOS.map(function (k) { return '<button type="button" class="ts-keuze mid" data-kant="' + k.woord + '">' + k.pijl + "<br>" + k.knop + "</button>"; }).join("") + "</div>";
+      } else if (v.type === "teken") {
+        onder = '<div class="ts-knoppen">' + v.keuzes.map(function (d) { return '<button type="button" class="ts-keuze mid" data-id="' + d.id + '">' + d.kaal + "</button>"; }).join("") + "</div>";
+      } else {
+        onder = '<p class="ts-hint">' + (spel === "windroos" ? windroos(leren) + " Noord is boven · Nooit Op Zondag Wassen" : spel === "links-rechts" ? (leren ? "Volg de gele pijl" : "Kijk naar het gele vakje") : leren ? "Zoek het teken in de legenda" : "Kijk in de legenda") + "</p>";
+      }
+      var zoek = legenda && leren && v.type === "tik" ? v.van.id : null;
+      s.innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-bar"><span style="width:' + Math.max(4, 100 * i / r.vragen.length) + '%"></span></div><b>' + (stap === 3 ? "🏅 " : e.icoon + " ") + (leren ? "Leren" : (i + 1) + "/" + r.vragen.length) + "</b></div>" +
+        '<div class="ts-vraagkaart">' + (v.type === "teken" ? tekenVak(v.van) : "") + "<div><b class=\"klein\">" + esc(vraagTekst(v)) + "</b></div>" + (stem ? '<button type="button" class="ts-spk" data-a="spreek" aria-label="Lees de vraag voor">🔊</button>' : "") + "</div>" +
+        '<div class="dorp">' + vakjes + "</div>" +
+        (legenda ? '<div class="legenda' + (v.type === "teken" && !gekozen ? " dicht" : "") + '"><b>Legenda</b><div>' + DORP.map(function (d) { return '<span class="' + (zoek === d.id ? "zoek" : "") + '">' + tekenVak(d, true) + d.kaal + "</span>"; }).join("") + "</div></div>" : "") +
+        '<div class="ts-onder">' + onder + "</div>";
+    }
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a"), v = r.vragen[i];
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (a === "spreek") return zeg(vraagTekst(v));
+      if (a === "opnieuw") { sluitScherm(); return kaartlezen(e, stap); }
+      if (a === "volgende") { gekozen = null; i++; teken(); if (r.vragen[i]) zeg(vraagTekst(r.vragen[i])); return; }
+      var id = t.getAttribute("data-id") || t.getAttribute("data-kant"); if (!id || gekozen) return;
+      gekozen = id; var goed = id === juist(v); if (goed) goedAantal++;
+      zeg(goed ? "Goed zo!" : uitleg(v, false)); teken();
+    });
+    kies(e); teken(); setTimeout(function () { if (r.vragen[0]) zeg(vraagTekst(r.vragen[0])); }, 400);
+  }
+
+  // ---------------------------------------------------------------- mijn woonplaats (groep 3/4)
+  var WOONPLAATSEN = null;
+  function woonplaats(e, stap) {
+    var s = openScherm(), view = null, vragen = [], i = 0, antwoord = null, tik = null, goedAantal = 0, k = KAARTEN.nederland;
+    function plaats() { var id = S().woonplaats; return (WOONPLAATSEN || []).filter(function (w) { return w.id === id; })[0]; }
+    function provNaam(id) { return (k.byId[id] || {}).naam || id; }
+    function kiezer() {
+      if (view) { view.ro.disconnect(); view = null; }
+      s.innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Terug">✕</button></div><div class="kiezer"><div class="ts-groot">🏠</div><h2>Waar woon jij?</h2><p>Staat je dorp er niet bij? Kies een plaats in de buurt. Dit blijft alleen in deze browser.</p>' +
+        '<input type="search" placeholder="Zoek je woonplaats" aria-label="Zoek je woonplaats" autocomplete="off"><div class="kiezer-lijst"></div></div>';
+      var inp = s.querySelector("input"), lijst = s.querySelector(".kiezer-lijst");
+      function vul() {
+        var z = inp.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        lijst.innerHTML = WOONPLAATSEN.filter(function (w) { return !z || w.naam.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").indexOf(z) >= 0; }).slice(0, 80)
+          .map(function (w) { return '<button type="button" data-w="' + w.id + '"><b>' + esc(w.naam) + "</b><small>" + esc(provNaam(w.provincie)) + "</small></button>"; }).join("");
+      }
+      inp.addEventListener("input", vul); vul(); inp.focus();
+    }
+    function kant(w) {
+      var b = vak([].concat.apply([], k.provincies.map(function (v) { return v.rings; }))), fy = (w.y - b[1]) / b[3], fx = (w.x - b[0]) / b[2];
+      if (fy < 0.38) return { keuzes: ["noorden", "zuiden"], goed: "noorden" };
+      if (fy > 0.62) return { keuzes: ["noorden", "zuiden"], goed: "zuiden" };
+      if (fx < 0.4) return { keuzes: ["westen", "oosten"], goed: "westen" };
+      if (fx > 0.6) return { keuzes: ["westen", "oosten"], goed: "oosten" };
+      return null;
+    }
+    function start() {
+      var w = plaats(); if (!w) return kiezer();
+      function prov() { return { type: "provincie", keuzes: schud([w.provincie].concat(schud(k.provincies.map(function (v) { return v.id; }).filter(function (id) { return id !== w.provincie && PROV[id]; })).slice(0, 2))) }; }
+      var kk = kant(w);
+      vragen = [{ type: "aanwijzen" }, prov()];
+      if (kk) vragen.push({ type: "kant", keuzes: kk.keuzes, goed: kk.goed });
+      vragen.push({ type: "aanwijzen" });
+      if (stap >= 2) vragen.push(prov());
+      if (stap === 3 && kk) vragen.push({ type: "kant", keuzes: kk.keuzes, goed: kk.goed });
+      i = 0; antwoord = null; tik = null; goedAantal = 0;
+      if (view) { view.ro.disconnect(); view = null; }
+      s.innerHTML = '<div class="ts-a"></div><div class="ts-kaart groot"></div><div class="ts-onder"></div>';
+      view = new KaartView(s.querySelector(".ts-kaart"), { kaart: k,
+        sets: function () { var x = {}; k.provincies.forEach(function (v) { if (PROV[v.id]) x[v.id] = 1; }); var g = {}; if (antwoord) g[w.provincie] = 1; return { gekend: g, bezig: x, lichten: {}, opgetild: g }; },
+        opTik: function (q) { if (!antwoord && vragen[i] && vragen[i].type === "aanwijzen") { tik = q; beantwoord(Math.hypot(q[0] - w.x, q[1] - w.y) <= 75); } },
+        overlay: function (vw) { var m = ""; if (tik && antwoord) m += '<circle cx="' + tik[0] + '" cy="' + tik[1] + '" r="' + 5 * vw.eenheid() + '" fill="' + K.inkt + '" fill-opacity=".5"/>'; if (antwoord || (stap === 1 && vragen[i] && vragen[i].type === "aanwijzen")) m += ping([w.x, w.y], vw.eenheid(), "#fff"); return m; },
+        html: function (vw) { return antwoord || (stap === 1 && vragen[i] && vragen[i].type === "aanwijzen") ? label(vw, [w.x, w.y], "🏠 " + w.naam, -30) : ""; } });
+      teken(); zeg(tekst(vragen[0], w));
+    }
+    function tekst(v, w) { return v.type === "aanwijzen" ? "Waar ligt " + w.naam + "? Tik op de kaart." : v.type === "provincie" ? "In welke provincie ligt " + w.naam + "?" : "Ligt " + w.naam + " in het " + v.keuzes[0] + " of in het " + v.keuzes[1] + " van Nederland?"; }
+    function uitleg(v, w) { return v.type === "aanwijzen" ? "Hier ligt " + w.naam + "." : v.type === "provincie" ? w.naam + " ligt in " + provNaam(w.provincie) + "." : w.naam + " ligt in het " + v.goed + " van Nederland."; }
+    function teken() {
+      var w = plaats(), v = vragen[i];
+      if (!v) {
+        if (view) view.ro.disconnect();
+        rondeKlaar(e, stap, goedAantal, vragen.length);
+        var gehaald = stap === 3 && vragen.length - goedAantal <= 1;
+        s.innerHTML = '<div class="ts-eind">' + (stap === 3 ? stempelKlaar(e, gehaald, "Voor de stempel mag je hoogstens 1 foutje maken. Probeer het nog eens!") : '<div class="ts-groot">🏠</div>') + "<p>" + goedAantal + " van de " + vragen.length + " goed</p>" +
+          (stap === 3 ? eindKnoppen(gehaald) : '<button type="button" class="ts-knop geel" data-a="sluit">Verder →</button>') + "</div>";
+        return;
+      }
+      s.querySelector(".ts-a").innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-bar"><span style="width:' + Math.max(4, 100 * i / vragen.length) + '%"></span></div><button type="button" class="ts-klein" data-a="ander">Andere plaats</button></div>' +
+        '<div class="ts-vraagkaart"><span style="font-size:2rem">🏠</span><div><b class="klein">' + esc(tekst(v, w)) + "</b></div>" + (stem ? '<button type="button" class="ts-spk" data-a="spreek" aria-label="Lees de vraag voor">🔊</button>' : "") + "</div>";
+      var onder;
+      if (antwoord) onder = '<div class="ts-paneel ' + (antwoord.goed ? "goed" : "fout") + '"><div><b>' + (antwoord.goed ? "Goed zo!" : "Net niet") + "</b><span>" + esc(uitleg(v, w)) + '</span></div><button type="button" data-a="volgende">' + (i + 1 < vragen.length ? "Volgende" : "Klaar") + "</button></div>";
+      else if (v.type === "aanwijzen") onder = '<p class="ts-hint">' + (stap === 1 ? "Tik op het huisje" : "Tik waar jij woont") + "</p>";
+      else if (v.type === "provincie") onder = '<div class="ts-knoppen">' + v.keuzes.map(function (id) { return '<button type="button" class="ts-keuze mid" data-k="' + id + '">' + esc(provNaam(id)) + "</button>"; }).join("") + "</div>";
+      else onder = '<div class="ts-knoppen">' + v.keuzes.map(function (kk) { return '<button type="button" class="ts-keuze mid" data-k="' + kk + '">Het ' + kk + "</button>"; }).join("") + "</div>";
+      s.querySelector(".ts-onder").innerHTML = onder;
+      laterTekenen(function () { view.teken(); });
+    }
+    function beantwoord(goed) {
+      var w = plaats(), v = vragen[i];
+      antwoord = { goed: goed }; if (goed) goedAantal++;
+      zeg((goed ? "Goed zo! " : "") + uitleg(v, w)); teken();
+    }
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a");
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (t.getAttribute("data-w")) { S().woonplaats = t.getAttribute("data-w"); bewaar(); return start(); }
+      if (a === "ander") return kiezer();
+      if (a === "spreek") return zeg(tekst(vragen[i], plaats()));
+      if (a === "opnieuw") { sluitScherm(); return woonplaats(e, stap); }
+      if (a === "volgende") { antwoord = null; tik = null; i++; teken(); if (vragen[i]) zeg(tekst(vragen[i], plaats())); return; }
+      var kz = t.getAttribute("data-k"); if (!kz || antwoord) return;
+      var v = vragen[i], w = plaats();
+      beantwoord(v.type === "provincie" ? kz === w.provincie : kz === v.goed);
+    });
+    kies(e);
+    if (WOONPLAATSEN) start();
+    else json("/topografie/data/woonplaatsen.json?v=1").then(function (d) { WOONPLAATSEN = d; start(); });
+  }
+
+  // ---------------------------------------------------------------- vlaggen
+  function vlagSpel(e, modus) {
+    var leren = modus === "leren";
+    var vragen = e ? (leren ? schud(plaatsenIn(e)) : modus === "proef" ? proefvragen(e) : oefenvragen(e)) : vrijVragen();
+    var i = 0, gekozen = null, fout = {}, goedAantal = 0, erbij = 0, nuGekend = 0, keuzes = [];
+    var s = openScherm(), view = null;
+    function maak(v) {
+      var pool = (e ? schud(plaatsenIn(e)) : []).concat(schud(G.plaatsen)), uit = [];
+      pool.forEach(function (p) { if (uit.length < (leren ? 2 : 3) && p.id !== v.id && p.vlag !== v.vlag && uit.indexOf(p) < 0) uit.push(p); });
+      return schud(uit.concat([v]));
+    }
+    function teken() {
+      var v = vragen[i];
+      if (!v) {
+        if (view) view.ro.disconnect();
+        var gehaald = modus === "proef" && vragen.length - goedAantal <= 2;
+        if (gehaald) geefStempel(e);
+        if (e) resultaatAG(e, goedAantal, vragen.length);
+        s.innerHTML = '<div class="ts-eind">' + (modus === "proef" ? stempelKlaar(e, gehaald, "Voor de stempel mag je hoogstens 2 foutjes maken. Probeer het nog eens!") : '<div class="ts-groot">' + (goedAantal === vragen.length ? "🏆" : "⭐") + "</div>") +
+          "<p>" + goedAantal + " van de " + vragen.length + " goed</p>" + (erbij || nuGekend ? '<div class="ts-erbij">' + (erbij ? "⭐ +" + erbij + " erbij vandaag<br>" : "") + (nuGekend ? "💡 " + nuGekend + " ken je nu helemaal" : "") + "</div>" : "") +
+          (modus === "proef" ? eindKnoppen(gehaald) : '<button type="button" class="ts-knop geel" data-a="opnieuw">Nog een ronde</button><button type="button" class="ts-link" data-a="sluit">Terug naar de kaart</button>') + "</div>";
+        return;
+      }
+      if (!keuzes.length) keuzes = maak(v);
+      if (!s.querySelector(".ts-kaart")) { s.innerHTML = '<div class="ts-a"></div><div class="ts-kaart vlagkaart"></div><div class="ts-b"></div>'; view = null; }
+      s.querySelector(".ts-a").innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-bar"><span style="width:' + Math.max(4, 100 * i / vragen.length) + '%"></span></div><b>' + (modus === "proef" ? "🏅 " : "") + (leren ? "Leren" : (i + 1) + "/" + vragen.length) + "</b></div>" +
+        (leren ? '<div class="ts-vlagvraag"><span class="ts-vlag reus">' + v.vlag + "</span><b>Van welk land is deze vlag?</b></div>"
+          : '<div class="ts-vraagkaart"><div><small>Welke vlag hoort bij</small><b>' + esc(v.naam) + "</b></div>" + (stem ? '<button type="button" class="ts-spk" data-a="spreek" aria-label="Lees de vraag voor">🔊</button>' : "") + "</div>");
+      s.querySelector(".ts-b").innerHTML = (leren
+        ? '<div class="ts-keuzes">' + keuzes.map(function (k) { var c = !gekozen ? "" : k.id === v.id ? " goed" : k.id === gekozen ? " fout" : " grijs"; return '<button type="button" class="ts-keuze' + c + '" data-id="' + esc(k.id) + '"' + (gekozen ? " disabled" : "") + ">" + esc(k.naam) + "</button>"; }).join("") + "</div>"
+        : '<div class="ts-vlagkeuzes">' + keuzes.map(function (k) { var c = !gekozen ? "" : k.id === v.id ? " goed" : k.id === gekozen ? " fout" : " grijs"; return '<button type="button" class="ts-vlagknop' + c + '" data-id="' + esc(k.id) + '"' + (gekozen ? " disabled" : "") + ' aria-label="' + (gekozen ? "Vlag van " + esc(k.naam) : "Vlag") + '"><span class="ts-vlag">' + k.vlag + "</span>" + (gekozen ? "<small>" + esc(k.naam) + "</small>" : "") + "</button>"; }).join("") + "</div>") +
+        (gekozen ? '<button type="button" class="ts-knop wit" data-a="volgende">' + (i + 1 < vragen.length ? "Volgende" : "Klaar") + "</button>" : "");
+      var nieuw = !view || String(view.o.kader) !== String(v.beeld);
+      if (nieuw) {
+        if (view) { view.ro.disconnect(); s.querySelector(".ts-kaart").innerHTML = ""; }
+        view = new KaartView(s.querySelector(".ts-kaart"), { kaart: kaartVan(v), kader: v.beeld, sets: function () { var x = kaartSets(); x.lichten = {}; x.opgetild = {}; return x; },
+          overlay: function (vw) { var w = vragen[i]; return w && (!leren || gekozen) ? aanwijzing(w, vw, gekozen === w.id ? K.groen : K.geel) : ""; } });
+      }
+      // Een klein land halen we dichterbij (bij leren pas na het antwoord, anders verklapt het niets maar helpt het wel)
+      laterTekenen(function () { if (!gekozen) { var f = focusVoor(v, view); if (f) view.focus(f[0], f[1]); else view.heel(); } else view.teken(); });
+    }
+    s.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t) return;
+      var a = t.getAttribute("data-a");
+      if (t.classList.contains("ts-x") || a === "sluit") return sluitScherm();
+      if (a === "spreek") return zeg("Welke vlag hoort bij " + vragen[i].naam + "?");
+      if (a === "opnieuw") { sluitScherm(); return vlagSpel(e, modus); }
+      if (a === "volgende") { gekozen = null; keuzes = []; i++; return teken(); }
+      var id = t.getAttribute("data-id"); if (!id || gekozen) return;
+      var v = vragen[i], goed = id === v.id; gekozen = id;
+      if (leren) { herkend(v, goed); if (!goed && !fout[v.id]) { fout[v.id] = 1; vragen.push(v); } if (goed && !fout[v.id]) goedAantal++; }
+      else { var nooit = !((B(v.id) || {}).g); if (registreer(v, goed)) nuGekend++; if (goed && nooit) erbij++; if (goed) goedAantal++; }
+      zeg(v.naam); teken();
+    });
+    if (e) kies(e);
+    teken();
+  }
+
   // ---------------------------------------------------------------- de groepspagina
   var thuisView = null, caribisch = false, verkenLabel = null;
   function groepKaart() {
     var p = G.plaatsen.filter(function (x) { return x.kaart !== "caribisch"; })[0];
     return KAARTEN[(p && p.kaart) || "nederland"];
   }
-  function startEtappe(e) {
-    var st = etappeStap(e);
-    if (st === "leren") watIsDit(e);
-    else if (st === "oefenen") waarLigt(oefenvragen(e), { etappe: e });
-    else waarLigt(proefvragen(e), { etappe: e, proef: true });
+  function speel(e, st) {
+    kies(e);
+    if (e.spel) { var n = st === "leren" ? 1 : st === "oefenen" ? 2 : 3; return e.spel === "woonplaats" ? woonplaats(e, n) : kaartlezen(e, n); }
+    if (e.proef === "vlaggen") { if (st === "leren") return vlagSpel(e, "leren"); if (st === "oefenen") return vlagSpel(e, "oefenen"); return e.herhaling ? vlagSpel(e, "proef") : plakSpel(e); }
+    if (st === "leren") return watIsDit(e);
+    if (st === "oefenen") return waarLigt(oefenvragen(e), { etappe: e });
+    if (e.proef === "lichten" || e.proef === "volgorde") return plakSpel(e);
+    if (e.proef === "puzzel") return puzzel(e);
+    if (e.proef === "rivier") return rivierSpel(e);
+    return waarLigt(proefvragen(e), { etappe: e, proef: true });
   }
+  function startEtappe(e) { speel(e, etappeStap(e)); }
   function tekenThuis() {
     if (!G) return;
     var ps = G.plaatsen, totaal = ps.length;
@@ -667,10 +1223,13 @@
       (vol ? '<button type="button" class="th-verder" data-e="' + vol.id + '"><span class="ico">' + vol.icoon + "</span><span><b>Verder: " + esc(vol.titel) + "</b><small>" +
         (vol.herhaling ? "Meesterproef" : "Stap " + STAPNR[etappeStap(vol)] + " van 3 · " + STAPNAAM[etappeStap(vol)]) + "</small></span><span>▶</span></button>"
         : '<div class="th-klaar">🏆 <b>Alle stempels gehaald!</b> Speel vrij om je kaart te laten branden.</div>') +
-      '<div class="th-reiskop"><h2>Jouw reis</h2><button type="button" class="th-vrij" data-a="vrij">🎮 Vrij spelen</button></div><div class="th-reis">' +
+      '<div class="th-reiskop"><h2>Jouw reis</h2><span>' + ((G.etappes || []).some(function (e) { return e.proef === "puzzel"; }) ? '<button type="button" class="th-vrij" data-a="puzzel">🧩 Puzzel</button> ' : "") +
+      '<button type="button" class="th-vrij" data-a="vrij">' + (GID === "vlaggen" ? "🏳️ Vlaggen oefenen" : "🎮 Vrij spelen") + '</button></span></div><div class="th-reis">' +
       (G.etappes || []).map(function (e) {
-        if (!speelbaar(e)) return '<div class="th-blok soon"><span class="ico">' + e.icoon + "</span><b>" + esc(e.titel) + '</b><small>📱 In de app</small></div>';
-        var klaar = heeftStempel(e), pl = plaatsenIn(e), goed = pl.filter(function (p) { return gekend(p.id) || ((B(p.id) || {}).r || 0) >= 1; }).length;
+        var klaar = heeftStempel(e), pl = plaatsenIn(e);
+        if (e.spel) return '<button type="button" class="th-blok' + (vol && vol.id === e.id ? " huidig" : "") + '" data-kies="' + e.id + '"><span class="ico">' + e.icoon + (klaar ? '<i class="seal">✓</i>' : "") + "</span><b>" + esc(e.titel) +
+          "</b><small>" + (klaar ? "Stempel ✓" : "Stap " + STAPNR[etappeStap(e)] + " van 3") + '</small><span class="th-bar klein"><b style="width:' + Math.max(4, 100 * voortgang(e)) + "%;" + (klaar ? "background:#7BD389" : "") + '"></b></span></button>';
+        var goed = pl.filter(function (p) { return gekend(p.id) || ((B(p.id) || {}).r || 0) >= 1; }).length;
         return '<button type="button" class="th-blok' + (vol && vol.id === e.id ? " huidig" : "") + '" data-kies="' + e.id + '"><span class="ico">' + e.icoon + (klaar ? '<i class="seal">✓</i>' : "") + "</span><b>" + esc(e.titel) +
           "</b><small>" + (klaar ? "Stempel ✓" : goed + "/" + pl.length + " goed") + '</small><span class="th-bar klein"><b style="width:' + Math.max(4, 100 * voortgang(e)) + "%;" + (klaar ? "background:#7BD389" : "") + '"></b></span></button>';
       }).join("") + "</div>";
@@ -680,7 +1239,7 @@
     var houder = root.querySelector(".th-kaart");
     if (thuisView) thuisView.ro.disconnect();
     thuisView = new KaartView(houder, {
-      kaart: k, namen: true, sets: kaartSets,
+      kaart: k, namen: true, sets: function () { var x = kaartSets(); if (GID === "vlaggen") x.lichten = {}; return x; },
       opTik: function (q) { verken(k, q); },
       overlay: function (vw) {
         var u = vw.eenheid();
@@ -688,7 +1247,16 @@
           var g = stapVan(p.id) === 2; return '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (g ? 4.5 : 3.5) * u + '" fill="' + (g ? K.geel : "#fff") + '" stroke="' + (g ? "#fff" : "rgba(23,51,73,.35)") + '" stroke-width="' + (g ? 2 : 1.2) + '" vector-effect="non-scaling-stroke"/>';
         }).join("");
       },
-      html: function (vw) { return verkenLabel && verkenLabel.k === k ? label(vw, verkenLabel.q, verkenLabel.t, -26) : ""; }
+      html: function (vw) {
+        var h = "";
+        if (GID === "vlaggen") h += ps.filter(function (p) { return stapVan(p.id) && kaartVan(p) === k; }).map(function (p) {
+          var a = anker(p); if (!a) return ""; var sch = vw.naarScherm(a);
+          return '<span class="tk-vlagje' + (stapVan(p.id) === 2 ? " kent" : "") + '" style="left:' + sch[0] + "px;top:" + sch[1] + 'px">' + p.vlag + "</span>";
+        }).join("");
+        var w = S().woonplaats && WOONPLAATSEN && k.naam === "nederland" ? WOONPLAATSEN.filter(function (x) { return x.id === S().woonplaats; })[0] : null;
+        if (w) { var sw = vw.naarScherm([w.x, w.y]); h += '<span class="tk-huis" style="left:' + sw[0] + "px;top:" + sw[1] + 'px">🏠</span>'; }
+        return h + (verkenLabel && verkenLabel.k === k ? label(vw, verkenLabel.q, verkenLabel.t, -26) : "");
+      }
     });
     if (heeftCarib) {
       var t = el("button", "th-carib", caribisch ? "🇳🇱 Europees Nederland" : "🏝️ Caribisch Nederland"); t.type = "button";
@@ -712,21 +1280,23 @@
   root.addEventListener("click", function (ev) {
     var t = ev.target.closest("button"); if (!t || !G) return;
     if (t.getAttribute("data-a") === "dagelijks") return waarLigt(dagelijkseVragen(), { dagelijks: true });
-    if (t.getAttribute("data-a") === "vrij") return waarLigt(vrijVragen(), {});
+    if (t.getAttribute("data-a") === "vrij") return GID === "vlaggen" ? vlagSpel(null, "oefenen") : waarLigt(vrijVragen(), {});
+    if (t.getAttribute("data-a") === "puzzel") return puzzel(null);
     var id = t.getAttribute("data-e"); if (id) return startEtappe(G.etappes.filter(function (e) { return e.id === id; })[0]);
     id = t.getAttribute("data-kies"); if (id) return kiesMenu(G.etappes.filter(function (e) { return e.id === id; })[0]);
   });
   function kiesMenu(e) {
     var s = openScherm(); s.classList.add("ts-menu");
     s.innerHTML = '<div class="ts-menukaart"><div class="ts-groot">' + e.icoon + "</div><h2>" + esc(e.titel) + "</h2>" +
-      (e.herhaling ? "" : '<button type="button" class="ts-knop wit" data-a="leren">📖 Leren: wat is dit?</button><button type="button" class="ts-knop wit" data-a="oefenen">📍 Oefenen: waar ligt…?</button>') +
+      (e.herhaling ? "" : '<button type="button" class="ts-knop wit" data-a="leren">📖 ' + (e.proef === "vlaggen" ? "Leren: welk land?" : e.spel ? "Leren" : "Leren: wat is dit?") +
+        '</button><button type="button" class="ts-knop wit" data-a="oefenen">📍 ' + (e.proef === "vlaggen" ? "Oefenen: welke vlag?" : e.spel ? "Oefenen" : "Oefenen: waar ligt…?") + "</button>") +
       '<button type="button" class="ts-knop geel" data-a="proef">' + (heeftStempel(e) ? "🏅 Meesterproef nog een keer" : "🏅 Meesterproef") + '</button><button type="button" class="ts-link" data-a="sluit">Annuleren</button></div>';
     s.addEventListener("click", function (ev) {
       if (ev.target === s) return sluitScherm();
       var t = ev.target.closest("button"); if (!t) return;
       var a = t.getAttribute("data-a"); if (a === "sluit") return sluitScherm();
-      kies(e); sluitScherm();
-      if (a === "leren") watIsDit(e); else if (a === "oefenen") waarLigt(oefenvragen(e), { etappe: e }); else if (a === "proef") waarLigt(proefvragen(e), { etappe: e, proef: true });
+      sluitScherm();
+      speel(e, a === "leren" ? "leren" : a === "oefenen" ? "oefenen" : "proef");
     });
   }
 
@@ -739,6 +1309,7 @@
   }).then(function () {
     if (window.AG && AG.spel) AG.spel({ id: "topo-" + GID, titel: TITEL, vak: "topografie" });
     tekenThuis();
+    if (S().woonplaats && !WOONPLAATSEN) json("/topografie/data/woonplaatsen.json?v=1").then(function (d) { WOONPLAATSEN = d; tekenThuis(); });
   }).catch(function () {
     var l = document.getElementById("topo-laden"); if (l) l.textContent = "De kaart kon niet worden geladen. Probeer de pagina opnieuw te laden.";
   });
