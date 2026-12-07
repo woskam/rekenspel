@@ -25,6 +25,11 @@
 
   // ---------------------------------------------------------------- hulp
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  // Vlaggen als plaatje (flag-icons, MIT): vlag-emoji zie je op Windows alleen als twee letters.
+  function vlagImg(p) {
+    var c = Array.from(p.vlag || "").map(function (ch) { var n = ch.codePointAt(0) - 0x1F1E6; return n >= 0 && n < 26 ? String.fromCharCode(97 + n) : ""; }).join("");
+    return c.length === 2 ? '<img src="/topografie/img/vlag/' + c + '.svg" alt="" draggable="false">' : (p.vlag || "🏳️");
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function schud(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function dag(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -703,7 +708,7 @@
       kader = samen(vakken, 20);
     }
     function etiket(p, groot) {
-      if (p.vlag) return '<span class="ts-vlag' + (groot ? " groot" : "") + '" data-id="' + esc(p.id) + '" aria-label="Vlag van ' + esc(p.naam) + '">' + p.vlag + "</span>";
+      if (p.vlag) return '<span class="ts-vlag' + (groot ? " groot" : "") + '" data-id="' + esc(p.id) + '" aria-label="Vlag van ' + esc(p.naam) + '">' + vlagImg(p) + "</span>";
       return '<span class="ts-etiket' + (p.provincie ? " lamp" : "") + '" data-id="' + esc(p.id) + '">' + (p.provincie ? "💡 " : "") + esc(p.naam) + "</span>";
     }
     function teken() {
@@ -719,7 +724,7 @@
           html: function (vw) {
             return ps.filter(function (p) { return geplakt[p.id]; }).map(function (p) {
               var a = anker(p); if (!a) return ""; var sch = vw.naarScherm(a);
-              return '<span class="tk-plak" style="left:' + sch[0] + "px;top:" + (sch[1] + (p.provincie ? 18 : 0)) + 'px">' + (p.vlag ? '<span class="ts-vlag">' + p.vlag + "</span>" : esc(p.naam)) + "</span>";
+              return '<span class="tk-plak" style="left:' + sch[0] + "px;top:" + (sch[1] + (p.provincie ? 18 : 0)) + 'px">' + (p.vlag ? '<span class="ts-vlag">' + vlagImg(p) + "</span>" : esc(p.naam)) + "</span>";
             }).join("");
           } });
         view.knoppen.hidden = true;
@@ -1161,11 +1166,11 @@
       if (!keuzes.length) keuzes = maak(v);
       if (!s.querySelector(".ts-kaart")) { s.innerHTML = '<div class="ts-a"></div><div class="ts-kaart vlagkaart"></div><div class="ts-b"></div>'; view = null; }
       s.querySelector(".ts-a").innerHTML = '<div class="ts-balk"><button type="button" class="ts-x" aria-label="Stoppen">✕</button><div class="ts-bar"><span style="width:' + Math.max(4, 100 * i / vragen.length) + '%"></span></div><b>' + (modus === "proef" ? "🏅 " : "") + (leren ? "Leren" : (i + 1) + "/" + vragen.length) + "</b></div>" +
-        (leren ? '<div class="ts-vlagvraag"><span class="ts-vlag reus">' + v.vlag + "</span><b>Van welk land is deze vlag?</b></div>"
+        (leren ? '<div class="ts-vlagvraag"><span class="ts-vlag reus">' + vlagImg(v) + "</span><b>Van welk land is deze vlag?</b></div>"
           : '<div class="ts-vraagkaart"><div><small>Welke vlag hoort bij</small><b>' + esc(v.naam) + "</b></div>" + (stem ? '<button type="button" class="ts-spk" data-a="spreek" aria-label="Lees de vraag voor">🔊</button>' : "") + "</div>");
       s.querySelector(".ts-b").innerHTML = (leren
         ? '<div class="ts-keuzes">' + keuzes.map(function (k) { var c = !gekozen ? "" : k.id === v.id ? " goed" : k.id === gekozen ? " fout" : " grijs"; return '<button type="button" class="ts-keuze' + c + '" data-id="' + esc(k.id) + '"' + (gekozen ? " disabled" : "") + ">" + esc(k.naam) + "</button>"; }).join("") + "</div>"
-        : '<div class="ts-vlagkeuzes">' + keuzes.map(function (k) { var c = !gekozen ? "" : k.id === v.id ? " goed" : k.id === gekozen ? " fout" : " grijs"; return '<button type="button" class="ts-vlagknop' + c + '" data-id="' + esc(k.id) + '"' + (gekozen ? " disabled" : "") + ' aria-label="' + (gekozen ? "Vlag van " + esc(k.naam) : "Vlag") + '"><span class="ts-vlag">' + k.vlag + "</span>" + (gekozen ? "<small>" + esc(k.naam) + "</small>" : "") + "</button>"; }).join("") + "</div>") +
+        : '<div class="ts-vlagkeuzes">' + keuzes.map(function (k) { var c = !gekozen ? "" : k.id === v.id ? " goed" : k.id === gekozen ? " fout" : " grijs"; return '<button type="button" class="ts-vlagknop' + c + '" data-id="' + esc(k.id) + '"' + (gekozen ? " disabled" : "") + ' aria-label="' + (gekozen ? "Vlag van " + esc(k.naam) : "Vlag") + '"><span class="ts-vlag">' + vlagImg(k) + "</span>" + (gekozen ? "<small>" + esc(k.naam) + "</small>" : "") + "</button>"; }).join("") + "</div>") +
         (gekozen ? '<button type="button" class="ts-knop wit" data-a="volgende">' + (i + 1 < vragen.length ? "Volgende" : "Klaar") + "</button>" : "");
       var nieuw = !view || String(view.o.kader) !== String(v.beeld);
       if (nieuw) {
@@ -1251,7 +1256,7 @@
         var h = "";
         if (GID === "vlaggen") h += ps.filter(function (p) { return stapVan(p.id) && kaartVan(p) === k; }).map(function (p) {
           var a = anker(p); if (!a) return ""; var sch = vw.naarScherm(a);
-          return '<span class="tk-vlagje' + (stapVan(p.id) === 2 ? " kent" : "") + '" style="left:' + sch[0] + "px;top:" + sch[1] + 'px">' + p.vlag + "</span>";
+          return '<span class="tk-vlagje' + (stapVan(p.id) === 2 ? " kent" : "") + '" style="left:' + sch[0] + "px;top:" + sch[1] + 'px">' + vlagImg(p) + "</span>";
         }).join("");
         var w = S().woonplaats && WOONPLAATSEN && k.naam === "nederland" ? WOONPLAATSEN.filter(function (x) { return x.id === S().woonplaats; })[0] : null;
         if (w) { var sw = vw.naarScherm([w.x, w.y]); h += '<span class="tk-huis" style="left:' + sw[0] + "px;top:" + sw[1] + 'px">🏠</span>'; }
