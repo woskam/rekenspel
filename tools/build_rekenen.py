@@ -10,16 +10,18 @@ Draai daarna tools/meta.py en tools/sitemap.py.
 import html, os
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-V = "1"
+V = "2"
 
 # groep → (titel, korte uitleg, onderwerpen, klaar?)
 GROEPEN = {
-    "groep3": ("Groep 3", "Tellen en rekenen tot 20, de klok en geld.", [], False),
+    "groep3": ("Groep 3", "Tellen, splitsen en plus en min tot 20, hele en halve uren, geld, meten en vormen.",
+               ["Tellen tot 20 en 100", "Splitsen", "Plus en min tot 20", "Klokkijken", "Geld", "Vormen"], True),
     "groep4": ("Groep 4", "Getallen tot 100, plus en min, de eerste tafels, klokkijken, geld en meten.",
                ["Getallen tot 100", "Plus en min tot 100", "Tafels 1 t/m 5 en 10", "Klokkijken", "Geld", "Meten"], True),
     "groep5": ("Groep 5", "Getallen tot 1000, alle tafels, delen, de klok op de minuut, rekenen met geld en grafieken.",
                ["Getallen tot 1000", "Optellen en aftrekken", "Alle tafels en delen", "Klok op de minuut", "Geld met komma", "Grafieken"], True),
-    "groep6": ("Groep 6", "Getallen tot 10.000, breuken, kommagetallen en het gemiddelde.", [], False),
+    "groep6": ("Groep 6", "Getallen tot 100.000, keer en delen, breuken, kommagetallen, oppervlakte, tijd en verhoudingen.",
+               ["Getallen tot 100.000", "Vermenigvuldigen en delen", "Breuken", "Kommagetallen", "Omtrek en oppervlakte", "Verhoudingen"], True),
     "groep7": ("Groep 7", "Breuken, procenten, kommagetallen, schaal en de rekenmachine.", [], False),
     "groep8": ("Groep 8", "Alles op een rij richting 1S: breuken, procenten, verhoudingen en meten.", [], False),
 }
@@ -84,7 +86,7 @@ def groepspagina(gid, naam, uitleg, onderwerpen):
 
 def overzicht():
     out = kop("Rekenen oefenen per groep: met uitleg en vlot rekenen | ArtGames",
-              "Gratis rekenen oefenen voor groep 4 en 5, groep 3, 6, 7 en 8 volgen. Met uitleg, oefenen, een meesterproef en elke dag vlot rekenen. Zonder account.",
+              "Gratis rekenen oefenen voor groep 3, 4, 5 en 6, groep 7 en 8 volgen. Met uitleg, oefenen, een meesterproef en elke dag vlot rekenen. Zonder account.",
               "/rekenen/")
     kaarten = ""
     for gid, (naam, uitleg, onderwerpen, klaar) in GROEPEN.items():
