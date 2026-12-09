@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArtGames · Engels en topografie oefenen met spellen</title>
-<meta name="description" content="Gratis Engels en topografie oefenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app. Zonder reclame en zonder account.">
+<title>ArtGames · Engels, topografie en rekenen oefenen met spellen</title>
+<meta name="description" content="Gratis Engels, topografie en rekenen oefenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app. Zonder reclame en zonder account.">
 <meta name="apple-itunes-app" content="app-id=6836407113">
 <link rel="icon" href="app/img/icon.png">
 <link rel="apple-touch-icon" href="app/img/icon.png">
@@ -37,6 +37,24 @@
 .btn.wit:hover { transform: translateY(-1px); }
 .store.soon { background: rgba(10,25,40,.55); box-shadow: none; }
 .deur .klein { margin-top: 12px; font-size: .88rem; opacity: .9; font-weight: 700; position: relative; z-index: 3; }
+
+/* Rekenen: brede deur met sommen die omdraaien */
+.deur.reken { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px 30px; align-items: center; background: radial-gradient(90% 120% at 100% 0%, #ffe07a 0%, rgba(255,224,122,0) 55%), linear-gradient(135deg, #ff7e5f 0%, #ffad4d 60%, #ffc947 100%); }
+.deur.reken .kopje img, .deur.reken .kopje .ico { width: 54px; height: 54px; border-radius: 15px; box-shadow: 0 8px 18px rgba(0,0,0,.18); background: #fff; display: grid; place-items: center; font-size: 1.9rem; }
+.deur.reken .knoppen { margin-top: 22px; }
+.deur.reken .btn.wit { color: #b24a12; }
+.deur.reken .stappen-rij { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.deur.reken .stappen-rij span { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: .88rem; }
+.sommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.som { background: #fff; color: #3b2410; border-radius: 20px; padding: 16px 10px; text-align: center; box-shadow: 0 14px 28px rgba(120,50,0,.18); font-weight: 900; font-size: clamp(1rem, 1.6vw, 1.2rem); min-height: 86px; white-space: nowrap; display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: transform .45s ease, opacity .45s ease; }
+.som small { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #b86a2a; }
+.som.draai { transform: rotateX(90deg); opacity: .2; }
+.som b { color: #2f9e5b; }
+.som .br { font-size: .8em; }
+.br { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 .12em; }
+.br > i { display: block; width: 100%; min-width: .9em; height: 0; border-top: .12em solid currentColor; font-size: 0; }
+@media (max-width: 880px) { .deur.reken { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sommen { grid-template-columns: 1fr 1fr; } .som:nth-child(n+5) { display: none; } }
 
 /* telefoontjes */
 .tel { position: absolute; width: 170px; background: #0b0f12; border-radius: 30px; padding: 7px; box-shadow: 0 24px 44px rgba(5,20,50,.35); }
@@ -94,7 +112,7 @@
 .verder b { display: block; font-size: 1.1rem; }
 .verder span { color: var(--muted); font-size: .95rem; }
 .streak { font-weight: 800; color: var(--orange); white-space: nowrap; }
-.uitslag { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.uitslag { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .uitslag[hidden] { display: none; }
 .kolom, .kolom .grid, .kolom .card { min-width: 0; }
 .kolom h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.15rem; }
@@ -104,13 +122,15 @@
 .kolom .card .icon { margin: 0; flex: none; width: 50px; height: 50px; font-size: 1.6rem; }
 .kolom .card h3 { font-size: 1.05rem; margin: 0; }
 .kolom .card p { font-size: .9rem; }
-.kolom .card .go { margin-left: auto; padding-left: 6px; }
-.kolom.en .icon { background: #e5f0ff; } .kolom.topo .icon { background: #e3f5ee; }
+.kolom .card .go { display: none; }
+.kolom.en .icon { background: #e5f0ff; } .kolom.topo .icon { background: #e3f5ee; } .kolom.reken .icon { background: #fff1df; }
+.kolom h3 .ico { width: 30px; height: 30px; border-radius: 9px; background: #fff1df; display: grid; place-items: center; font-size: 1rem; }
 .done { background: #e6f6ec; color: #23824a; font-weight: 800; font-size: .75rem; border-radius: 999px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
 .leeg { background: var(--soft); border-radius: 18px; padding: 18px; color: var(--muted); }
 .leeg b { color: var(--ink); display: block; }
-@media (prefers-color-scheme: dark) { .done { background: #183626; color: #7fdca0; } .kolom.en .icon, .kolom.topo .icon { background: var(--soft); } }
-@media (max-width: 760px) { .uitslag { grid-template-columns: 1fr; } .kies { padding: 20px 16px; } .kies .choices { gap: 8px; } .kies .choice { font-size: .95rem; padding: 8px 14px; } }
+@media (prefers-color-scheme: dark) { .done { background: #183626; color: #7fdca0; } .kolom.en .icon, .kolom.topo .icon, .kolom.reken .icon { background: var(--soft); } }
+@media (max-width: 1060px) { .uitslag { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .kies { padding: 20px 16px; } .kies .choices { gap: 8px; } .kies .choice { font-size: .95rem; padding: 8px 14px; } }
 
 /* ---------- Showcases ---------- */
 .show { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 80px 0 10px; }
@@ -191,7 +211,7 @@ a.blok:hover { transform: translateY(-3px); }
   </nav>
   <header class="hero wrap">
     <h1>Leren dat voelt<br>als <span class="hl">spelen</span>.</h1>
-    <p class="lead">Engels en topografie voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app.</p>
+    <p class="lead">Engels, topografie en rekenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app.</p>
     <div class="chips-top"><span>✓ Gratis</span><span>✓ Geen reclame</span><span>✓ Geen account</span></div>
   </header>
 </div>
@@ -231,6 +251,23 @@ a.blok:hover { transform: translateY(-3px); }
         <a class="store soon" href="topografie/">{{APPLE}}<span><small>Binnenkort in de</small>App Store</span></a>
       </div>
     </section>
+
+    <section class="deur reken" aria-labelledby="d-reken">
+      <div>
+        <div class="kopje"><span class="ico" aria-hidden="true">🔢</span><div><small>Groep 3 t/m 8 · nieuw</small><h2 id="d-reken">Rekenen</h2></div></div>
+        <p class="wat">Per groep een reis langs alles wat je dat jaar leert. Eerst snap je het, dan oefen je, en met de meesterproef verdien je een stempel.</p>
+        <div class="stappen-rij"><span>💡 Uitleg bij elke som</span><span>⚡ Elke dag vlot rekenen</span><span>🎓 Volgens de SLO-doelen</span></div>
+        <div class="knoppen"><a class="btn wit" href="rekenen/">▶ Kies je groep</a></div>
+      </div>
+      <div class="podium sommen" aria-hidden="true">
+        <div class="som"><small>Groep 3</small><span>8 + 5 = <b>13</b></span></div>
+        <div class="som"><small>Groep 4</small><span>37 + 8 = <b>45</b></span></div>
+        <div class="som"><small>Groep 5</small><span>7 × 8 = <b>56</b></span></div>
+        <div class="som"><small>Groep 6</small><span><span class="br"><span>3</span><i>/</i><span>4</span></span> van 20 = <b>15</b></span></div>
+        <div class="som"><small>Groep 7</small><span>25% van 80 = <b>20</b></span></div>
+        <div class="som"><small>Groep 8</small><span>3 + 4 × 5 = <b>23</b></span></div>
+      </div>
+    </section>
   </div>
 
   <section class="kies" id="kies" aria-labelledby="kies-titel">
@@ -241,6 +278,7 @@ a.blok:hover { transform: translateY(-3px); }
     <div class="uitslag" id="uitslag" aria-live="polite" hidden>
       <div class="kolom en"><h3><img src="app/img/icon.png" alt="">Engels</h3><div class="grid" id="lijst-engels"></div></div>
       <div class="kolom topo"><h3><img src="topografie/img/icon.png" alt="">Topografie</h3><div class="grid" id="lijst-topografie"></div></div>
+      <div class="kolom reken"><h3><span class="ico" aria-hidden="true">🔢</span>Rekenen</h3><div class="grid" id="lijst-rekenen"></div></div>
     </div>
   </section>
 
@@ -292,7 +330,7 @@ a.blok:hover { transform: translateY(-3px); }
 
   <div class="duo">
     <a class="blok lk" href="leerkrachten/"><span>👩‍🏫</span><h3>Voor leerkrachten</h3><p>Gebruik ArtGames gratis in de klas. Met directe links per groep en vak, zonder dat leerlingen hoeven in te loggen.</p><span class="go">Naar de leerkrachtenpagina →</span></a>
-    <a class="blok" href="rekenspel/spel-tafels.html"><span>✏️</span><h3>Ook: tafels oefenen</h3><p>De grote tafels tot en met 25, met slimme rekentrucs.</p><span class="go">Speel →</span></a>
+    <a class="blok" href="rekenspel/spel-tafels.html"><span>✏️</span><h3>Extra: tafels tot 25</h3><p>Voor wie de gewone tafels al kent: de grote tafels met slimme rekentrucs.</p><span class="go">Speel →</span></a>
   </div>
 
   <p class="private">🔒 Je voortgang blijft alleen in deze browser. We slaan niets op en gebruiken geen cookies. <button type="button" id="mee-knop">📲 Neem je voortgang mee</button> · <button type="button" id="wis">Wis mijn voortgang</button></p>
@@ -311,12 +349,12 @@ a.blok:hover { transform: translateY(-3px); }
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Wychert Oskam · ArtGames</span>
-    <span><a href="leerkrachten/">Voor leerkrachten</a> · <a href="app/">Engels-app</a> · <a href="topografie/">Topografie-app</a> · <a href="app/privacy.html#website">Privacy</a> · <a href="mailto:wychert@gmail.com">Contact</a></span>
+    <span><a href="leerkrachten/">Voor leerkrachten</a> · <a href="rekenen/">Rekenen</a> · <a href="app/">Engels-app</a> · <a href="topografie/">Topografie-app</a> · <a href="app/privacy.html#website">Privacy</a> · <a href="mailto:wychert@gmail.com">Contact</a></span>
   </div>
 </footer>
 
 <script src="assets/progress.js?v=2"></script>
-<script src="assets/catalog.js?v=7"></script>
+<script src="assets/catalog.js?v=8"></script>
 <script>
 (function () {
   var D = window.ARTGAMES, KEY = "artgames.keuze";
@@ -363,6 +401,19 @@ a.blok:hover { transform: translateY(-3px); }
     setTimeout(stap, 700);
   })();
 
+  /* ---- Rekenen: sommen die omdraaien ---- */
+  (function () {
+    var kaarten = [].slice.call(document.querySelectorAll(".som")); if (!kaarten.length || stil) return;
+    var extra = [["Groep 3", "6 + 6 = <b>12</b>"], ["Groep 4", "64 − 27 = <b>37</b>"], ["Groep 5", "56 : 8 = <b>7</b>"], ["Groep 6", "2,5 m = <b>250 cm</b>"], ["Groep 7", "399 + 250 = <b>649</b>"], ["Groep 8", "−4 → 3: <b>7°</b> warmer"],
+      ["Groep 4", "half 4 = <b>3.30</b>"], ["Groep 5", "456 + 238 = <b>694</b>"], ["Groep 6", "0,8 &gt; <b>0,75</b>"], ["Groep 7", "1,5 uur = <b>90 min</b>"], ["Groep 8", "35% van 60 = <b>21</b>"], ["Groep 3", "10 = 7 + <b>3</b>"]];
+    var j = 0, k = 0;
+    setInterval(function () {
+      var c = kaarten[k % kaarten.length], x = extra[j % extra.length]; k++; j++;
+      c.classList.add("draai");
+      setTimeout(function () { c.innerHTML = "<small>" + x[0] + "</small><span>" + x[1] + "</span>"; c.classList.remove("draai"); }, 450);
+    }, 1600);
+  })();
+
   /* ---- Kies je groep ---- */
   function gespeeld(id) {
     if (!id) return 0; var n = 0, sp = AG.speler().spellen;
@@ -386,7 +437,7 @@ a.blok:hover { transform: translateY(-3px); }
     var box = document.getElementById("lijst-" + vak); box.innerHTML = "";
     var sp = D.SPELLEN.filter(function (s) { return s.vak === vak && s.type !== "app" && s.niveaus.indexOf(state.niveau) >= 0; });
     if (!sp.length) {
-      var tekst = vak === "engels" ? "Engels begint in groep 4. Kijk alvast eens bij groep 4!" : "Topografie gaat tot en met groep 8. Probeer Alle landen of de Vlaggen bij groep 8!";
+      var tekst = vak === "engels" ? "Engels begint in groep 4. Kijk alvast eens bij groep 4!" : vak === "rekenen" ? "Kijk eens bij groep 8: daar staat alles op een rij." : "Topografie gaat tot en met groep 8. Probeer Alle landen of de Vlaggen bij groep 8!";
       box.appendChild(el("div", { class: "leeg" }, "<b>Nog niets voor " + esc(naamNiveau(state.niveau).toLowerCase()) + "</b>" + tekst));
     }
     sp.forEach(function (s) { box.appendChild(kaart(s)); });
@@ -421,7 +472,7 @@ a.blok:hover { transform: translateY(-3px); }
     var u = document.getElementById("uitslag");
     u.hidden = !state.niveau;
     document.getElementById("kies-hint").textContent = state.niveau ? naamNiveau(state.niveau) + ": dit kun je spelen" : "Dan zie je meteen wat je kunt spelen";
-    if (state.niveau) { lijst("engels"); lijst("topografie"); }
+    if (state.niveau) { lijst("engels"); lijst("topografie"); lijst("rekenen"); }
   }
 
   document.getElementById("wis").addEventListener("click", function () {
