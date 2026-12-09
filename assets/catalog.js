@@ -82,6 +82,13 @@ window.ARTGAMES = {
       emoji: "📱", titel: "Topografie-app", tekst: "Met puzzels, plakspellen, vlaggen en een paspoort vol stempels. Binnenkort voor iPhone en iPad.",
       href: "topografie/", label: "Bekijk de app" },
 
+    { vak: "rekenen", type: "les", niveaus: ["groep4"],
+      emoji: "🔢", titel: "Rekenen groep 4", tekst: "Getallen tot 100, plus en min, de tafels van 1 t/m 5 en 10, klokkijken, geld en meten. Met uitleg en vlot rekenen.",
+      id: "reken-groep4", href: "rekenen/groep4/", label: "Oefen" },
+    { vak: "rekenen", type: "les", niveaus: ["groep5"],
+      emoji: "🔢", titel: "Rekenen groep 5", tekst: "Getallen tot 1000, alle tafels, delen, de klok op de minuut, geld met komma en grafieken. Met uitleg en vlot rekenen.",
+      id: "reken-groep5", href: "rekenen/groep5/", label: "Oefen" },
+
     { vak: "rekenen", type: "spel", niveaus: ["groep7", "groep8", "brugklas"],
       emoji: "✏️", titel: "Tafels oefenen", tekst: "Grote tafels van 11 tot 25 met uitleg over slimme rekenstrategieën.",
       id: "rekenen-tafels", href: "rekenspel/spel-tafels.html", label: "Speel" },
