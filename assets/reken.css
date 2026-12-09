@@ -139,3 +139,7 @@ body.rs-open { overflow: hidden; }
 .rm-ladder span.aan { background: #ffd447; }
 .rm-ladder small { width: 100%; text-align: center; font-weight: 700; opacity: .7; }
 .rs-keuzes.raster .rm-vorm { width: 86px; height: auto; }
+/* groep 7 en 8 */
+.rm-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; width: 100%; font-weight: 800; font-size: .95rem; }
+.rm-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.rm-legenda i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }

@@ -16,9 +16,9 @@
   /** Getal op z'n Nederlands: 12.500 en 3,5 */
   function g(x) {
     var neg = x < 0; x = Math.abs(x);
-    var r = Math.round(x * 100) / 100, heel = Math.floor(r), rest = Math.round((r - heel) * 100);
+    var r = Math.round(x * 1000) / 1000, heel = Math.floor(r), rest = Math.round((r - heel) * 1000);
     var s = heel >= 10000 ? String(heel).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : String(heel);
-    if (rest) s += "," + (rest % 10 ? ("0" + rest).slice(-2) : String(rest / 10));
+    if (rest) s += "," + ("00" + rest).slice(-3).replace(/0+$/, "");
     return (neg ? "−" : "") + s;
   }
   /** Bedrag in centen → "€ 7,05" of "€ 7" */
@@ -264,6 +264,99 @@
     return keuzes(br(t, n), uit);
   }
   var VORMUITLEG = { cirkel: "Een <b>cirkel</b> is rond en heeft geen hoeken.", vierkant: "Een <b>vierkant</b> heeft 4 hoeken en 4 even lange zijden.", rechthoek: "Een <b>rechthoek</b> heeft 4 hoeken: twee lange en twee korte zijden.", driehoek: "Een <b>driehoek</b> heeft 3 hoeken en 3 zijden." };
+
+  // ---------------------------------------------------------------- modellen voor groep 7 en 8
+  function ggd(a, b) { return b ? ggd(b, a % b) : a; }
+  function kgv(a, b) { return a * b / ggd(a, b); }
+  function getalWoordGroot(n) { var m = Math.floor(n / 1e6), r = n % 1e6; return (m ? getalWoord(m) + " miljoen" : "") + (r ? (m ? " " : "") + getalWoord(r) : ""); }
+  var PLEK = ["eenheden", "tientallen", "honderdtallen", "duizendtallen", "tienduizendtallen", "honderdduizendtallen", "miljoenen"];
+  var PLEKAF = { 10: "tientallen", 100: "honderdtallen", 1000: "duizendtallen", 10000: "tienduizendtallen", 100000: "honderdduizendtallen", 1000000: "miljoenen" };
+  /** Wat is de waarde van een cijfer (geen 0, komt maar één keer voor). */
+  function waardeVraag(maak) {
+    var x, s, p;
+    do { x = maak(); s = String(x); p = rnd(0, s.length - 1); } while (s[p] === "0" || s.split(s[p]).length > 2);
+    var plek = s.length - 1 - p, c = Number(s[p]), w = c * Math.pow(10, plek), fout = [];
+    for (var k = 0; k < s.length; k++) if (k !== plek) fout.push(g(c * Math.pow(10, k)));
+    return { tekst: "Wat is de waarde van de " + c + " in " + g(x) + "?", keuzes: keuzes(g(w), schud(fout).slice(0, 3)), uitleg: "De " + c + " staat op de plek van de " + PLEK[plek] + ". Dus <b>" + g(w) + "</b>." };
+  }
+  function honderdveld(p) {
+    var s = "";
+    for (var i = 0; i < 100; i++) s += '<rect x="' + (4 + (i % 10) * 22) + '" y="' + (4 + Math.floor(i / 10) * 22) + '" width="20" height="20" rx="3" fill="' + (i < p ? ORANJE : "#fff") + '" stroke="#d9c7a8" stroke-width="1.5"/>';
+    return svg(228, 228, s, "", 1);
+  }
+  function hoekSVG(d) {
+    var ox = d > 90 ? 110 : 30, r = 100, a = d * Math.PI / 180, x = ox + r * Math.cos(a), y = 120 - r * Math.sin(a);
+    var s = '<path d="M' + (ox + 120) + " 120 L" + ox + " 120 L" + x.toFixed(1) + " " + y.toFixed(1) + '" fill="none" stroke="' + INKT + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += d === 90 ? '<path d="M' + ox + " 100 h20 v20" + '" fill="none" stroke="' + ROOD + '" stroke-width="3"/>'
+      : '<path d="M' + (ox + 28) + " 120 A28 28 0 0 0 " + (ox + 28 * Math.cos(a)).toFixed(1) + " " + (120 - 28 * Math.sin(a)).toFixed(1) + '" fill="none" stroke="' + ROOD + '" stroke-width="3"/>';
+    return svg(ox + 130, 130, s, "", 1.2);
+  }
+  var KLEUREN = ["#f39a2b", "#3f7fe0", "#3fae6b", "#e0565b", "#9b7bf0"];
+  /** Cirkeldiagram: parts [[naam, deel 0..1], ...] */
+  function cirkelDiagram(parts, titel) {
+    var s = "", a0 = -Math.PI / 2, leg = "";
+    parts.forEach(function (p, i) {
+      var a1 = a0 + p[1] * 2 * Math.PI;
+      s += '<path d="M80 80 L' + (80 + 72 * Math.cos(a0)).toFixed(2) + " " + (80 + 72 * Math.sin(a0)).toFixed(2) + " A72 72 0 " + (p[1] > 0.5 ? 1 : 0) + " 1 " + (80 + 72 * Math.cos(a1)).toFixed(2) + " " + (80 + 72 * Math.sin(a1)).toFixed(2) + ' Z" fill="' + KLEUREN[i] + '" stroke="#fff" stroke-width="2.5"/>';
+      leg += '<span><i style="background:' + KLEUREN[i] + '"></i>' + esc(p[0]) + "</span>";
+      a0 = a1;
+    });
+    return (titel ? '<div class="rm-titel">' + esc(titel) + "</div>" : "") + svg(160, 160, s, "", 1.25) + '<div class="rm-legenda">' + leg + "</div>";
+  }
+  function poly(p, f) { return '<path d="M' + p.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L") + ' Z" fill="' + f + '" stroke="' + INKT + '" stroke-width="2.5" stroke-linejoin="round"/>'; }
+  function svgLijn(x1, y1, x2, y2, kl) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + (kl || INKT) + '" stroke-opacity=".55" stroke-width="1.5"/>'; }
+  function svgTekst(x, y, t, anker) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anker || "middle") + '" font-size="17" font-weight="800" fill="' + INKT + '">' + t + "</text>"; }
+  /** Balk van l × b × h (schuin getekend), met blokjes (raster) of maten. */
+  function balkSVG(l, b, h, o) {
+    o = o || {}; var c = Math.min(34, Math.floor(210 / Math.max(l + b * 0.5, h + b * 0.5))), d = b * c * 0.5, x0 = o.maten ? 62 : 12, y0 = 10 + d, W = l * c, H = h * c, s = "", i;
+    s += poly([[x0, y0], [x0 + d, y0 - d], [x0 + W + d, y0 - d], [x0 + W, y0]], "#bcd9ff");
+    s += poly([[x0 + W, y0], [x0 + W + d, y0 - d], [x0 + W + d, y0 + H - d], [x0 + W, y0 + H]], "#8fbef5");
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" fill="#cfe6ff" stroke="' + INKT + '" stroke-width="2.5"/>';
+    if (o.raster) {
+      for (i = 1; i < l; i++) s += svgLijn(x0 + i * c, y0 + H, x0 + i * c, y0) + svgLijn(x0 + i * c, y0, x0 + i * c + d, y0 - d);
+      for (i = 1; i < h; i++) s += svgLijn(x0, y0 + i * c, x0 + W, y0 + i * c) + svgLijn(x0 + W, y0 + i * c, x0 + W + d, y0 + i * c - d);
+      for (i = 1; i < b; i++) { var dj = i * c * 0.5; s += svgLijn(x0 + dj, y0 - dj, x0 + W + dj, y0 - dj) + svgLijn(x0 + W + dj, y0 - dj, x0 + W + dj, y0 + H - dj); }
+    }
+    if (o.maten) s += svgTekst(x0 + W / 2, y0 + H + 24, l + " " + o.maten) + svgTekst(x0 - 8, y0 + H / 2 + 6, h + " " + o.maten, "end") + svgTekst(x0 + W + d / 2 + 8, y0 + H - d / 2 + 22, b + " " + o.maten, "start");
+    return svg(x0 + W + d + (o.maten ? 74 : 12), y0 + H + (o.maten ? 34 : 10), s, "", 1.1);
+  }
+  function driehoekSVG(b, h) {
+    var c = Math.min(30, Math.floor(260 / Math.max(b, h))), x0 = 20, y0 = 12 + h * c, W = b * c, top = x0 + W * 0.35, s = "";
+    s += poly([[x0, y0], [x0 + W, y0], [top, y0 - h * c]], "#ffe1b3");
+    s += '<line x1="' + top + '" y1="' + (y0 - h * c) + '" x2="' + top + '" y2="' + y0 + '" stroke="' + ROOD + '" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M' + top + " " + (y0 - 14) + " h14 v14" + '" fill="none" stroke="' + ROOD + '" stroke-width="2"/>';
+    s += svgTekst(x0 + W / 2, y0 + 24, b + " cm") + svgTekst(top + 18, y0 - h * c / 2, h + " cm", "start");
+    return svg(x0 + W + 40, y0 + 32, s, "", 1.1);
+  }
+  /** Stukje dienstregeling: [station, minuten] → tabel. */
+  function dienstregeling(rij) { return vtabel([["station", "vertrek"]].concat(rij.map(function (r) { return [r[0], dig(r[1])]; }))); }
+  function uu(min) { min = (min % 1440 + 1440) % 1440; return ("0" + Math.floor(min / 60)).slice(-2) + "." + ("0" + min % 60).slice(-2); }
+  var BREUKPROCENT = [[1, 2, 50], [1, 4, 25], [3, 4, 75], [1, 5, 20], [2, 5, 40], [3, 5, 60], [4, 5, 80], [1, 10, 10], [3, 10, 30], [7, 10, 70], [9, 10, 90], [1, 20, 5], [1, 8, 12.5], [1, 100, 1]];
+  function procentUitleg(pc, y) {
+    var t = y / 10;
+    if (pc === 50) return "50% is de helft: " + g(y) + " : 2 = <b>" + g(y / 2) + "</b>.";
+    if (pc === 25) return "25% is een kwart: " + g(y) + " : 4 = <b>" + g(y / 4) + "</b>.";
+    if (pc === 75) return stappen(["25% is een kwart: " + g(y) + " : 4 = " + g(y / 4), "75% is drie kwart: 3 × " + g(y / 4) + " = <b>" + g(y * 3 / 4) + "</b>"]);
+    if (pc === 10) return "10% is een tiende: " + g(y) + " : 10 = <b>" + g(t) + "</b>.";
+    if (pc === 1) return "1% is een honderdste: " + g(y) + " : 100 = <b>" + g(y / 100) + "</b>.";
+    if (pc === 5) return stappen(["10% = " + g(y) + " : 10 = " + g(t), "5% is de helft daarvan: <b>" + g(t / 2) + "</b>"]);
+    if (pc % 10 === 0) return stappen(["10% = " + g(y) + " : 10 = " + g(t), pc + "% = " + pc / 10 + " × " + g(t) + " = <b>" + g(t * pc / 10) + "</b>"]);
+    if (pc % 5 === 0) return stappen(["10% = " + g(t) + ", dus 5% = " + g(t / 2), pc + "% = " + Math.floor(pc / 10) + " × " + g(t) + " + " + g(t / 2) + " = <b>" + g(y * pc / 100) + "</b>"]);
+    return stappen(["1% = " + g(y) + " : 100 = " + g(y / 100), pc + "% = " + pc + " × " + g(y / 100) + " = <b>" + g(y * pc / 100) + "</b>"]);
+  }
+  var STATIONS = [["Amersfoort", "Utrecht", "Woerden", "Gouda", "Rotterdam"], ["Zwolle", "Deventer", "Apeldoorn", "Arnhem", "Nijmegen"], ["Groningen", "Assen", "Meppel", "Zwolle", "Amersfoort"]];
+  function dienstVraag() {
+    var st = kies(STATIONS), t = rnd(6, 20) * 60 + rnd(0, 11) * 5, rij = [];
+    st.forEach(function (s, i) { rij.push([s, t]); t += rnd(2, 6) * 5 + (i === 1 ? rnd(1, 4) : 0); });
+    var a = rnd(0, 2), b = rnd(a + 1, 4), duur = rij[b][1] - rij[a][1];
+    return { tekst: "Hoeveel minuten duurt de rit van " + rij[a][0] + " naar " + rij[b][0] + "?", antw: duur, eenheid: "min", model: dienstregeling(rij), toonModel: true, uitleg: "Vertrek " + rij[a][0] + " " + dig(rij[a][1]) + ", " + rij[b][0] + " " + dig(rij[b][1]) + ". Dat is <b>" + duur + " minuten</b>." };
+  }
+  function gemiddeldeVraag(n, decimaal) {
+    var k = n === 1 ? 3 : kies([4, 5]), gem = rnd(5, 30), r = [], i, som_;
+    do { r = []; for (i = 0; i < k - 1; i++) r.push(gem + rnd(-6, 6)); som_ = r.reduce(function (a, b) { return a + b; }, 0); r.push(gem * k - som_ + (decimaal ? rnd(1, k - 1) : 0)); } while (r[k - 1] < 1 || r[k - 1] > 60);
+    var tot = r.reduce(function (a, b) { return a + b; }, 0), gm = tot / k;
+    var ctx = kies([["Wat is het gemiddelde van " + r.join(", ") + "?", ""], ["Lisa scoort bij " + k + " spelletjes " + r.join(", ") + " punten. Hoeveel punten is dat gemiddeld?", ""], ["De temperatuur was " + k + " dagen lang " + r.join(", ") + " graden. Wat was de gemiddelde temperatuur?", "°"]]);
+    return { tekst: ctx[0], antw: gm, eenheid: ctx[1], uitleg: stappen(["Tel alles op: " + r.join(" + ") + " = " + tot, "Deel door " + k + ": " + tot + " : " + k + " = <b>" + g(gm) + "</b>"]) };
+  }
 
   // ================================================================ de sommen
   // Elke maker geeft voor niveau n (1, 2 of 3) een vraag:
@@ -944,6 +1037,405 @@
       return { tekst: "Op de kaart is 1 cm in het echt " + sc[0] + " " + sc[1] + ". Hoeveel " + sc[1] + " is " + cm + " cm op de kaart?", antw: cm * sc[0], eenheid: sc[1] === "meter" ? "m" : "km", model: vtabel([["kaart (cm)", "1", String(cm)], ["echt (" + sc[1] + ")", String(sc[0]), "?"]]), uitleg: cm + " × " + sc[0] + " = <b>" + cm * sc[0] + " " + sc[1] + "</b>." };
     }
   });
+
+  // ---------------------------------------------------------------- groep 7
+  Object.assign(GEN, {
+    groot7: function (n) {
+      var v = n === 1 ? kies([0, 1, 3]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([1, 2, 3, 4]), maak = function () { return n === 1 ? rnd(100001, 999999) : rnd(1000001, 9999999); }, x = maak();
+      if (v === 0) return waardeVraag(maak);
+      if (v === 1) {
+        var e = kies(n === 1 ? [1000, 10000] : [10000, 100000]); while (x % e === e / 2 || x % e === 0) x = maak();
+        var r = Math.round(x / e) * e, opt = uniek([g(r)], 4, function () { return g(kies([r + e, r - e, Math.round(x / (e * 10)) * e * 10, Math.floor(x / e) * e === r ? r + e : r - e])); });
+        return { tekst: "Rond " + g(x) + " af op " + PLEKAF[e] + ".", keuzes: keuzes(g(r), opt.slice(1)), uitleg: g(x) + " ligt tussen " + g(Math.floor(x / e) * e) + " en " + g(Math.floor(x / e) * e + e) + ", en dichter bij <b>" + g(r) + "</b>." };
+      }
+      if (v === 2) return { tekst: "Schrijf in cijfers: <b>" + getalWoordGroot(x) + "</b>", spreek: getalWoordGroot(x), antw: x, uitleg: getalWoordGroot(x) + " = <b>" + g(x) + "</b>." };
+      if (v === 3) {
+        var k = kies(n === 1 ? [5000, 10000, 50000] : [50000, 100000, 500000]), a = rnd(1, 8) * k * 4, b = a + 2 * k;
+        return { tekst: "Welk getal ligt precies in het midden van " + g(a) + " en " + g(b) + "?", antw: a + k, model: lijnSVG(a, b, { labels: [a, b], streep: k / 5 }), uitleg: "Het verschil is " + g(2 * k) + ". De helft daarvan is " + g(k) + ". " + g(a) + " + " + g(k) + " = <b>" + g(a + k) + "</b>." };
+      }
+      var opties = uniek([x], 4, function () { return x + kies([-1000000, 1000000, -100000, 100000, 90000, -90000, 10000, -10000]); }).filter(function (y) { return y > 99999; });
+      var max = Math.max.apply(null, opties);
+      return { tekst: "Welk getal is het grootst?", keuzes: keuzes(g(max), opties.filter(function (y) { return y !== max; }).map(g)), uitleg: "Kijk eerst naar het aantal cijfers, dan naar het eerste cijfer dat verschilt. <b>" + g(max) + "</b> is het grootst." };
+    },
+    komma7: function (n) {
+      var v = n === 1 ? kies([0, 1, 4]) : n === 2 ? kies([0, 1, 2, 3, 4, 5]) : kies([2, 3, 4, 5]), h, a, b;
+      if (v === 0) { var t = rnd(0, 9); h = rnd(1, 9); var x = (t * 10 + h) / 100; return { tekst: "Welk getal hoort bij de pijl?", antw: x, model: lijnSVG(t / 10, (t + 1) / 10, { labels: [t / 10, (t * 10 + 5) / 100, (t + 1) / 10], streep: 0.01, groot: 0.05, pijl: x }), toonModel: true, uitleg: "Tussen " + g(t / 10) + " en " + g((t + 1) / 10) + " zitten 10 stapjes van 0,01. De pijl staat bij <b>" + g(x) + "</b>." }; }
+      if (v === 1) {
+        var e = rnd(1, 9), d1 = rnd(1, 9), d2 = rnd(1, 9); while (d1 === e) d1 = rnd(1, 9); while (d2 === e || d2 === d1) d2 = rnd(1, 9);
+        var getal = g(e + d1 / 10 + d2 / 100), p = kies([1, 2]), c = p === 1 ? d1 : d2, nm = p === 1 ? "tienden" : "honderdsten";
+        return { tekst: "Wat betekent de " + c + " in " + getal + "?", keuzes: keuzes(c + " " + nm, [c + " " + (p === 1 ? "honderdsten" : "tienden"), c + " eenheden", c + " tientallen"]), uitleg: "Het eerste cijfer achter de komma zijn de tienden, het tweede de honderdsten. Dus <b>" + c + " " + nm + "</b>." };
+      }
+      if (v === 2) {
+        a = rnd(1, 9); b = rnd(1, 9); while (b === a) b = rnd(1, 9);
+        var set = [a / 10, a / 100, (10 * a + b) / 100, (10 * b + a) / 100], groot = Math.random() < 0.5, doel = groot ? Math.max.apply(null, set) : Math.min.apply(null, set);
+        return { tekst: "Welk getal is het " + (groot ? "grootst" : "kleinst") + "?", keuzes: keuzes(g(doel), set.filter(function (s) { return s !== doel; }).map(g)), uitleg: "Maak ze even lang: " + set.map(function (s) { return s.toFixed(2).replace(".", ","); }).join(", ") + ". Dan zie je dat <b>" + g(doel) + "</b> het " + (groot ? "grootst" : "kleinst") + " is." };
+      }
+      if (v === 3) {
+        h = rnd(101, 999); while (h % 10 === 5 || h % 10 === 0 || h % 100 === 50) h = rnd(101, 999);
+        if (n === 3 && Math.random() < 0.5) return { tekst: "Rond " + g(h / 100) + " af op een heel getal.", antw: Math.round(h / 100), uitleg: g(h / 100) + " ligt tussen " + Math.floor(h / 100) + " en " + (Math.floor(h / 100) + 1) + ", en dichter bij <b>" + Math.round(h / 100) + "</b>." };
+        return { tekst: "Rond " + g(h / 100) + " af op één cijfer achter de komma.", antw: Math.round(h / 10) / 10, uitleg: "Kijk naar het tweede cijfer achter de komma: " + h % 10 + (h % 10 < 5 ? " is minder dan 5, dus naar beneden" : " is 5 of meer, dus naar boven") + ": <b>" + g(Math.round(h / 10) / 10) + "</b>." };
+      }
+      if (v === 4) {
+        a = rnd(105, 899); b = n === 1 ? rnd(15, 99) : rnd(105, 499); var plus = Math.random() < 0.5; if (!plus && b >= a) { var tm = a; a = b; b = tm; } if (a === b) a += 7;
+        var r = plus ? a + b : a - b;
+        return { tekst: som(a / 100, plus ? "+" : "−", b / 100), antw: r / 100, uitleg: stappen(["Reken in honderdsten: " + a + (plus ? " + " : " − ") + b + " = " + r, "Dus <b>" + g(r / 100) + "</b>"]), spreek: g(a / 100) + (plus ? " plus " : " min ") + g(b / 100) };
+      }
+      var w = kies([0, 1, 2, 3]);
+      h = rnd(101, 999); while (h % 10 === 0) h = rnd(101, 999);
+      if (w === 0) return { tekst: g(h / 100) + " × 10 = ?", antw: h / 10, uitleg: "× 10: elk cijfer schuift één plek naar links. <b>" + g(h / 10) + "</b>.", spreek: g(h / 100) + " keer 10" };
+      if (w === 1) return { tekst: g(h / 100) + " × 100 = ?", antw: h, uitleg: "× 100: elk cijfer schuift twee plekken naar links. <b>" + h + "</b>.", spreek: g(h / 100) + " keer 100" };
+      if (w === 2) return { tekst: g(h / 100) + " × 1000 = ?", antw: h * 10, uitleg: "× 1000: elk cijfer schuift drie plekken naar links. <b>" + h * 10 + "</b>.", spreek: g(h / 100) + " keer 1000" };
+      return { tekst: h + " : 100 = ?", antw: h / 100, uitleg: ": 100: elk cijfer schuift twee plekken naar rechts. <b>" + g(h / 100) + "</b>.", spreek: h + " gedeeld door 100" };
+    },
+    hoofd7: function (n) {
+      var v = n === 1 ? kies([0, 3]) : n === 2 ? kies([0, 1, 3, 4]) : kies([0, 1, 2, 4]), a, b, k;
+      if (v === 0) {
+        k = kies([0, 1, 2]);
+        if (k === 0) { var dd = kies([1, 2]); a = rnd(2, 9) * 100 - dd; b = rnd(120, 680); return { tekst: som(a, "+", b), antw: a + b, uitleg: stappen([a + " is bijna " + (a + dd) + ". " + (a + dd) + " + " + b + " = " + (a + dd + b), "Er is " + dd + " te veel bij gedaan: " + (a + dd + b) + " − " + dd + " = <b>" + (a + b) + "</b>"]), spreek: a + " plus " + b }; }
+        if (k === 1) { var de = kies([1, 2, 5]); a = rnd(3, 9) * 1000; b = rnd(1, a / 1000 - 1) * 1000 - de; return { tekst: som(a, "−", b), antw: a - b, uitleg: stappen([b + " is bijna " + (b + de) + ". " + a + " − " + (b + de) + " = " + (a - b - de), "Je hebt " + de + " te veel afgehaald: " + (a - b - de) + " + " + de + " = <b>" + (a - b) + "</b>"]), spreek: a + " min " + b }; }
+        a = kies([99, 49, 19, 29]); b = rnd(3, 9); return { tekst: som(a, "×", b), antw: a * b, uitleg: stappen([(a + 1) + " × " + b + " = " + (a + 1) * b, "Eén " + b + " te veel: " + (a + 1) * b + " − " + b + " = <b>" + a * b + "</b>"]), spreek: a + " keer " + b };
+      }
+      if (v === 1) {
+        k = kies([0, 1, 2]);
+        if (k === 0) { b = 4 * rnd(2, 9); return { tekst: som(25, "×", b), antw: 25 * b, uitleg: stappen(["25 × 4 = 100", b + " = 4 × " + b / 4 + ", dus 25 × " + b + " = 100 × " + b / 4 + " = <b>" + 25 * b + "</b>"]), spreek: "25 keer " + b }; }
+        if (k === 1) { b = 2 * rnd(6, 24); return { tekst: som(50, "×", b), antw: 50 * b, uitleg: "50 is de helft van 100. 100 × " + b + " = " + 100 * b + ", de helft is <b>" + 50 * b + "</b>.", spreek: "50 keer " + b }; }
+        b = 2 * rnd(11, 49); return { tekst: som(5, "×", b), antw: 5 * b, uitleg: "5 is de helft van 10. 10 × " + b + " = " + 10 * b + ", de helft is <b>" + 5 * b + "</b>.", spreek: "5 keer " + b };
+      }
+      if (v === 2) {
+        var keer = Math.random() < 0.5, x1 = rnd(2, 9), x2 = rnd(2, 5), est, txt;
+        if (keer) { a = x1 * 100 + kies([-3, -2, 2, 3, -1]); b = x2 * 10 + kies([-1, 1, 2, -2]); est = x1 * 100 * x2 * 10; txt = a + " × " + b; }
+        else { b = x2 * 10 + kies([-1, 1]); est = x1 * 10; a = est * x2 * 10 + kies([-20, -10, 10, 20]); txt = a + " : " + b; }
+        return { tekst: "Ongeveer hoeveel is " + txt + "?", spreek: "Ongeveer hoeveel is " + txt.replace("×", "keer").replace(":", "gedeeld door"), keuzes: keuzes(g(est), [g(est * 10), g(est / 10), g(est * 2)].filter(function (s) { return s !== g(est); })), uitleg: keer ? a + " is ongeveer " + x1 * 100 + " en " + b + " ongeveer " + x2 * 10 + ". " + x1 * 100 + " × " + x2 * 10 + " = <b>" + g(est) + "</b>." : a + " is ongeveer " + g(est * x2 * 10) + " en " + b + " ongeveer " + x2 * 10 + ". " + g(est * x2 * 10) + " : " + x2 * 10 + " = <b>" + g(est) + "</b>." };
+      }
+      if (v === 3) {
+        a = rnd(11, 79) * 50; b = rnd(11, 79) * 50;
+        if (Math.random() < 0.5) { var A = a - a % 1000 + b - b % 1000, B = a % 1000 + b % 1000; return { tekst: som(a, "+", b), antw: a + b, uitleg: stappen([(a - a % 1000) + " + " + (b - b % 1000) + " = " + A, a % 1000 + " + " + b % 1000 + " = " + B, A + " + " + B + " = <b>" + (a + b) + "</b>"]), spreek: a + " plus " + b }; }
+        a = rnd(5, 9) * 1000; b = rnd(11, a / 50 - 10) * 50; return { tekst: som(a, "−", b), antw: a - b, uitleg: stappen(rijgAlles(a, b, true)), spreek: a + " min " + b };
+      }
+      var d = rnd(2, 9) * 10, q = rnd(2, 9) * 10, p = d * q;
+      return { tekst: som(p, ":", d), antw: q, uitleg: "Haal bij allebei een 0 weg: " + p / 10 + " : " + d / 10 + " = <b>" + q + "</b>.", spreek: p + " gedeeld door " + d };
+    },
+    keerdeel7: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2, 3]) : kies([0, 2, 3, 4]), a, b, r, d, q, p;
+      if (v === 0) {
+        a = rnd(12, n === 1 ? 19 : 49); b = rnd(11, n === 1 ? 19 : 39); while (a % 10 === 0) a++; while (b % 10 === 0) b++; r = a * b; var t = b - b % 10, e = b % 10;
+        return { tekst: som(a, "×", b), antw: r, model: vtabel([["", String(t), String(e), "samen"], [a + " ×", String(a * t), String(a * e), "?"]]), uitleg: stappen([a + " × " + t + " = " + a * t, a + " × " + e + " = " + a * e, a * t + " + " + a * e + " = <b>" + r + "</b>"]), spreek: a + " keer " + b };
+      }
+      if (v === 1) {
+        a = rnd(112, 489); while (a % 10 === 0 || a % 100 < 10) a = rnd(112, 489); b = rnd(3, 9); r = a * b; var H = a - a % 100, T = a % 100 - a % 10, E = a % 10;
+        return { tekst: som(a, "×", b), antw: r, model: vtabel([["", String(H), String(T), String(E), "samen"], [b + " ×", String(b * H), String(b * T), String(b * E), "?"]]), uitleg: stappen([b + " × " + H + " = " + b * H, b + " × " + T + " = " + b * T, b + " × " + E + " = " + b * E, b * H + " + " + b * T + " + " + b * E + " = <b>" + r + "</b>"]), spreek: a + " keer " + b };
+      }
+      if (v === 2) {
+        d = rnd(3, 9); q = rnd(112, 299); while (q % 10 === 0 || q % 100 < 10) q = rnd(112, 299); p = d * q; var qh = q - q % 100, qt = q % 100 - q % 10, qe = q % 10;
+        return { tekst: som(p, ":", d), antw: q, uitleg: stappen(["Splits " + p + " in " + d * qh + " + " + d * qt + " + " + d * qe, d * qh + " : " + d + " = " + qh, d * qt + " : " + d + " = " + qt, d * qe + " : " + d + " = " + qe, qh + " + " + qt + " + " + qe + " = <b>" + q + "</b>"]), spreek: p + " gedeeld door " + d };
+      }
+      if (v === 3) { d = rnd(2, 5) * 10; q = rnd(11, 25); p = d * q; return { tekst: som(p, ":", d), antw: q, uitleg: "Haal bij allebei een 0 weg: " + p / 10 + " : " + d / 10 + " = <b>" + q + "</b>.", spreek: p + " gedeeld door " + d }; }
+      var doos = kies([6, 10, 12]), eieren = doos * rnd(10, 40) + rnd(1, doos - 1), vol = Math.floor(eieren / doos), rest = eieren - vol * doos;
+      if (Math.random() < 0.5) return { tekst: "Een boer heeft " + eieren + " eieren. Hij doet ze in doosjes van " + doos + ". Hoeveel doosjes kan hij helemaal vullen?", antw: vol, uitleg: stappen([eieren + " : " + doos + " = " + vol + " rest " + rest, "Dus <b>" + vol + "</b> volle doosjes"]) };
+      return { tekst: "Een boer heeft " + eieren + " eieren. Hij doet ze in doosjes van " + doos + ". Hoeveel eieren blijven er over?", antw: rest, uitleg: stappen([vol + " × " + doos + " = " + vol * doos, eieren + " − " + vol * doos + " = <b>" + rest + "</b>"]) };
+    },
+    breuk7: function (n) {
+      var v = n === 1 ? kies([0, 3]) : n === 2 ? kies([0, 1, 3, 4]) : kies([1, 2, 4, 5]), n0, t0, k;
+      if (v === 0) {
+        do { n0 = kies([2, 3, 4, 5, 6, 8, 10]); t0 = rnd(1, n0 - 1); } while (ggd(t0, n0) > 1);
+        k = rnd(2, 4);
+        return { tekst: "Schrijf zo eenvoudig mogelijk: " + br(t0 * k, n0 * k), spreek: "Schrijf " + breukWoord(t0 * k, n0 * k) + " zo eenvoudig mogelijk", keuzes: breukKeuzes(t0, n0, schud([[t0 + 1, n0], [t0, n0 + 1], [t0 * k, n0], [n0 - t0, n0], [t0, n0 * k]])), model: breukSVG(t0 * k, n0 * k, "strook"),
+          uitleg: "Deel teller en noemer allebei door " + k + ": " + t0 * k + " : " + k + " = " + t0 + " en " + n0 * k + " : " + k + " = " + n0 + ". Dus " + br(t0, n0) + "." };
+      }
+      if (v === 1 || v === 2) {
+        var n1 = kies([2, 3, 4, 5]), m = kies([2, 3]), n2 = n1 * m, p = rnd(1, n1 - 1), q;
+        if (v === 1) { q = rnd(1, n2 - 1); return { tekst: br(p, n1) + " + " + br(q, n2) + " = " + br("?", n2), spreek: breukWoord(p, n1) + " plus " + breukWoord(q, n2), antw: p * m + q, uitleg: stappen(["Maak gelijknamig: " + br(p, n1) + " = " + br(p * m, n2), p * m + " + " + q + " = " + (p * m + q) + ", dus <b>" + br(p * m + q, n2) + "</b>"]) }; }
+        q = rnd(1, p * m - 1); return { tekst: br(p, n1) + " − " + br(q, n2) + " = " + br("?", n2), spreek: breukWoord(p, n1) + " min " + breukWoord(q, n2), antw: p * m - q, uitleg: stappen(["Maak gelijknamig: " + br(p, n1) + " = " + br(p * m, n2), p * m + " − " + q + " = " + (p * m - q) + ", dus <b>" + br(p * m - q, n2) + "</b>"]) };
+      }
+      if (v === 3) {
+        var bk = kies([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [1, 20], [3, 20], [1, 25], [1, 50]]), f = 100 / bk[1];
+        return { tekst: br(bk[0], bk[1]) + " als kommagetal = ?", spreek: breukWoord(bk[0], bk[1]) + " als kommagetal", antw: bk[0] / bk[1], uitleg: bk[1] === 10 ? br(bk[0], 10) + " is " + bk[0] + " tienden: <b>" + g(bk[0] / 10) + "</b>." : "Maak de noemer 100: " + br(bk[0], bk[1]) + " = " + br(bk[0] * f, 100) + " = <b>" + g(bk[0] / bk[1]) + "</b>." };
+      }
+      if (v === 4) {
+        n0 = kies([2, 3, 4, 5, 6, 8]); var heel = rnd(1, 3); t0 = rnd(1, n0 - 1); var tot = heel * n0 + t0;
+        if (Math.random() < 0.5) return { tekst: br(tot, n0) + " = ? hele en " + br(t0, n0), spreek: breukWoord(tot, n0) + " is hoeveel hele en " + breukWoord(t0, n0) + "?", antw: heel, uitleg: "Een hele is " + br(n0, n0) + ". In " + tot + " passen " + heel + " keer " + n0 + " (" + heel * n0 + "), en er blijft " + t0 + " over. Dus <b>" + heel + "</b> hele en " + br(t0, n0) + "." };
+        return { tekst: heel + " " + br(t0, n0) + " = " + br("?", n0), spreek: heel + " en " + breukWoord(t0, n0) + " is hoeveel " + (NOEMER[n0] || "") + "?", antw: tot, uitleg: stappen([heel + " hele = " + br(heel * n0, n0), heel * n0 + " + " + t0 + " = " + tot + ", dus <b>" + br(tot, n0) + "</b>"]) };
+      }
+      var L = [[2, 3], [3, 4], [3, 5], [2, 5], [4, 5], [5, 6], [3, 8], [5, 8], [1, 3], [1, 4]], x = kies(L), y = kies(L);
+      while (x[0] * y[1] === y[0] * x[1]) y = kies(L);
+      var M = kgv(x[1], y[1]), gx = x[0] / x[1] > y[0] / y[1] ? x : y, kx = gx === x ? y : x;
+      return { tekst: "Welke breuk is groter?", keuzes: keuzes(br(gx[0], gx[1]), [br(kx[0], kx[1])]), uitleg: "Maak ze gelijknamig: " + br(x[0], x[1]) + " = " + br(x[0] * M / x[1], M) + " en " + br(y[0], y[1]) + " = " + br(y[0] * M / y[1], M) + ". Dus " + br(gx[0], gx[1]) + " is groter." };
+    },
+    procent7: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2, 3]) : kies([1, 2, 3, 4]);
+      if (v === 0) { var p = n === 1 ? rnd(1, 9) * 10 : rnd(5, 95); return { tekst: "Hoeveel procent is gekleurd?", antw: p, eenheid: "%", model: honderdveld(p), toonModel: true, uitleg: "Er zijn 100 hokjes. " + p + " van de 100 is <b>" + p + "%</b>." }; }
+      var STAP = { 1: 100, 5: 20, 10: 10, 20: 5, 25: 4, 50: 2, 75: 4 };
+      if (v === 1) {
+        var pc = kies(n === 1 ? [50, 10, 25] : [10, 20, 25, 50, 75, 5, 1]), st = STAP[pc], y = st * rnd(Math.ceil(40 / st), Math.floor(400 / st));
+        return { tekst: "Hoeveel is " + pc + "% van " + y + "?", antw: y * pc / 100, uitleg: procentUitleg(pc, y) };
+      }
+      if (v === 2) {
+        var kort = kies([10, 20, 25, 50]), prijs = STAP[kort] * rnd(Math.ceil(20 / STAP[kort]), Math.floor(150 / STAP[kort])), ding = kies(["jas", "fiets", "spelcomputer", "tent", "skateboard"]);
+        return { tekst: "Een " + ding + " kost € " + prijs + ". Je krijgt " + kort + "% korting. Hoeveel betaal je?", antw: prijs - prijs * kort / 100, eenheid: "€", uitleg: stappen([kort + "% van " + prijs + " = " + prijs * kort / 100, prijs + " − " + prijs * kort / 100 + " = <b>€ " + (prijs - prijs * kort / 100) + "</b>"]) };
+      }
+      if (v === 3) { var bp = kies(BREUKPROCENT.slice(0, 12)); return { tekst: "Hoeveel procent is " + br(bp[0], bp[1]) + "?", spreek: "Hoeveel procent is " + breukWoord(bp[0], bp[1]) + "?", antw: bp[2], eenheid: "%", uitleg: "Maak de noemer 100: " + br(bp[0], bp[1]) + " = " + br(bp[2], 100) + " = <b>" + bp[2] + "%</b>." }; }
+      var tot = kies([10, 20, 25, 50]), deel = rnd(1, tot - 1), pct = deel * 100 / tot;
+      var ctx = kies(["Van de " + tot + " kinderen gaan er " + deel + " met de fiets naar school.", "In een zak zitten " + tot + " knikkers. Er zijn " + deel + " rood.", "Bij een toets zijn er " + tot + " vragen. Tim heeft er " + deel + " goed."]);
+      return { tekst: ctx + " Hoeveel procent is dat?", antw: pct, eenheid: "%", uitleg: tot === 100 ? deel + " van de 100 = <b>" + pct + "%</b>." : "Maak er 100 van: × " + 100 / tot + ". " + deel + " van de " + tot + " = " + pct + " van de 100 = <b>" + pct + "%</b>." };
+    },
+    verh7: function (n) {
+      var v = n === 1 ? kies([0, 3]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([0, 1, 2, 4]);
+      if (v === 0) {
+        var S = kies([[100000, "1 cm op de kaart is 1 km in het echt", 1, "km"], [50000, "1 cm op de kaart is 500 m in het echt", 500, "m"], [25000, "1 cm op de kaart is 250 m in het echt", 250, "m"], [10000, "1 cm op de kaart is 100 m in het echt", 100, "m"]]);
+        var cm = n === 1 ? rnd(2, 9) : rnd(11, 95) / 10, r = Math.round(cm * S[2] * 10) / 10;
+        return { tekst: "Een kaart heeft schaal 1 : " + g(S[0]) + ". " + S[1][0].toUpperCase() + S[1].slice(1) + ". Hoeveel " + (S[3] === "km" ? "km" : "meter") + " is " + g(cm) + " cm op de kaart?", antw: r, eenheid: S[3], model: vtabel([["kaart (cm)", "1", g(cm)], ["echt (" + S[3] + ")", String(S[2]), "?"]]), uitleg: g(cm) + " × " + S[2] + " = <b>" + g(r) + " " + S[3] + "</b>." };
+      }
+      if (v === 1) {
+        var kg = kies([[1.5, "1,5 kilo"], [2, "2 kilo"], [0.5, "een halve kilo"], [2.5, "2,5 kilo"]]), per = rnd(2, 16), tot = kg[0] * per;
+        return { tekst: kg[1] + " kaas kost " + euro(Math.round(tot * 100)) + ". Wat kost 1 kilo?", antw: per, eenheid: "€", model: vtabel([["kilo", g(kg[0]), "1"], ["prijs (€)", g(tot), "?"]]), uitleg: euro(Math.round(tot * 100)) + " : " + g(kg[0]) + " = <b>€ " + per + "</b>." + (kg[0] === 0.5 ? " (Een halve kilo kost de helft, dus 1 kilo is het dubbele.)" : "") };
+      }
+      if (v === 2) {
+        var c1 = rnd(8, 19) * 5, c2 = c1 + kies([-15, -10, -5, 5, 10, 15]), a = kies([4, 6, 8]), b = kies([10, 12, 5]), ding = kies(["pakjes drinken", "repen", "potloden", "eieren"]);
+        var t1 = euro(a * c1), t2 = euro(b * c2), beste = c1 < c2 ? a + " voor " + t1 : b + " voor " + t2;
+        return { tekst: "Welke aanbieding is per stuk het voordeligst? " + ding[0].toUpperCase() + ding.slice(1) + ": " + a + " voor " + t1 + " of " + b + " voor " + t2 + "?", keuzes: keuzes(beste, [c1 < c2 ? b + " voor " + t2 : a + " voor " + t1]),
+          uitleg: stappen([t1 + " : " + a + " = " + euro(c1) + " per stuk", t2 + " : " + b + " = " + euro(c2) + " per stuk", "Dus <b>" + beste + "</b> is voordeliger"]) };
+      }
+      if (v === 3) {
+        var R = kies([[2, 3], [3, 4], [1, 2], [3, 5], [2, 5]]), k = rnd(2, n === 1 ? 4 : 8);
+        return { tekst: "In een klas zijn er " + R[0] + " jongens op elke " + R[1] + " meisjes. Er zijn " + R[1] * k + " meisjes. Hoeveel jongens zijn er?", antw: R[0] * k, model: vtabel([["meisjes", String(R[1]), String(R[1] * k)], ["jongens", String(R[0]), "?"]]), uitleg: R[1] * k + " is " + k + " keer " + R[1] + ". Dus " + k + " × " + R[0] + " = <b>" + R[0] * k + "</b> jongens." };
+      }
+      var van = kies([[4, 6], [4, 10], [6, 9], [2, 5]]), basis = van[0] === 6 ? kies([300, 600]) : kies([200, 300, 400, 500, 600]), uit = basis * van[1] / van[0];
+      return { tekst: "Voor " + van[0] + " personen heb je " + basis + " gram pasta nodig. Hoeveel gram heb je nodig voor " + van[1] + " personen?", antw: uit, eenheid: "g", model: vtabel([["personen", String(van[0]), "1", String(van[1])], ["gram", String(basis), "", "?"]]), uitleg: stappen(["1 persoon: " + basis + " : " + van[0] + " = " + g(basis / van[0]) + " gram", van[1] + " personen: " + van[1] + " × " + g(basis / van[0]) + " = <b>" + g(uit) + " gram</b>"]) };
+    },
+    inhoud7: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 3, 4]) : kies([1, 2, 3, 4]), l, b, h;
+      if (v === 0) { l = rnd(2, 4); b = rnd(2, 3); h = rnd(1, 3); return { tekst: "Hoeveel blokjes zitten er in deze balk?", antw: l * b * h, model: balkSVG(l, b, h, { raster: true }), toonModel: true, uitleg: stappen(["Onderste laag: " + l + " × " + b + " = " + l * b + " blokjes", "Er zijn " + h + " lagen: " + l * b + " × " + h + " = <b>" + l * b * h + "</b>"]) }; }
+      if (v === 1) { l = rnd(2, 10); b = rnd(2, 6); h = rnd(2, 8); var e = kies(["cm", "m"]); return { tekst: "Wat is de inhoud van deze balk?", antw: l * b * h, eenheid: e + "³", model: balkSVG(l, b, h, { maten: e }), toonModel: true, uitleg: "Inhoud = lengte × breedte × hoogte: " + l + " × " + b + " × " + h + " = <b>" + l * b * h + " " + e + "³</b>." }; }
+      if (v === 2) { l = rnd(3, 8); b = rnd(2, 5); h = rnd(2, 5); return { tekst: "Een aquarium is " + l * 10 + " cm lang, " + b * 10 + " cm breed en " + h * 10 + " cm hoog. Hoeveel liter water past erin?", antw: l * b * h, eenheid: "l", model: balkSVG(l, b, h, { maten: "dm" }), uitleg: stappen(["Reken in dm: " + l + " dm × " + b + " dm × " + h + " dm = " + l * b * h + " dm³", "1 dm³ = 1 liter, dus <b>" + l * b * h + " liter</b>"]) }; }
+      if (v === 3) {
+        var C = kies([["m³", "liter", 1000], ["liter", "dl", 10], ["liter", "cl", 100], ["dm³", "liter", 1], ["liter", "ml", 1000]]), t = rnd(11, 49);
+        if (C[2] === 1) t = rnd(2, 40) * 10;
+        if (Math.random() < 0.5) return { tekst: g(t / 10) + " " + C[0] + " = ? " + C[1], antw: t * C[2] / 10, eenheid: C[1] === "liter" ? "l" : C[1], uitleg: "1 " + C[0] + " = " + C[2] + " " + C[1] + ". " + g(t / 10) + " × " + C[2] + " = <b>" + g(t * C[2] / 10) + " " + C[1] + "</b>." };
+        return { tekst: g(t * C[2] / 10) + " " + C[1] + " = ? " + C[0], antw: t / 10, eenheid: C[0] === "liter" ? "l" : C[0], uitleg: "1 " + C[0] + " = " + C[2] + " " + C[1] + ". " + g(t * C[2] / 10) + " : " + C[2] + " = <b>" + g(t / 10) + " " + C[0] + "</b>." };
+      }
+      l = rnd(2, 6); b = rnd(2, 5);
+      if (Math.random() < 0.5) return { tekst: "Een kamer is " + l + " m lang en " + b + " m breed. Hoeveel m² vloerbedekking heb je nodig?", antw: l * b, eenheid: "m²", model: rechthoek(l, b, { maten: "m" }), uitleg: l + " × " + b + " = <b>" + l * b + " m²</b>." };
+      return { tekst: "Een terras is " + l + " m bij " + b + " m. Je legt tegels van 50 cm bij 50 cm. Hoeveel tegels heb je nodig?", antw: 4 * l * b, model: rechthoek(l * 2, b * 2, { raster: true }), uitleg: stappen(["In 1 meter passen 2 tegels van 50 cm", "In de lengte " + 2 * l + " tegels, in de breedte " + 2 * b, 2 * l + " × " + 2 * b + " = <b>" + 4 * l * b + "</b> tegels"]) };
+    },
+    tijd7: function (n) {
+      var v = n === 1 ? kies([0, 1, 4]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([1, 2, 3, 4]);
+      if (v === 0) { var t = rnd(2, 5), s = kies([60, 70, 80, 90, 100, 120]); return { tekst: "Een auto rijdt in " + t + " uur " + t * s + " km. Hoeveel km per uur is dat gemiddeld?", antw: s, eenheid: "km/u", model: vtabel([["uur", String(t), "1"], ["km", String(t * s), "?"]]), uitleg: t * s + " : " + t + " = <b>" + s + " km per uur</b>." }; }
+      if (v === 1) { var sp = kies([12, 16, 20, 24, 60, 80]), deel = kies([["een half uur", 0.5, "de helft"], ["een kwartier", 0.25, "een kwart"], ["drie kwartier", 0.75, "drie kwart"]]); return { tekst: "Je fietst " + sp + " km per uur. Hoe ver kom je in " + deel[0] + "?", antw: sp * deel[1], eenheid: "km", uitleg: deel[0][0].toUpperCase() + deel[0].slice(1) + " is " + deel[2] + " van een uur. " + deel[2][0].toUpperCase() + deel[2].slice(1) + " van " + sp + " = <b>" + g(sp * deel[1]) + " km</b>." }; }
+      if (v === 2) { var sn = kies([60, 80, 90, 120]), f = kies([0.5, 1.5, 2, 2.5, 0.25]), dist = sn * f; return { tekst: "Een trein rijdt " + sn + " km per uur. Hoeveel minuten doet hij over " + g(dist) + " km?", antw: f * 60, eenheid: "min", model: vtabel([["km", String(sn), g(dist)], ["minuten", "60", "?"]]), uitleg: g(dist) + " km is " + g(f) + " keer " + sn + " km. " + g(f) + " × 60 = <b>" + f * 60 + " minuten</b>." }; }
+      if (v === 3) { var st = rnd(20, 23) * 60 + rnd(0, 11) * 5, du = rnd(10, 40) * 10, eind = st + du; return { tekst: "Een bus vertrekt om " + uu(st) + " en komt de volgende dag om " + uu(eind) + " aan. Hoeveel minuten duurt de reis?", antw: du, eenheid: "min", uitleg: stappen([uu(st) + " tot 24.00: " + (1440 - st) + " minuten", "00.00 tot " + uu(eind) + ": " + (eind - 1440) + " minuten", "Samen <b>" + du + " minuten</b>"]) }; }
+      var d = kies([["1,5 uur", 90, "minuten", "min", 1.5, 60], ["2,5 uur", 150, "minuten", "min", 2.5, 60], ["0,25 uur", 15, "minuten", "min", 0.25, 60], ["0,75 uur", 45, "minuten", "min", 0.75, 60], ["1,25 uur", 75, "minuten", "min", 1.25, 60], ["1,2 uur", 72, "minuten", "min", 1.2, 60], ["2,5 minuut", 150, "seconden", "sec", 2.5, 60], ["0,5 minuut", 30, "seconden", "sec", 0.5, 60]]);
+      return { tekst: "Hoeveel " + d[2] + " is " + d[0] + "?", antw: d[1], eenheid: d[3], uitleg: "1 " + (d[2] === "minuten" ? "uur" : "minuut") + " = 60 " + d[2] + ". " + g(d[4]) + " × 60 = <b>" + d[1] + " " + d[2] + "</b>." };
+    },
+    data7: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2]) : kies([0, 1, 2, 3]);
+      if (v === 0) return gemiddeldeVraag(n, false);
+      if (v === 1) {
+        var namen = schud(["fiets", "lopend", "auto", "bus"]), parts = [[namen[0], 0.5], [namen[1], 0.25], [namen[2], 0.125], [namen[3], 0.125]], tot = kies([40, 80, 120, 160, 200]), i = rnd(0, 2), woord = ["de helft", "een kwart", "een achtste"][i];
+        return { tekst: "Er zijn " + tot + " kinderen. Hoeveel kinderen komen " + (namen[i] === "lopend" ? "lopend" : "met de " + namen[i]) + " naar school?", antw: tot * parts[i][1], model: cirkelDiagram(parts, "Hoe kom je naar school?"), toonModel: true, uitleg: (namen[i][0].toUpperCase() + namen[i].slice(1)) + " is " + woord + " van de cirkel. " + woord[0].toUpperCase() + woord.slice(1) + " van " + tot + " = <b>" + tot * parts[i][1] + "</b>." };
+      }
+      if (v === 2) return dienstVraag();
+      var k = 3, gem = rnd(10, 20), a = gem + rnd(-4, 4), b = gem + rnd(-4, 4), c = gem * k - a - b;
+      return { tekst: "Het gemiddelde van drie getallen is " + gem + ". Twee getallen zijn " + a + " en " + b + ". Wat is het derde getal?", antw: c, uitleg: stappen(["Samen moeten ze 3 × " + gem + " = " + gem * 3 + " zijn", a + " + " + b + " = " + (a + b), gem * 3 + " − " + (a + b) + " = <b>" + c + "</b>"]) };
+    },
+    meetkunde7: function (n) {
+      var v = n === 1 ? kies([0, 4]) : n === 2 ? kies([0, 1, 2, 3]) : kies([1, 2, 3, 5]);
+      if (v === 0) { var d = kies([30, 45, 60, 75, 90, 90, 110, 130, 150]), soort = d < 90 ? "een scherpe hoek" : d === 90 ? "een rechte hoek" : "een stompe hoek"; return { tekst: "Wat voor hoek is dit?", keuzes: keuzes(soort, ["een scherpe hoek", "een rechte hoek", "een stompe hoek"].filter(function (x) { return x !== soort; })), model: hoekSVG(d), toonModel: true, uitleg: "Een rechte hoek is 90° (zoals de hoek van een blad papier). Kleiner is scherp, groter is stomp. Dit is <b>" + soort + "</b>." }; }
+      if (v === 1) { var goed = kies(["A", "H", "M", "T", "U", "V", "W"]); return { tekst: "Welke letter heeft een spiegelas?", keuzes: keuzes(goed, schud(["F", "G", "J", "L", "N", "P", "R", "S", "Z"]).slice(0, 3)), uitleg: "Als je <b>" + goed + "</b> in het midden dubbelvouwt, vallen de twee helften precies op elkaar." }; }
+      if (v === 2) { var V = kies([["driehoek", 3], ["vierkant", 4], ["vijfhoek", 5], ["zeshoek", 6]]), z = rnd(3, 12); return { tekst: "Een regelmatige " + V[0] + " heeft zijden van " + z + " cm. Wat is de omtrek?", antw: V[1] * z, eenheid: "cm", model: vormSVG(V[0], GROEN), toonModel: true, uitleg: "Alle " + V[1] + " zijden zijn even lang: " + V[1] + " × " + z + " = <b>" + V[1] * z + " cm</b>." }; }
+      if (v === 3) { var F = kies([["Hoeveel vlakken heeft een kubus?", 6], ["Hoeveel ribben heeft een kubus?", 12], ["Hoeveel hoekpunten heeft een kubus?", 8], ["Hoeveel vlakken heeft een piramide met een vierkante bodem?", 5], ["Hoeveel hoekpunten heeft een piramide met een vierkante bodem?", 5], ["Hoeveel ribben heeft een piramide met een vierkante bodem?", 8]]); return { tekst: F[0], antw: F[1], uitleg: "Het antwoord is <b>" + F[1] + "</b>. Stel je een dobbelsteen of een piramide voor en tel rustig." }; }
+      if (v === 4) { var G = kies([["Hoeveel graden is een rechte hoek?", 90], ["Hoeveel graden is een halve draai?", 180], ["Hoeveel graden is een hele draai?", 360], ["Hoeveel graden is een kwartslag?", 90]]); return { tekst: G[0], antw: G[1], eenheid: "°", uitleg: "Een hele draai is 360°, een halve 180°, een kwartslag (rechte hoek) 90°. Dus <b>" + G[1] + "°</b>." }; }
+      var h1 = rnd(3, 8) * 10, h2 = rnd(3, 8) * 10; if (h1 + h2 >= 170) h2 = 40;
+      return { tekst: "In een driehoek zijn twee hoeken " + h1 + "° en " + h2 + "°. Hoe groot is de derde hoek?", antw: 180 - h1 - h2, eenheid: "°", uitleg: "De drie hoeken van een driehoek zijn samen 180°. 180 − " + h1 + " − " + h2 + " = <b>" + (180 - h1 - h2) + "°</b>." };
+    },
+    geld7: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2, 3]) : kies([0, 2, 3, 4]);
+      if (v === 0) { var bet = kies([2000, 5000, 10000]), prijs = rnd(Math.floor(bet / 300), bet / 100 - 2) * 100 + rnd(1, 19) * 5, rond = Math.ceil(prijs / 100) * 100;
+        return { tekst: "Je koopt iets van " + euro(prijs) + " en betaalt met " + euro(bet) + ". Hoeveel krijg je terug?", antw: (bet - prijs) / 100, eenheid: "€", uitleg: stappen(["Tel op van " + euro(prijs) + " naar " + euro(rond) + ": " + euro(rond - prijs), "Van " + euro(rond) + " naar " + euro(bet) + ": " + euro(bet - rond), "Samen <b>" + euro(bet - prijs) + "</b>"]) }; }
+      if (v === 1) { var p = rnd(21, 99) * 5, k = rnd(2, 6), ding = kies(["kilo appels", "zak chips", "kaartje", "pak melk"]); return { tekst: "Eén " + ding + " kost " + euro(p) + ". Hoeveel kosten er " + k + "?", antw: k * p / 100, eenheid: "€", uitleg: stappen([k + " × " + Math.floor(p / 100) + " euro = " + k * Math.floor(p / 100) + " euro", k + " × " + p % 100 + " cent = " + k * (p % 100) + " cent", "Samen <b>" + euro(k * p) + "</b>"]) }; }
+      if (v === 2) { var c = rnd(100, 2000); while (c % 5 === 0) c = rnd(100, 2000); var r = Math.round(c / 5) * 5; return { tekst: "Je moet " + euro(c) + " betalen. Contant rond je af op 5 cent. Hoeveel betaal je?", antw: r / 100, eenheid: "€", uitleg: "Eindigt het op 1 of 2: omlaag naar 0. Op 3 of 4: omhoog naar 5. Op 6 of 7: omlaag naar 5. Op 8 of 9: omhoog naar 10. Dus <b>" + euro(r) + "</b>." }; }
+      if (v === 3) { var w = kies([150, 250, 350, 400, 500]), wk = rnd(6, 20); return { tekst: "Je spaart elke week " + euro(w) + ". Hoeveel weken duurt het tot je " + euro(w * wk) + " hebt?", antw: wk, uitleg: euro(w * wk) + " : " + euro(w) + " = <b>" + wk + " weken</b>." }; }
+      var pp = rnd(11, 49) * 10, aant = kies([4, 6, 8]);
+      return { tekst: "Actie: twee halen, één betalen. Eén pot pindakaas kost " + euro(pp) + ". Wat betaal je voor " + aant + " potten?", antw: aant / 2 * pp / 100, eenheid: "€", uitleg: stappen(["Je betaalt maar voor de helft: " + aant / 2 + " potten", aant / 2 + " × " + euro(pp) + " = <b>" + euro(aant / 2 * pp) + "</b>"]) };
+    },
+
+    // ---------------------------------------------------------- groep 8
+    getallen8: function (n) {
+      var v = n === 1 ? kies([0, 1, 2]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([1, 3, 4, 5]);
+      if (v === 0) {
+        var m = rnd(11, 99) / 10, eenh = kies(["miljoen", "miljoen", "miljard"]), f = eenh === "miljoen" ? 1e6 : 1e9, w = Math.round(m * 10) * f / 10;
+        return { tekst: "Hoe schrijf je " + g(m) + " " + eenh + " in cijfers?", keuzes: keuzes(g(w), uniek([g(w)], 4, function () { return g(kies([w / 10, w * 10, Math.floor(m) * f + (Math.round(m * 10) % 10) * f / 1000, Math.floor(m) * f + (Math.round(m * 10) % 10) * 1000])); }).slice(1)),
+          uitleg: "1 " + eenh + " = " + g(f) + ". " + g(m) + " " + eenh + " = <b>" + g(w) + "</b>." };
+      }
+      if (v === 1) { var a = -rnd(2, 12), b = rnd(1, 15); return { tekst: "'s Nachts was het " + g(a) + " °C. 's Middags was het " + b + " °C. Hoeveel graden is het warmer geworden?", antw: b - a, eenheid: "°", model: lijnSVG(-15, 15, { labels: [-15, -10, -5, 0, 5, 10, 15], streep: 1, groot: 5, sprongen: [[a, 0], [0, b]] }), uitleg: "Van " + g(a) + " naar 0 is " + -a + " graden, van 0 naar " + b + " is " + b + ". Samen <b>" + (b - a) + " graden</b>." }; }
+      if (v === 2) { var r = uniek([], 4, function () { return rnd(-15, 10); }), kl = Math.min.apply(null, r); return { tekst: "Welk getal is het kleinst?", keuzes: keuzes(g(kl), r.filter(function (x) { return x !== kl; }).map(g)), uitleg: "Onder nul: hoe verder van 0, hoe kleiner. <b>" + g(kl) + "</b> staat het meest links op de getallenlijn." }; }
+      if (v === 3) { var x = rnd(-9, -1); return { tekst: "Welk getal hoort bij de pijl?", keuzes: keuzes(g(x), uniek([g(x)], 4, function () { return g(kies([-x, x + 1, x - 1, x + 2])); }).slice(1)), model: lijnSVG(-10, 10, { labels: [-10, -5, 0, 5, 10], streep: 1, groot: 5, pijl: x }), toonModel: true, uitleg: "Links van 0 staan de negatieve getallen. De pijl staat " + -x + " stapjes links van 0: <b>" + g(x) + "</b>." }; }
+      if (v === 4) {
+        var y = rnd(1200000, 39800000); while (y % 1e6 >= 450000 && y % 1e6 <= 550000) y = rnd(1200000, 39800000);
+        var mm = Math.round(y / 1e6), ander = Math.floor(y / 1e6) === mm ? mm + 1 : mm - 1, tiende = Math.round(y / 1e5) / 10;
+        var opt = [mm + " miljoen", ander + " miljoen"]; if (tiende !== mm) opt.push(g(tiende) + " miljoen"); if (Math.round(y / 1e7) * 10 !== mm) opt.push(Math.round(y / 1e7) * 10 + " miljoen");
+        opt = opt.filter(function (o, i) { return opt.indexOf(o) === i; }); return { tekst: "Rond " + g(y) + " af op miljoenen.", keuzes: keuzes(opt[0], opt.slice(1)), uitleg: "Kijk naar het cijfer na de miljoenen: " + String(y)[String(y).length - 6] + ". " + (y % 1e6 < 5e5 ? "Minder dan 5, dus naar beneden" : "5 of meer, dus naar boven") + ": <b>" + mm + " miljoen</b>." };
+      }
+      var t = rnd(2, 8), dl = rnd(t + 2, t + 12), res = t - dl;
+      return { tekst: "Het is " + t + " °C. De temperatuur daalt " + dl + " graden. Hoeveel graden is het dan?", keuzes: keuzes(g(res) + " °C", uniek([g(res) + " °C"], 4, function () { return g(kies([-res, res + 2, res - 2, dl])) + " °C"; }).slice(1)), model: lijnSVG(-15, 15, { labels: [-15, -10, -5, 0, 5, 10, 15], streep: 1, groot: 5, sprongen: [[t, res]] }), uitleg: "Eerst " + t + " omlaag naar 0, dan nog " + (dl - t) + " onder nul: <b>" + g(res) + " °C</b>." };
+    },
+    komma8: function (n) {
+      var v = n === 1 ? kies([0, 1, 5]) : n === 2 ? kies([0, 1, 2, 3, 5]) : kies([1, 2, 3, 4]), t, k;
+      if (v === 0) {
+        var A = rnd(11, 99), B = A * 10 + kies([-15, -6, 4, 9, -2, 12, 23, -27]); while (B % 10 === 0 || B < 101 || B > 999) B = A * 10 + kies([-15, -6, 4, 9, -2, 12]);
+        var a = A / 100, b = B / 1000, hoog = a > b ? a : b;
+        return { tekst: "Welk getal is groter?", keuzes: keuzes(g(hoog), [g(hoog === a ? b : a)]), uitleg: "Maak ze even lang: " + (A * 10 / 1000).toFixed(3).replace(".", ",") + " en " + b.toFixed(3).replace(".", ",") + ". Dus <b>" + g(hoog) + "</b> is groter." };
+      }
+      if (v === 1) {
+        if (n === 3 && Math.random() < 0.5) { var h = kies([25, 75, 125, 15, 35, 45]); k = rnd(2, 8); return { tekst: som(h / 100, "×", k), antw: h * k / 100, uitleg: stappen([h + " × " + k + " = " + h * k + " honderdsten", "Dus <b>" + g(h * k / 100) + "</b>"]), spreek: g(h / 100) + " keer " + k }; }
+        t = rnd(2, 19); while (t % 10 === 0) t = rnd(2, 19); k = rnd(2, 9); return { tekst: som(t / 10, "×", k), antw: t * k / 10, uitleg: stappen([t + " × " + k + " = " + t * k + " tienden", "Dus <b>" + g(t * k / 10) + "</b>"]), spreek: g(t / 10) + " keer " + k };
+      }
+      if (v === 2) { k = rnd(2, 9); var q = rnd(2, 19); while (q % 10 === 0) q = rnd(2, 19); var p = q * k; return { tekst: som(p / 10, ":", k), antw: q / 10, uitleg: stappen([g(p / 10) + " is " + p + " tienden", p + " tienden : " + k + " = " + q + " tienden = <b>" + g(q / 10) + "</b>"]), spreek: g(p / 10) + " gedeeld door " + k }; }
+      if (v === 3) {
+        var x = rnd(1001, 9999); while (x % 10 === 5 || x % 10 === 0 || x % 100 === 50) x = rnd(1001, 9999);
+        if (Math.random() < 0.5) return { tekst: "Rond " + g(x / 1000) + " af op twee cijfers achter de komma.", antw: Math.round(x / 10) / 100, uitleg: "Kijk naar het derde cijfer achter de komma: " + x % 10 + (x % 10 < 5 ? " is minder dan 5, dus naar beneden" : " is 5 of meer, dus naar boven") + ": <b>" + g(Math.round(x / 10) / 100) + "</b>." };
+        var c = Math.round(x / 10); return { tekst: "Rond " + euro(c) + " af op hele euro's.", antw: Math.round(c / 100), eenheid: "€", uitleg: euro(c) + " ligt tussen € " + Math.floor(c / 100) + " en € " + (Math.floor(c / 100) + 1) + ", en dichter bij <b>€ " + Math.round(c / 100) + "</b>." };
+      }
+      if (v === 4) {
+        var w = kies([0, 1, 2]), y = rnd(11, 99); while (y % 10 === 0) y = rnd(11, 99);
+        if (w === 0) return { tekst: g(y / 100) + " × 1000 = ?", antw: y * 10, uitleg: "× 1000: elk cijfer schuift drie plekken naar links. <b>" + y * 10 + "</b>.", spreek: g(y / 100) + " keer 1000" };
+        if (w === 1) return { tekst: y + " : 1000 = ?", antw: y / 1000, uitleg: ": 1000: elk cijfer schuift drie plekken naar rechts. <b>" + g(y / 1000) + "</b>.", spreek: y + " gedeeld door 1000" };
+        return { tekst: g(y / 10) + " : 100 = ?", antw: y / 1000, uitleg: ": 100: elk cijfer schuift twee plekken naar rechts. <b>" + g(y / 1000) + "</b>.", spreek: g(y / 10) + " gedeeld door 100" };
+      }
+      var F = kies([[0.5, 2, "0,5 × is de helft"], [0.25, 4, "0,25 × is een kwart"], [0.1, 10, "0,1 × is een tiende"]]), z = F[1] * rnd(6, 40);
+      return { tekst: som(F[0], "×", z), antw: z / F[1], uitleg: F[2] + ": " + z + " : " + F[1] + " = <b>" + z / F[1] + "</b>.", spreek: g(F[0]) + " keer " + z };
+    },
+    breuk8: function (n) {
+      var v = n === 1 ? kies([0, 4]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([1, 2, 3, 5]), n0, t;
+      if (v === 0) { n0 = kies([3, 4, 5, 6, 8]); t = rnd(1, n0 - 1); var y = n0 * rnd(2, 12); return { tekst: br(t, n0) + " × " + y + " = ?", spreek: breukWoord(t, n0) + " keer " + y, antw: t * y / n0, uitleg: stappen([br(1, n0) + " van " + y + " = " + y + " : " + n0 + " = " + y / n0, br(t, n0) + " = " + t + " × " + y / n0 + " = <b>" + t * y / n0 + "</b>"]) }; }
+      if (v === 1) {
+        var P = kies([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [4, 6], [2, 7]]), b = P[0], d = P[1], L = kgv(b, d), a = rnd(1, b - 1), c = rnd(1, d - 1), plus = Math.random() < 0.5 || a / b === c / d;
+        if (!plus && a / b < c / d) { var tb = a, tbb = b; a = c; b = d; c = tb; d = tbb; }
+        var A = a * L / b, C = c * L / d, r = plus ? A + C : A - C;
+        return { tekst: br(a, b) + (plus ? " + " : " − ") + br(c, d) + " = " + br("?", L), spreek: breukWoord(a, b) + (plus ? " plus " : " min ") + breukWoord(c, d), antw: r, uitleg: stappen(["Maak gelijknamig (noemer " + L + "): " + br(a, b) + " = " + br(A, L) + " en " + br(c, d) + " = " + br(C, L), A + (plus ? " + " : " − ") + C + " = " + r + ", dus <b>" + br(r, L) + "</b>"]) };
+      }
+      if (v === 2) {
+        var Lb = [[2, 3], [3, 4], [3, 5], [2, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 10], [5, 12], [7, 12]], x = kies(Lb), z = kies(Lb);
+        while (x[0] * z[1] === z[0] * x[1]) z = kies(Lb);
+        var M = kgv(x[1], z[1]), gx = x[0] / x[1] > z[0] / z[1] ? x : z, kx = gx === x ? z : x;
+        return { tekst: "Welke breuk is groter?", keuzes: keuzes(br(gx[0], gx[1]), [br(kx[0], kx[1])]), uitleg: "Maak ze gelijknamig: " + br(x[0], x[1]) + " = " + br(x[0] * M / x[1], M) + " en " + br(z[0], z[1]) + " = " + br(z[0] * M / z[1], M) + ". Dus " + br(gx[0], gx[1]) + " is groter." };
+      }
+      if (v === 3) {
+        var bp = kies(BREUKPROCENT.slice(0, 12)), proc = Math.random() < 0.5, goed = proc ? bp[2] + "%" : g(bp[0] / bp[1]);
+        var fout = uniek([goed], 4, function () { var o = kies(BREUKPROCENT.slice(0, 12)); return proc ? kies([o[2] + "%", bp[0] + bp[1] + "%", bp[0] * 10 + "%"]) : kies([g(o[0] / o[1]), g(bp[0] / 10 + bp[1] / 100), g(bp[1] / 100 + bp[0] / 1000)]); }).slice(1);
+        return { tekst: "Wat is evenveel als " + br(bp[0], bp[1]) + "?", spreek: "Wat is evenveel als " + breukWoord(bp[0], bp[1]) + "?", keuzes: keuzes(goed, fout), uitleg: br(bp[0], bp[1]) + " = " + br(bp[2], 100) + " = " + g(bp[2] / 100) + " = " + bp[2] + "%. Dus <b>" + goed + "</b>." };
+      }
+      if (v === 4) { n0 = kies([3, 4, 5, 6, 8]); t = rnd(1, n0 - 1); var tot = n0 * rnd(3, 10); return { tekst: "Van de " + tot + " leerlingen heeft " + br(t, n0) + " een huisdier. Hoeveel leerlingen zijn dat?", spreek: "Van de " + tot + " leerlingen heeft " + breukWoord(t, n0) + " een huisdier. Hoeveel leerlingen zijn dat?", antw: t * tot / n0, uitleg: stappen([br(1, n0) + " van " + tot + " = " + tot / n0, br(t, n0) + " = " + t + " × " + tot / n0 + " = <b>" + t * tot / n0 + "</b>"]) }; }
+      var hh = rnd(1, 3), k = 2 * rnd(2, 6);
+      return { tekst: hh + " " + br(1, 2) + " × " + k + " = ?", spreek: hh + " en een half keer " + k, antw: (hh + 0.5) * k, uitleg: stappen([hh + " × " + k + " = " + hh * k, br(1, 2) + " × " + k + " = " + k / 2, hh * k + " + " + k / 2 + " = <b>" + (hh + 0.5) * k + "</b>"]) };
+    },
+    procent8: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2, 3]) : kies([1, 2, 3, 4]);
+      if (v === 0) { var pc = kies([15, 35, 12, 30, 40, 60, 5, 2, 45]), st = 100 / ggd(pc, 100), y = st * rnd(Math.ceil(40 / st), Math.floor(600 / st)); return { tekst: "Hoeveel is " + pc + "% van " + g(y) + "?", antw: y * pc / 100, uitleg: procentUitleg(pc, y) }; }
+      if (v === 1) {
+        var kort = kies([10, 20, 30, 25]), prijs = kort === 25 ? 4 * rnd(5, 40) * 100 : rnd(15, 99) * 100 + kies([0, 50]), korting = prijs * kort / 100, ding = kies(["schoenen", "een koptelefoon", "een fiets", "een jas"]);
+        return { tekst: "Je koopt " + ding + " van " + euro(prijs) + " met " + kort + "% korting. Hoeveel betaal je?", antw: (prijs - korting) / 100, eenheid: "€", uitleg: stappen([kort + "% van " + euro(prijs) + " = " + euro(korting), euro(prijs) + " − " + euro(korting) + " = <b>" + euro(prijs - korting) + "</b>"]) };
+      }
+      if (v === 2) {
+        var tot = kies([24, 40, 80, 120, 200, 60, 30]), stap = tot / ggd(tot, 100), deel = stap * rnd(1, Math.floor((tot - 1) / stap)), pct = deel * 100 / tot;
+        return { tekst: "Van de " + tot + " leerlingen hebben er " + deel + " een broer of zus. Hoeveel procent is dat?", antw: pct, eenheid: "%", uitleg: stappen([deel + " van de " + tot + " = " + br(deel, tot), "Dat is " + g(deel / tot) + " = <b>" + g(pct) + "%</b>"]) };
+      }
+      if (v === 3) {
+        if (Math.random() < 0.5) { var p2 = kies([10, 15, 20, 50]), y2 = 20 * rnd(2, 15); return { tekst: "Een kaartje kost € " + y2 + ". De prijs gaat " + p2 + "% omhoog. Wat kost het kaartje nu?", antw: y2 * (100 + p2) / 100, eenheid: "€", uitleg: stappen([p2 + "% van " + y2 + " = " + y2 * p2 / 100, y2 + " + " + y2 * p2 / 100 + " = <b>€ " + y2 * (100 + p2) / 100 + "</b>"]) }; }
+        var oud = kies([20, 25, 40, 50, 80, 200]), pp = kies([10, 20, 25, 50]), nieuw = oud * (100 + pp) / 100; if (nieuw % 1) { oud = 40; pp = 25; nieuw = 50; }
+        return { tekst: "Een klas had " + oud + " boeken. Nu zijn het er " + nieuw + ". Met hoeveel procent is het aantal gegroeid?", antw: pp, eenheid: "%", uitleg: stappen(["Erbij: " + nieuw + " − " + oud + " = " + (nieuw - oud), (nieuw - oud) + " van de " + oud + " = " + br(nieuw - oud, oud) + " = <b>" + pp + "%</b>"]) };
+      }
+      var o = 4 * rnd(5, 30), nw = o * 3 / 4;
+      if (Math.random() < 0.5) return { tekst: "Na 25% korting betaal je € " + nw + ". Wat was de oude prijs?", antw: o, eenheid: "€", uitleg: stappen(["Je betaalt 75%: dat is drie kwart", "Eén kwart = " + nw + " : 3 = " + nw / 3, "Vier kwart = 4 × " + nw / 3 + " = <b>€ " + o + "</b>"]) };
+      var o2 = 10 * rnd(3, 30), n2 = o2 * 0.8;
+      return { tekst: "Na 20% korting betaal je € " + n2 + ". Wat was de oude prijs?", antw: o2, eenheid: "€", uitleg: stappen(["Je betaalt 80%", "10% = " + n2 + " : 8 = " + n2 / 8, "100% = 10 × " + n2 / 8 + " = <b>€ " + o2 + "</b>"]) };
+    },
+    verh8: function (n) {
+      var v = n === 1 ? kies([0, 4]) : n === 2 ? kies([0, 1, 2, 4]) : kies([1, 2, 3, 4]);
+      var S = kies([[25000, 0.25, "250 m"], [50000, 0.5, "500 m"], [100000, 1, "1 km"], [200000, 2, "2 km"]]);
+      if (v === 0) { var cm = rnd(2, 12); return { tekst: "Een kaart heeft schaal 1 : " + g(S[0]) + ". Hoeveel km is " + cm + " cm op de kaart?", antw: cm * S[1], eenheid: "km", model: vtabel([["kaart (cm)", "1", String(cm)], ["echt (km)", g(S[1]), "?"]]), uitleg: stappen(["1 : " + g(S[0]) + " betekent: 1 cm is " + g(S[0]) + " cm in het echt = " + S[2], cm + " × " + g(S[1]) + " = <b>" + g(cm * S[1]) + " km</b>"]) }; }
+      if (v === 1) { var km = S[1] * rnd(2, 12); return { tekst: "Op een kaart met schaal 1 : " + g(S[0]) + " meet je een afstand die in het echt " + g(km) + " km is. Hoeveel cm is dat op de kaart?", antw: km / S[1], eenheid: "cm", model: vtabel([["kaart (cm)", "1", "?"], ["echt (km)", g(S[1]), g(km)]]), uitleg: stappen(["1 cm op de kaart = " + S[2], g(km) + " : " + g(S[1]) + " = <b>" + km / S[1] + " cm</b>"]) }; }
+      if (v === 2) { var k = kies([4, 5, 7, 9]), L = (k + 1) * rnd(1, 4) * 100; return { tekst: "Limonade maak je met 1 deel siroop op " + k + " delen water. Hoeveel ml siroop heb je nodig voor " + g(L) + " ml limonade?", antw: L / (k + 1), eenheid: "ml", uitleg: stappen(["1 + " + k + " = " + (k + 1) + " delen", g(L) + " : " + (k + 1) + " = <b>" + L / (k + 1) + " ml</b> siroop"]) }; }
+      if (v === 3) { var koers = kies([1.1, 1.2, 1.25, 1.5]), eu = rnd(2, 20) * 10, dol = Math.round(eu * koers * 100) / 100; return { tekst: "1 euro is " + g(koers) + " dollar. Hoeveel dollar krijg je voor € " + eu + "?", antw: dol, eenheid: "dollar", model: vtabel([["euro", "1", String(eu)], ["dollar", g(koers), "?"]]), uitleg: eu + " × " + g(koers) + " = <b>" + g(dol) + " dollar</b>." }; }
+      var R = kies([[1, 2], [2, 3], [1, 3], [3, 5], [1, 4]]), tot = (R[0] + R[1]) * rnd(5, 30);
+      return { tekst: "Anna en Bram verdelen € " + tot + " in de verhouding " + R[0] + " : " + R[1] + ". Hoeveel krijgt Bram?", antw: R[1] * tot / (R[0] + R[1]), eenheid: "€", uitleg: stappen([R[0] + " + " + R[1] + " = " + (R[0] + R[1]) + " delen", "1 deel = " + tot + " : " + (R[0] + R[1]) + " = " + tot / (R[0] + R[1]), "Bram krijgt " + R[1] + " delen: <b>€ " + R[1] * tot / (R[0] + R[1]) + "</b>"]) };
+    },
+    meten8: function (n) {
+      var v = n === 1 ? kies([0, 1, 3]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([1, 2, 3, 4]), t;
+      if (v === 0 || v === 1) {
+        var C = v === 0 ? kies([["m²", "dm²", 100], ["m²", "cm²", 10000], ["ha", "m²", 10000], ["are", "m²", 100], ["km²", "ha", 100]]) : kies([["m³", "liter", 1000], ["dm³", "liter", 1], ["liter", "cm³", 1000], ["m³", "dm³", 1000], ["dl", "ml", 100]]);
+        t = rnd(11, 49); while (t % 10 === 0) t = rnd(11, 49); if (C[2] === 1) t = rnd(2, 40) * 10;
+        var e1 = C[0] === "liter" ? "l" : C[0], e2 = C[1] === "liter" ? "l" : C[1];
+        if (Math.random() < 0.5) return { tekst: g(t / 10) + " " + C[0] + " = ? " + C[1], antw: t * C[2] / 10, eenheid: e2, uitleg: "1 " + C[0] + " = " + g(C[2]) + " " + C[1] + ". " + g(t / 10) + " × " + g(C[2]) + " = <b>" + g(t * C[2] / 10) + " " + C[1] + "</b>." };
+        return { tekst: g(t * C[2] / 10) + " " + C[1] + " = ? " + C[0], antw: t / 10, eenheid: e1, uitleg: "1 " + C[0] + " = " + g(C[2]) + " " + C[1] + ". " + g(t * C[2] / 10) + " : " + g(C[2]) + " = <b>" + g(t / 10) + " " + C[0] + "</b>." };
+      }
+      if (v === 2) { var l = rnd(4, 9), b = rnd(3, 6), h = rnd(4, 9) / 2, lit = l * b * h; return { tekst: "Een bak is " + l * 10 + " cm lang, " + b * 10 + " cm breed en " + h * 10 + " cm hoog. Hoeveel liter past erin?", antw: lit, eenheid: "l", uitleg: stappen(["In dm: " + l + " × " + b + " × " + g(h) + " = " + g(lit) + " dm³", "1 dm³ = 1 liter: <b>" + g(lit) + " liter</b>"]) }; }
+      if (v === 3) { var bs = rnd(3, 12), hg = rnd(2, 9); if (bs * hg % 2) bs++; return { tekst: "Wat is de oppervlakte van deze driehoek?", antw: bs * hg / 2, eenheid: "cm²", model: driehoekSVG(bs, hg), toonModel: true, uitleg: "Oppervlakte driehoek = basis × hoogte : 2. " + bs + " × " + hg + " : 2 = <b>" + bs * hg / 2 + " cm²</b>." }; }
+      var d = rnd(2, 20), om = Math.round(314 * d) / 100;
+      return { tekst: "De omtrek van een cirkel is ongeveer 3,14 × de middellijn. De middellijn is " + d + " cm. Wat is de omtrek?", antw: om, eenheid: "cm", uitleg: "3,14 × " + d + " = <b>" + g(om) + " cm</b>." };
+    },
+    snelheid8: function (n) {
+      var v = n === 1 ? kies([0, 4]) : n === 2 ? kies([0, 1, 2, 3, 4]) : kies([0, 1, 2, 3]);
+      if (v === 0) { var s = kies([60, 90, 120, 30]), m = kies([10, 20, 30, 40]), d = s * m / 60; return { tekst: "Een auto rijdt " + s + " km per uur. Hoeveel km rijdt hij in " + m + " minuten?", antw: d, eenheid: "km", model: vtabel([["minuten", "60", String(m)], ["km", String(s), "?"]]), uitleg: stappen([s + " km per 60 minuten = " + g(s / 60) + " km per minuut", m + " × " + g(s / 60) + " = <b>" + g(d) + " km</b>"]) }; }
+      if (v === 1) { var w = kies([4, 5, 6]), af = w * kies([0.5, 1.5, 0.25, 2]); return { tekst: "Je wandelt " + w + " km per uur. Hoeveel minuten doe je over " + g(af) + " km?", antw: af / w * 60, eenheid: "min", uitleg: stappen([g(af) + " : " + w + " = " + g(af / w) + " uur", g(af / w) + " × 60 = <b>" + af / w * 60 + " minuten</b>"]) }; }
+      if (v === 2) { if (Math.random() < 0.5) { var vl = 800, uur = rnd(2, 6); return { tekst: "Een vliegtuig vliegt " + vl + " km per uur. Hoeveel uur duurt een vlucht van " + g(vl * uur) + " km?", antw: uur, eenheid: "uur", uitleg: g(vl * uur) + " : " + vl + " = <b>" + uur + " uur</b>." }; } var u2 = kies([1.5, 2.5, 3.5, 4.5]), sn = kies([80, 60, 100]); return { tekst: "Je rijdt " + g(u2) + " uur met " + sn + " km per uur. Hoeveel km is dat?", antw: u2 * sn, eenheid: "km", uitleg: g(u2) + " × " + sn + " = <b>" + g(u2 * sn) + " km</b>." }; }
+      if (v === 3) { var Z = kies([["New York", -6], ["Londen", -1], ["Tokio", 8], ["Dubai", 3]]), nu = rnd(8, 15), daar = nu + Z[1]; return { tekst: "In " + Z[0] + " is het " + Math.abs(Z[1]) + " uur " + (Z[1] < 0 ? "vroeger" : "later") + " dan hier. Hier is het " + nu + ".00 uur. Hoe laat is het in " + Z[0] + "?", keuzes: keuzes(uu(daar * 60), uniek([uu(daar * 60)], 4, function () { return uu((nu - Z[1] + kies([0, 1, -1])) * 60); }).slice(1)), uitleg: nu + (Z[1] < 0 ? " − " : " + ") + Math.abs(Z[1]) + " = <b>" + uu(daar * 60) + "</b>." }; }
+      var mm = kies([75, 90, 105, 135, 150, 45]); return { tekst: mm + " minuten = ? uur", antw: mm / 60, eenheid: "uur", uitleg: mm + " : 60 = <b>" + g(mm / 60) + " uur</b>. (" + Math.floor(mm / 60) + " uur en " + mm % 60 + " minuten)" };
+    },
+    data8: function (n) {
+      var v = n === 1 ? kies([0, 1]) : n === 2 ? kies([0, 1, 2, 3]) : kies([0, 1, 2, 4]);
+      if (v === 0) return gemiddeldeVraag(Math.max(n, 2), true);
+      if (v === 1) {
+        var P = kies([[40, 25, 20, 15], [50, 20, 20, 10], [35, 30, 25, 10], [45, 25, 15, 15]]), nm = schud(["voetbal", "hockey", "tennis", "zwemmen"]), parts = nm.map(function (x, i) { return [x + " " + P[i] + "%", P[i] / 100]; }), N = 20 * rnd(2, 20), i = rnd(0, 3);
+        return { tekst: "Er doen " + N + " kinderen mee. Hoeveel kinderen kiezen " + nm[i] + "?", antw: N * P[i] / 100, model: cirkelDiagram(parts, "Lievelingssport"), toonModel: true, uitleg: procentUitleg(P[i], N) };
+      }
+      if (v === 2) { var r = rnd(1, 6), b = rnd(1, 6); while (b === r) b = rnd(1, 6); return { tekst: "In een zak zitten " + r + " rode en " + b + " blauwe knikkers. Je pakt er zonder te kijken één. Hoe groot is de kans op rood?", keuzes: breukKeuzes(r, r + b, schud([[r, b], [b, r + b], [1, r + b], [1, r], [r, r + b + 1]])), uitleg: "Er zijn " + (r + b) + " knikkers, waarvan " + r + " rood. De kans is " + br(r, r + b) + "." }; }
+      if (v === 3) return dienstVraag();
+      var gem = rnd(13, 20), aa = gem + rnd(-4, 4), bb = gem + rnd(-4, 4), cc = gem + rnd(-4, 4), dd = gem * 4 - aa - bb - cc;
+      return { tekst: "Het gemiddelde van vier getallen is " + gem + ". Drie getallen zijn " + aa + ", " + bb + " en " + cc + ". Wat is het vierde getal?", antw: dd, uitleg: stappen(["Samen: 4 × " + gem + " = " + gem * 4, aa + " + " + bb + " + " + cc + " = " + (aa + bb + cc), gem * 4 + " − " + (aa + bb + cc) + " = <b>" + dd + "</b>"]) };
+    },
+    hoofd8: function (n) {
+      var v = n === 1 ? kies([0, 3]) : n === 2 ? kies([0, 1, 2, 3]) : kies([0, 1, 2]), a, b, c, k;
+      if (v === 0) {
+        k = kies([0, 1, 2, 3]); a = rnd(2, 9); b = rnd(2, 9); c = rnd(2, 9);
+        if (k === 0) return { tekst: a + " + " + b + " × " + c + " = ?", antw: a + b * c, uitleg: stappen(["Eerst keer: " + b + " × " + c + " = " + b * c, "Dan plus: " + a + " + " + b * c + " = <b>" + (a + b * c) + "</b>"]), spreek: a + " plus " + b + " keer " + c };
+        if (k === 1) return { tekst: "(" + a + " + " + b + ") × " + c + " = ?", antw: (a + b) * c, uitleg: stappen(["Eerst tussen haakjes: " + a + " + " + b + " = " + (a + b), (a + b) + " × " + c + " = <b>" + (a + b) * c + "</b>"]), spreek: "haakje " + a + " plus " + b + " haakje sluiten, keer " + c };
+        if (k === 2) { var q = b * c, top = q + rnd(1, 30); return { tekst: top + " − " + q + " : " + c + " = ?", antw: top - b, uitleg: stappen(["Eerst delen: " + q + " : " + c + " = " + b, "Dan min: " + top + " − " + b + " = <b>" + (top - b) + "</b>"]), spreek: top + " min " + q + " gedeeld door " + c }; }
+        var d = rnd(2, 9); if (a * b < c * d) { var tt = a; a = c; c = tt; tt = b; b = d; d = tt; }
+        return { tekst: a + " × " + b + " − " + c + " × " + d + " = ?", antw: a * b - c * d, uitleg: stappen(["Eerst keer: " + a + " × " + b + " = " + a * b + " en " + c + " × " + d + " = " + c * d, a * b + " − " + c * d + " = <b>" + (a * b - c * d) + "</b>"]), spreek: a + " keer " + b + " min " + c + " keer " + d };
+      }
+      if (v === 1) {
+        if (Math.random() < 0.5) { a = rnd(2, 9) * 1000 - 1; b = rnd(1200, 4800); return { tekst: som(a, "+", b), antw: a + b, uitleg: stappen([(a + 1) + " + " + b + " = " + (a + 1 + b), "1 te veel: <b>" + (a + b) + "</b>"]), spreek: a + " plus " + b }; }
+        var p = rnd(2, 9) * 100 - 1; k = rnd(2, 6); return { tekst: "Eén boek kost " + euro(p) + ". Wat kosten er " + k + "?", antw: p * k / 100, eenheid: "€", uitleg: stappen([k + " × " + euro(p + 1) + " = " + euro((p + 1) * k), "Per boek 1 cent te veel: " + euro((p + 1) * k) + " − " + euro(k) + " = <b>" + euro(p * k) + "</b>"]) };
+      }
+      if (v === 2) { var x = rnd(2, 9), y = rnd(2, 9) * 100, est = x * y, ax = g(x - 0.05), ay = y - kies([1, 2, 3]); return { tekst: "Ongeveer hoeveel is " + ax + " × " + ay + "?", spreek: "Ongeveer hoeveel is " + ax + " keer " + ay, keuzes: keuzes(g(est), [g(est * 10), g(est / 10), g(est * 2)]), uitleg: ax + " is ongeveer " + x + " en " + ay + " ongeveer " + y + ". " + x + " × " + y + " = <b>" + g(est) + "</b>." }; }
+      k = kies([0, 1, 2]);
+      if (k === 0) { b = 8 * rnd(2, 9); return { tekst: som(125, "×", b), antw: 125 * b, uitleg: stappen(["125 × 8 = 1000", b + " = 8 × " + b / 8 + ", dus 1000 × " + b / 8 + " = <b>" + 125 * b + "</b>"]), spreek: "125 keer " + b }; }
+      if (k === 1) { b = 4 * rnd(3, 25); return { tekst: som(0.25, "×", b), antw: b / 4, uitleg: "0,25 × is een kwart: " + b + " : 4 = <b>" + b / 4 + "</b>.", spreek: "0,25 keer " + b }; }
+      b = 2 * rnd(6, 24); return { tekst: som(15, "×", b), antw: 15 * b, uitleg: stappen(["15 × 2 = 30", "30 × " + b / 2 + " = <b>" + 15 * b + "</b>"]), spreek: "15 keer " + b };
+    },
+    geld8: function (n) {
+      var v = n === 1 ? kies([1, 3]) : n === 2 ? kies([0, 1, 2, 3]) : kies([0, 2, 3, 4]);
+      if (v === 0) {
+        var vast = kies([10, 15, 20, 25]), perA = kies([1, 2, 3]), perB = perA + kies([2, 3, 4]), keer = rnd(3, 12), A = vast + perA * keer, B = perB * keer; if (A === B) keer++, A = vast + perA * keer, B = perB * keer;
+        return { tekst: "Zwembad A: € " + vast + " per maand plus € " + perA + " per keer. Zwembad B: € " + perB + " per keer. Je gaat " + keer + " keer per maand. Welk zwembad is goedkoper?", keuzes: keuzes(A < B ? "zwembad A" : "zwembad B", [A < B ? "zwembad B" : "zwembad A"]), uitleg: stappen(["A: " + vast + " + " + keer + " × " + perA + " = € " + A, "B: " + keer + " × " + perB + " = € " + B, "Dus <b>zwembad " + (A < B ? "A" : "B") + "</b> is goedkoper"]) };
+      }
+      if (v === 1) { var inst = kies([3, 4, 5]), pkm = kies([2, 2.5, 3]), km = rnd(3, 15); return { tekst: "Een taxi kost € " + inst + " om in te stappen en " + euro(pkm * 100) + " per km. Wat kost een rit van " + km + " km?", antw: inst + pkm * km, eenheid: "€", uitleg: stappen([km + " × " + g(pkm) + " = " + g(pkm * km), g(pkm * km) + " + " + inst + " = <b>" + euro(Math.round((inst + pkm * km) * 100)) + "</b>"]) }; }
+      if (v === 2) { var i2 = kies([3, 4, 5]), p2 = kies([2, 2.5, 3]), k2 = rnd(3, 14), tot = i2 + p2 * k2; return { tekst: "Een taxi kost € " + i2 + " om in te stappen en " + euro(p2 * 100) + " per km. Een rit kost " + euro(Math.round(tot * 100)) + ". Hoeveel km was de rit?", antw: k2, eenheid: "km", uitleg: stappen(["Zonder instappen: " + g(tot) + " − " + i2 + " = " + g(tot - i2), g(tot - i2) + " : " + g(p2) + " = <b>" + k2 + " km</b>"]) }; }
+      if (v === 3) { var bedrag = kies([100, 200, 250, 400, 500, 1000]), rente = kies([1, 2, 3, 4]); return { tekst: "Je zet € " + bedrag + " op de bank. Je krijgt " + rente + "% rente per jaar. Hoeveel rente krijg je na 1 jaar?", antw: bedrag * rente / 100, eenheid: "€", uitleg: procentUitleg(rente, bedrag) }; }
+      var stuk = rnd(11, 39) * 10, aant = kies([3, 6, 9]);
+      return { tekst: "Actie: 3 halen, 2 betalen. Eén schrift kost " + euro(stuk) + ". Wat betaal je voor " + aant + " schriften?", antw: aant / 3 * 2 * stuk / 100, eenheid: "€", uitleg: stappen(["Van elke 3 betaal je er 2: je betaalt voor " + aant / 3 * 2 + " schriften", aant / 3 * 2 + " × " + euro(stuk) + " = <b>" + euro(aant / 3 * 2 * stuk) + "</b>"]) };
+    },
+    meetkunde8: function (n) {
+      var v = n === 1 ? kies([0, 4]) : n === 2 ? kies([0, 1, 2, 4]) : kies([1, 2, 3, 4]);
+      if (v === 0) { var h1 = rnd(3, 9) * 10, h2 = rnd(2, 8) * 10 + kies([0, 5]); if (h1 + h2 >= 170) h2 = 35; return { tekst: "In een driehoek zijn twee hoeken " + h1 + "° en " + h2 + "°. Hoe groot is de derde hoek?", antw: 180 - h1 - h2, eenheid: "°", uitleg: "Samen zijn de hoeken van een driehoek 180°. 180 − " + h1 + " − " + h2 + " = <b>" + (180 - h1 - h2) + "°</b>." }; }
+      if (v === 1) { var m = kies([5, 10, 15, 20, 30, 45]); return { tekst: "Hoeveel graden draait de grote wijzer in " + m + " minuten?", antw: m * 6, eenheid: "°", uitleg: "In 60 minuten draait hij 360°, dus 6° per minuut. " + m + " × 6 = <b>" + m * 6 + "°</b>." }; }
+      if (v === 2) { var a = rnd(7, 11) * 10, b = rnd(7, 11) * 10, c = rnd(6, 11) * 10, d = 360 - a - b - c; return { tekst: "Een vierhoek heeft hoeken van " + a + "°, " + b + "° en " + c + "°. Hoe groot is de vierde hoek?", antw: d, eenheid: "°", uitleg: "De hoeken van een vierhoek zijn samen 360°. 360 − " + a + " − " + b + " − " + c + " = <b>" + d + "°</b>." }; }
+      if (v === 3) { var r = rnd(2, 5); return { tekst: "Je bouwt een kubus van " + r + " bij " + r + " bij " + r + " blokjes. Hoeveel blokjes heb je nodig?", antw: r * r * r, model: balkSVG(r, r, r, { raster: true }), uitleg: r + " × " + r + " × " + r + " = <b>" + r * r * r + "</b>." }; }
+      var F = kies([["vierkant", "4"], ["rechthoek", "2"], ["gelijkzijdige driehoek", "3"], ["regelmatige zeshoek", "6"]]);
+      return { tekst: "Hoeveel symmetrieassen heeft een " + F[0] + "?", keuzes: keuzes(F[1], ["1", "2", "3", "4", "6"].filter(function (x) { return x !== F[1]; }).slice(0, 3)), uitleg: "Een " + F[0] + " kun je op <b>" + F[1] + "</b> manieren zo vouwen dat de helften precies op elkaar passen." };
+    },
+    mix8: function (n) { return GEN[kies(["getallen8", "komma8", "breuk8", "procent8", "verh8", "meten8", "snelheid8", "data8", "hoofd8", "geld8", "meetkunde8"])](n); }
+  });
   function uitlegKlok(h, m) {
     var w = tijdWoorden(h, m);
     if (m === 0) return "De grote wijzer staat op de 12, de kleine op de " + h + ": <b>" + w + "</b>.";
@@ -1143,6 +1635,98 @@
     vlot: [{ id: "tafelsAlle", titel: "Alle tafels tot 10", icoon: "✖️" }, { id: "deeltafels", titel: "Deeltafels", icoon: "➗" }, { id: "tienvoud", titel: "Rekenen met nullen", icoon: "🚀" }]
   };
 
+  GROEPEN.groep7 = {
+    etappes: [
+      { id: "groot", titel: "Getallen tot 10 miljoen", icoon: "🔢", gen: ["groot7"], snap: [
+        ["Grote getallen lees je in groepjes van drie: 4.<b>725</b>.<b>300</b> is vier miljoen zevenhonderdvijfentwintigduizend driehonderd.", null],
+        ["Afronden op tienduizendtallen: 386.200 ligt dichter bij 390.000 dan bij 380.000. Dus <b>390.000</b>.", function () { return lijnSVG(380000, 390000, { pijl: 386200, labels: [380000, 385000, 390000], streep: 1000 }); }]] },
+      { id: "komma", titel: "Kommagetallen", icoon: "🔟", gen: ["komma7"], snap: [
+        ["Het eerste cijfer achter de komma zijn de <b>tienden</b>, het tweede de <b>honderdsten</b>. In 3,47 is de 4 vier tienden en de 7 zeven honderdsten.", null],
+        ["Tussen 0,3 en 0,4 zitten nog 10 stapjes van 0,01. De pijl staat bij <b>0,37</b>.", function () { return lijnSVG(0.3, 0.4, { labels: [0.3, 0.35, 0.4], streep: 0.01, groot: 0.05, pijl: 0.37 }); }],
+        ["Vergelijken? Maak ze even lang: 0,5 = 0,50 en dat is meer dan 0,45.", null]] },
+      { id: "hoofd", titel: "Handig rekenen", icoon: "🧠", gen: ["hoofd7"], snap: [
+        ["399 + 250: reken 400 + 250 = 650. Je deed er 1 te veel bij, dus <b>649</b>.", null],
+        ["25 × 16: 25 × 4 = 100 en 16 = 4 × 4. Dus 100 × 4 = <b>400</b>.", null],
+        ["Schatten: 498 × 21 is ongeveer 500 × 20 = <b>10.000</b>.", null]] },
+      { id: "keerdeel", titel: "Vermenigvuldigen en delen", icoon: "✖️", gen: ["keerdeel7"], snap: [
+        ["34 × 26: splits de 26. 34 × 20 = 680 en 34 × 6 = 204. Samen <b>884</b>.", function () { return vtabel([["", "20", "6", "samen"], ["34 ×", "680", "204", "884"]]); }],
+        ["852 : 6: splits 852 in 600 + 240 + 12. Dat is 100 + 40 + 2 = <b>142</b>.", null],
+        ["Delen met rest: 130 eieren in doosjes van 12. 10 doosjes is 120, er blijven <b>10</b> over.", null]] },
+      { id: "breuken", titel: "Breuken", icoon: "🍕", gen: ["breuk7"], snap: [
+        ["Vereenvoudigen: deel teller en noemer door hetzelfde getal. " + br(6, 8) + " = " + br(3, 4) + " (allebei : 2).", function () { return breukSVG(6, 8, "strook") + breukSVG(3, 4, "strook", BLAUW); }],
+        ["Optellen met verschillende noemers? Maak ze eerst <b>gelijknamig</b>: " + br(1, 2) + " + " + br(1, 4) + " = " + br(2, 4) + " + " + br(1, 4) + " = " + br(3, 4) + ".", null],
+        [br(7, 4) + " is meer dan een hele: " + br(4, 4) + " + " + br(3, 4) + " = 1 " + br(3, 4) + ".", null]] },
+      { id: "procent", titel: "Procenten", icoon: "💯", gen: ["procent7"], snap: [
+        ["Procent betekent <b>per honderd</b>. 35% is 35 van de 100 hokjes.", function () { return honderdveld(35); }],
+        ["50% is de helft, 25% een kwart, 10% een tiende. 10% van 80 is 80 : 10 = <b>8</b>.", null],
+        ["20% korting op € 40: 10% is 4, dus 20% is 8. Je betaalt 40 − 8 = <b>€ 32</b>.", null]] },
+      { id: "verhouding", titel: "Verhoudingen en schaal", icoon: "🗺️", gen: ["verh7"], snap: [
+        ["Schaal 1 : 100.000 betekent: 1 cm op de kaart is 100.000 cm in het echt. Dat is <b>1 km</b>.", function () { return vtabel([["kaart (cm)", "1", "5"], ["echt (km)", "1", "5"]]); }],
+        ["Welke is voordeliger? Reken de prijs per stuk uit. 6 voor € 4,20 is € 0,70 per stuk.", null]] },
+      { id: "inhoud", titel: "Oppervlakte en inhoud", icoon: "📦", gen: ["inhoud7"], snap: [
+        ["Inhoud van een balk = lengte × breedte × hoogte. 4 × 3 × 2 = <b>24</b> blokjes.", function () { return balkSVG(4, 3, 2, { raster: true }); }],
+        ["1 dm³ is een kubus van 10 bij 10 bij 10 cm. Daar past precies <b>1 liter</b> in. 1 m³ = 1000 liter.", null]] },
+      { id: "tijd", titel: "Snelheid en tijd", icoon: "🚆", gen: ["tijd7"], snap: [
+        ["Snelheid: 80 km per uur betekent dat je in 1 uur 80 km rijdt. In 3 uur is dat 3 × 80 = <b>240 km</b>.", function () { return vtabel([["uur", "1", "3"], ["km", "80", "240"]]); }],
+        ["1,5 uur is 1 uur en een half uur: 60 + 30 = <b>90 minuten</b>.", null]] },
+      { id: "data", titel: "Gemiddelde en diagrammen", icoon: "📊", gen: ["data7"], snap: [
+        ["Het <b>gemiddelde</b>: tel alles op en deel door het aantal. 6, 8 en 10: 24 : 3 = <b>8</b>.", null],
+        ["In een cirkeldiagram is de hele cirkel alles samen. Hier komt de helft met de fiets.", function () { return cirkelDiagram([["fiets", 0.5], ["lopend", 0.25], ["auto", 0.125], ["bus", 0.125]], "Hoe kom je naar school?"); }]] },
+      { id: "meetkunde", titel: "Hoeken en vormen", icoon: "📐", gen: ["meetkunde7"], snap: [
+        ["Een <b>rechte hoek</b> is 90°. Een kleinere hoek is <b>scherp</b>, een grotere is <b>stomp</b>.", function () { return '<div class="rm-geldrij">' + hoekSVG(45) + hoekSVG(90) + hoekSVG(130) + "</div>"; }],
+        ["Een figuur is <b>symmetrisch</b> als je hem zo kunt vouwen dat de twee helften precies op elkaar passen.", null]] },
+      { id: "geld", titel: "Rekenen met geld", icoon: "💶", gen: ["geld7"], snap: [
+        ["Wisselgeld: je betaalt € 50 voor € 23,65. Tel op: + € 0,35 = € 24, + € 26 = € 50. Terug: <b>€ 26,35</b>.", null],
+        ["Contant betalen? Dan rond je af op 5 cent. € 4,97 wordt <b>€ 4,95</b>, € 4,98 wordt <b>€ 5,00</b>.", null]] }
+    ],
+    vlot: [{ id: "breukProcent", titel: "Breuken, kommagetallen en procenten", icoon: "💯" }, { id: "tafelsAlle", titel: "Alle tafels tot 10", icoon: "✖️" }, { id: "tienvoud", titel: "Rekenen met nullen", icoon: "🚀" }]
+  };
+  GROEPEN.groep8 = {
+    etappes: [
+      { id: "getallen", titel: "Grote en negatieve getallen", icoon: "🌡️", gen: ["getallen8"], snap: [
+        ["1 miljoen = 1.000.000 (6 nullen). 1 miljard = 1.000.000.000 (9 nullen). 2,5 miljoen = <b>2.500.000</b>.", null],
+        ["Onder nul staan de <b>negatieve getallen</b>: −1, −2, −3 … Van −4 naar 3 is 4 + 3 = <b>7</b> graden warmer.", function () { return lijnSVG(-10, 10, { labels: [-10, -5, 0, 5, 10], streep: 1, groot: 5, sprongen: [[-4, 0], [0, 3]] }); }]] },
+      { id: "komma", titel: "Rekenen met kommagetallen", icoon: "🔟", gen: ["komma8"], snap: [
+        ["0,4 × 6: reken 4 × 6 = 24 tienden. Dat is <b>2,4</b>.", null],
+        ["7,5 : 3: 75 tienden : 3 = 25 tienden = <b>2,5</b>.", null],
+        ["0,5 × 36 is de helft van 36: <b>18</b>. 0,25 × is een kwart.", null]] },
+      { id: "breuken", titel: "Breuken", icoon: "🍕", gen: ["breuk8"], snap: [
+        [br(2, 3) + " × 15: eerst " + br(1, 3) + " van 15 = 5, dan 2 × 5 = <b>10</b>.", null],
+        [br(1, 3) + " + " + br(1, 4) + ": maak de noemers gelijk (12). " + br(4, 12) + " + " + br(3, 12) + " = " + br(7, 12) + ".", null],
+        [br(3, 4) + " = 0,75 = 75%. Breuken, kommagetallen en procenten kun je in elkaar omzetten.", function () { return honderdveld(75); }]] },
+      { id: "procent", titel: "Procenten", icoon: "💯", gen: ["procent8"], snap: [
+        ["35% van 60: 10% = 6, dus 30% = 18 en 5% = 3. Samen <b>21</b>.", null],
+        ["18 van de 24 in procenten: " + br(18, 24) + " = " + br(3, 4) + " = <b>75%</b>.", null],
+        ["Na 25% korting betaal je € 30. Dat is 75% (drie kwart). Eén kwart is € 10, dus de oude prijs was <b>€ 40</b>.", null]] },
+      { id: "verhouding", titel: "Verhoudingen en schaal", icoon: "🗺️", gen: ["verh8"], snap: [
+        ["Schaal 1 : 50.000: 1 cm is 50.000 cm = 500 m = 0,5 km. 6 cm is dus <b>3 km</b>.", function () { return vtabel([["kaart (cm)", "1", "6"], ["echt (km)", "0,5", "3"]]); }],
+        ["Verdelen in de verhouding 1 : 2 betekent 3 delen. Van € 60 is 1 deel € 20. De ene krijgt € 20, de ander <b>€ 40</b>.", null]] },
+      { id: "meten", titel: "Oppervlakte en inhoud", icoon: "📦", gen: ["meten8"], snap: [
+        ["Bij oppervlakte is elke stap <b>× 100</b>: 1 m² = 100 dm² = 10.000 cm². 1 hectare = 10.000 m².", null],
+        ["Bij inhoud is elke stap <b>× 1000</b>: 1 m³ = 1000 dm³ = 1000 liter. 1 liter = 1000 cm³.", null],
+        ["Oppervlakte driehoek = basis × hoogte : 2. Hier 8 × 5 : 2 = <b>20 cm²</b>.", function () { return driehoekSVG(8, 5); }]] },
+      { id: "snelheid", titel: "Snelheid en tijd", icoon: "🚆", gen: ["snelheid8"], snap: [
+        ["90 km per uur in 20 minuten: 20 minuten is " + br(1, 3) + " uur. 90 : 3 = <b>30 km</b>.", function () { return vtabel([["minuten", "60", "20"], ["km", "90", "30"]]); }],
+        ["Tijdzones: in New York is het 6 uur vroeger. Is het hier 15.00, dan is het daar <b>09.00</b>.", null]] },
+      { id: "data", titel: "Gemiddelde, diagrammen en kans", icoon: "📊", gen: ["data8"], snap: [
+        ["Een cirkeldiagram met procenten: van 200 kinderen kiest 40% voetbal. 10% is 20, dus 40% is <b>80</b>.", function () { return cirkelDiagram([["voetbal 40%", 0.4], ["hockey 25%", 0.25], ["tennis 20%", 0.2], ["zwemmen 15%", 0.15]], "Lievelingssport"); }],
+        ["<b>Kans</b>: 3 rode en 5 blauwe knikkers. De kans op rood is " + br(3, 8) + ": 3 van de 8.", null]] },
+      { id: "hoofd", titel: "Handig rekenen en volgorde", icoon: "🧠", gen: ["hoofd8"], snap: [
+        ["Volgorde: eerst wat tussen <b>haakjes</b> staat, dan <b>keer en delen</b>, dan <b>plus en min</b>. 3 + 4 × 5 = 3 + 20 = <b>23</b>.", null],
+        ["Handig: 7,99 × 3 = 8 × 3 − 0,03 = <b>23,97</b>. 125 × 8 = <b>1000</b>.", null]] },
+      { id: "geld", titel: "Geld en verbanden", icoon: "💶", gen: ["geld8"], snap: [
+        ["Taxi: € 4 instappen en € 2 per km. 6 km kost 4 + 6 × 2 = <b>€ 16</b>.", null],
+        ["Welk abonnement is goedkoper? Reken ze allebei uit voor hetzelfde aantal keer.", null]] },
+      { id: "meetkunde", titel: "Meetkunde", icoon: "📐", gen: ["meetkunde8"], snap: [
+        ["De hoeken van een driehoek zijn samen <b>180°</b>. Van een vierhoek samen <b>360°</b>.", null],
+        ["De grote wijzer draait in 60 minuten rond: 360°. Dat is <b>6° per minuut</b>.", function () { return klokSVG(12, 15); }]] },
+      { id: "mix", titel: "Alles op een rij", icoon: "🎓", gen: ["mix8"], snap: [
+        ["Hier komt alles van groep 8 door elkaar, zoals op de eindtoets. Lees elke vraag goed en reken stap voor stap.", null],
+        ["Tip: <b>schat</b> eerst wat ongeveer het antwoord moet zijn. Dan zie je snel of je uitkomst kan kloppen.", null]] }
+    ],
+    vlot: [{ id: "breukProcent", titel: "Breuken, kommagetallen en procenten", icoon: "💯" }, { id: "aanvul", titel: "Aanvullen tot 100, 1000 en 1", icoon: "🎯" }, { id: "tienvoud", titel: "Rekenen met nullen", icoon: "🚀" }]
+  };
+
   // Vlot rekenen: de feiten die je moet onthouden (kerndoel 10A: memoriseren)
   function feiten(id) {
     var f = [], a, b;
@@ -1163,6 +1747,20 @@
     if (id === "tienvoud") for (a = 2; a <= 9; a++) for (b = 2; b <= 9; b++) {
       if ((a * 7 + b) % 2) f.push({ k: a * b * 10 + ":" + a, t: a * b * 10 + " : " + a, a: b * 10 });
       else f.push({ k: a + "x" + b * 10, t: a + " × " + b * 10, a: a * b * 10 });
+    }
+    if (id === "breukProcent") {
+      BREUKPROCENT.forEach(function (x) {
+        f.push({ k: "p" + x[0] + "_" + x[1], t: br(x[0], x[1]) + " = ?%", a: x[2] });
+        f.push({ k: "k" + x[0] + "_" + x[1], t: br(x[0], x[1]) + " als kommagetal", a: x[0] / x[1] });
+      });
+      [[10, [30, 40, 60, 80, 120, 250]], [25, [20, 40, 80, 100, 200]], [50, [30, 70, 90, 150, 500]], [20, [50, 40, 150]], [75, [40, 80, 100]]].forEach(function (x) {
+        x[1].forEach(function (y) { f.push({ k: "v" + x[0] + "_" + y, t: x[0] + "% van " + y, a: x[0] * y / 100 }); });
+      });
+    }
+    if (id === "aanvul") {
+      for (a = 7; a < 100; a += 6) f.push({ k: "h" + a, t: a + " + ? = 100", a: 100 - a });
+      for (a = 50; a < 1000; a += 75) f.push({ k: "d" + a, t: a + " + ? = 1000", a: 1000 - a });
+      for (a = 5; a < 100; a += 10) f.push({ k: "e" + a, t: g(a / 100) + " + ? = 1", a: (100 - a) / 100 });
     }
     if (id === "deeltafels") for (b = 2; b <= 10; b++) for (a = 1; a <= 10; a++) f.push({ k: a * b + ":" + b, t: a * b + " : " + b, a: a });
     return f;
@@ -1323,7 +1921,7 @@
       if (a === "volgende") { sluit(true); return o.volgende(); }
       if (beantwoord) return;
       if (t.hasAttribute("data-k")) return controleer(Number(t.getAttribute("data-k")));
-      if (t.hasAttribute("data-d")) { var d = t.getAttribute("data-d"); if (d === "," && antw.indexOf(",") >= 0) return; if (antw.replace(",", "").length >= 6) return; antw += d; return toonAntw(); }
+      if (t.hasAttribute("data-d")) { var d = t.getAttribute("data-d"); if (d === "," && antw.indexOf(",") >= 0) return; if (antw.replace(",", "").length >= 9) return; antw += d; return toonAntw(); }
       if (a === "wis") { antw = antw.slice(0, -1); return toonAntw(); }
       if (t.hasAttribute("data-c")) { mandje.push(Number(t.getAttribute("data-c"))); mandje.sort(function (x, y) { return y - x; }); return tekenMandje(); }
       if (t.hasAttribute("data-uit")) { mandje.splice(Number(t.getAttribute("data-uit")), 1); return tekenMandje(); }
@@ -1335,7 +1933,7 @@
       if (ev.key === "Escape") return sluit();
       if (beantwoord) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); var vb = s.querySelector('[data-a="verder"]'); if (vb) vb.click(); } return; }
       if (!v || v.keuzes || v.lijn || v.betaal) return;
-      if (/^[0-9]$/.test(ev.key)) { if (antw.replace(",", "").length < 6) antw += ev.key; toonAntw(); }
+      if (/^[0-9]$/.test(ev.key)) { if (antw.replace(",", "").length < 9) antw += ev.key; toonAntw(); }
       else if ((ev.key === "," || ev.key === ".") && antw.indexOf(",") < 0) { antw += ","; toonAntw(); }
       else if (ev.key === "Backspace") { antw = antw.slice(0, -1); toonAntw(); }
       else if (ev.key === "Enter") { ev.preventDefault(); controleer(); }

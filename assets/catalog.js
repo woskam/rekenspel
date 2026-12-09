@@ -94,6 +94,12 @@ window.ARTGAMES = {
     { vak: "rekenen", type: "les", niveaus: ["groep6"],
       emoji: "🔢", titel: "Rekenen groep 6", tekst: "Getallen tot 100.000, keer en delen, breuken, kommagetallen, oppervlakte, tijd en verhoudingen. Met uitleg en vlot rekenen.",
       id: "reken-groep6", href: "rekenen/groep6/", label: "Oefen" },
+    { vak: "rekenen", type: "les", niveaus: ["groep7"],
+      emoji: "🔢", titel: "Rekenen groep 7", tekst: "Grote getallen, kommagetallen, breuken, procenten, schaal, inhoud, snelheid en het gemiddelde. Met uitleg en vlot rekenen.",
+      id: "reken-groep7", href: "rekenen/groep7/", label: "Oefen" },
+    { vak: "rekenen", type: "les", niveaus: ["groep8"],
+      emoji: "🔢", titel: "Rekenen groep 8", tekst: "Negatieve getallen, breuken, procenten, schaal, inhoud, kans en de rekenvolgorde. Met een eindtoets-mix en vlot rekenen.",
+      id: "reken-groep8", href: "rekenen/groep8/", label: "Oefen" },
 
     { vak: "rekenen", type: "spel", niveaus: ["groep7", "groep8", "brugklas"],
       emoji: "✏️", titel: "Tafels oefenen", tekst: "Grote tafels van 11 tot 25 met uitleg over slimme rekenstrategieën.",

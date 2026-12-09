@@ -10,7 +10,7 @@ Draai daarna tools/meta.py en tools/sitemap.py.
 import html, os
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-V = "2"
+V = "3"
 
 # groep → (titel, korte uitleg, onderwerpen, klaar?)
 GROEPEN = {
@@ -22,8 +22,10 @@ GROEPEN = {
                ["Getallen tot 1000", "Optellen en aftrekken", "Alle tafels en delen", "Klok op de minuut", "Geld met komma", "Grafieken"], True),
     "groep6": ("Groep 6", "Getallen tot 100.000, keer en delen, breuken, kommagetallen, oppervlakte, tijd en verhoudingen.",
                ["Getallen tot 100.000", "Vermenigvuldigen en delen", "Breuken", "Kommagetallen", "Omtrek en oppervlakte", "Verhoudingen"], True),
-    "groep7": ("Groep 7", "Breuken, procenten, kommagetallen, schaal en de rekenmachine.", [], False),
-    "groep8": ("Groep 8", "Alles op een rij richting 1S: breuken, procenten, verhoudingen en meten.", [], False),
+    "groep7": ("Groep 7", "Getallen tot 10 miljoen, kommagetallen, breuken, procenten, schaal, inhoud, snelheid en het gemiddelde.",
+               ["Grote getallen", "Kommagetallen", "Breuken en procenten", "Schaal en verhoudingen", "Inhoud en snelheid", "Gemiddelde"], True),
+    "groep8": ("Groep 8", "Alles op een rij richting 1S: negatieve getallen, breuken, procenten, schaal, inhoud, kans en de rekenvolgorde.",
+               ["Negatieve getallen", "Breuken en procenten", "Verhoudingen en schaal", "Oppervlakte en inhoud", "Kans en diagrammen", "Alles op een rij"], True),
 }
 BRON = ('Gebaseerd op de <a href="https://www.slo.nl/thema/meer/actualisatie-kerndoelen-examenprogramma/actualisatie-kerndoelen/definitieve-conceptkerndoelen-rekenen/">kerndoelen rekenen en wiskunde</a> (SLO, 2026) '
         'en de <a href="https://www.slo.nl/publish/pages/3176/tussendoelen-rekenen-wiskunde-po-2017_1.pdf">tussendoelen rekenen-wiskunde</a> (SLO, 2017).')
@@ -86,7 +88,7 @@ def groepspagina(gid, naam, uitleg, onderwerpen):
 
 def overzicht():
     out = kop("Rekenen oefenen per groep: met uitleg en vlot rekenen | ArtGames",
-              "Gratis rekenen oefenen voor groep 3, 4, 5 en 6, groep 7 en 8 volgen. Met uitleg, oefenen, een meesterproef en elke dag vlot rekenen. Zonder account.",
+              "Gratis rekenen oefenen voor groep 3 tot en met 8. Met uitleg, oefenen, een meesterproef en elke dag vlot rekenen. Zonder account.",
               "/rekenen/")
     kaarten = ""
     for gid, (naam, uitleg, onderwerpen, klaar) in GROEPEN.items():
