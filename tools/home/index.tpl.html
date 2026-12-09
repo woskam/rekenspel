@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtGames · Engels en topografie oefenen met spellen</title>
+<meta name="description" content="Gratis Engels en topografie oefenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app. Zonder reclame en zonder account.">
+<meta name="apple-itunes-app" content="app-id=6836407113">
+<link rel="icon" href="app/img/icon.png">
+<link rel="apple-touch-icon" href="app/img/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+/* ---------- Kop ---------- */
+.top { padding-bottom: 150px; }
+.top::after { height: 90px; }
+.hero { position: relative; z-index: 1; text-align: center; padding: 34px 0 0; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.2rem); font-weight: 900; letter-spacing: -.035em; line-height: .98; margin: 0 0 18px; }
+.hero h1 .hl { position: relative; white-space: nowrap; color: #fff6c9; }
+.hero h1 .hl::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .16em; border-radius: 99px; background: #ffd23f; z-index: -1; transform: rotate(-1.5deg); opacity: .9; }
+.hero .lead { margin: 0 auto; max-width: 46ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+.chips-top { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chips-top span { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 13px; font-weight: 800; font-size: .9rem; }
+
+/* ---------- Twee deuren ---------- */
+.deuren { position: relative; z-index: 2; margin-top: -130px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.deur { position: relative; overflow: hidden; border-radius: 34px; color: #fff; min-height: 540px; padding: 30px 30px 28px; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(10,40,80,.22); isolation: isolate; }
+.deur.en { background: radial-gradient(120% 90% at 100% 0%, #6db5ff 0%, rgba(109,181,255,0) 55%), linear-gradient(160deg, #2a62e0 0%, #3d86f2 60%, #59a7ff 100%); }
+.deur.topo { background: linear-gradient(160deg, #2A7FE0 0%, #35AFCF 55%, #5CCB9A 100%); }
+.deur .kopje { display: flex; align-items: center; gap: 12px; }
+.deur .kopje img { width: 54px; height: 54px; border-radius: 15px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.deur .kopje small { display: block; font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.deur h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 900; margin: 0; line-height: 1; letter-spacing: -.03em; }
+.deur .wat { margin: 14px 0 0; font-size: 1.05rem; opacity: .96; max-width: 30ch; }
+.deur .podium { position: relative; flex: 1; min-height: 270px; margin: 8px 0 14px; }
+.deur .knoppen { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: relative; z-index: 3; }
+.btn.wit { background: #fff; color: #17324d; box-shadow: 0 10px 22px rgba(0,0,0,.15); padding: 13px 20px; font-size: 1.02rem; }
+.btn.wit:hover { transform: translateY(-1px); }
+.store.soon { background: rgba(10,25,40,.55); box-shadow: none; }
+.deur .klein { margin-top: 12px; font-size: .88rem; opacity: .9; font-weight: 700; position: relative; z-index: 3; }
+
+/* telefoontjes */
+.tel { position: absolute; width: 170px; background: #0b0f12; border-radius: 30px; padding: 7px; box-shadow: 0 24px 44px rgba(5,20,50,.35); }
+.tel img { border-radius: 24px; width: 100%; height: auto; aspect-ratio: 506/1100; object-fit: cover; object-position: top; background: #dfe9f3; }
+.deur.en .tel { right: 6%; top: -6px; transform: rotate(5deg); }
+
+/* Engels: tekstballonnen */
+.bel { position: absolute; background: #fff; color: #17324d; font-weight: 900; border-radius: 18px; padding: 10px 15px; font-size: 1.15rem; box-shadow: 0 14px 28px rgba(5,20,50,.22); opacity: 0; transform: scale(.6) translateY(10px); animation: pop 6s infinite; white-space: nowrap; }
+.bel::after { content: ""; position: absolute; bottom: -7px; left: 22px; width: 16px; height: 16px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.bel.b1 { left: 2%; top: 14px; animation-delay: .2s; }
+.bel.b2 { left: 14%; top: 92px; animation-delay: 1.2s; background: #ffd23f; }
+.bel.b3 { left: 0; top: 172px; animation-delay: 2.2s; }
+.bel.b4 { left: 22%; top: 238px; animation-delay: 3.2s; background: #6fe3a1; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) translateY(10px); } 6%, 80% { opacity: 1; transform: scale(1) translateY(0); } 9% { transform: scale(1.06); } 92%, 100% { opacity: 0; transform: scale(.9) translateY(-6px); } }
+
+/* Topo: kaart die inkleurt */
+.kaart { position: absolute; right: -3%; top: -40px; height: 370px; width: auto; filter: drop-shadow(0 18px 26px rgba(5,40,60,.25)); }
+.kaart .pv { fill: rgba(255,255,255,.88); stroke: #fff; stroke-width: 5; stroke-linejoin: round; transition: fill .55s ease; }
+.kaart .wt { fill: #3fb2d3; }
+.kaart .rv { fill: none; stroke: #3fb2d3; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.kaart .lbl { opacity: 0; transition: opacity .25s; }
+.kaart .lbl.aan { opacity: 1; }
+.kaart .lbl rect { fill: #fff; filter: drop-shadow(0 8px 10px rgba(0,0,0,.18)); }
+.kaart .lbl text { font: 900 66px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #17324d; }
+.kaart .lbl circle { fill: #e5484d; stroke: #fff; stroke-width: 6; }
+.teller { position: absolute; left: 0; bottom: 8px; background: rgba(255,255,255,.95); color: #17324d; border-radius: 16px; padding: 10px 14px; font-weight: 900; box-shadow: 0 12px 26px rgba(5,40,60,.2); line-height: 1.2; }
+.teller small { display: block; font-weight: 700; color: #56656d; font-size: .78rem; }
+.teller .balk { height: 8px; width: 150px; border-radius: 9px; background: #e3ebe8; margin-top: 6px; overflow: hidden; }
+.teller .balk i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #35AFCF, #5CCB9A); border-radius: 9px; transition: width .5s ease; }
+.vlagje { position: absolute; left: 4%; top: 10px; font-size: 2.2rem; transform: rotate(-10deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+
+@media (max-width: 880px) {
+  .deuren { grid-template-columns: 1fr; }
+  .deur { min-height: 500px; }
+}
+@media (max-width: 480px) {
+  .deur { padding: 24px 20px 22px; border-radius: 28px; }
+  .tel { width: 140px; }
+  .kaart { height: 280px; }
+  .bel { font-size: 1rem; }
+  .bel.b4 { display: none; }
+  .kolom .card { padding: 14px; gap: 12px; }
+  .kolom .card .icon { width: 42px; height: 42px; font-size: 1.3rem; }
+  .kolom .card .go { display: none; }
+}
+
+/* ---------- Kies je groep ---------- */
+.kies { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px 28px; box-shadow: var(--shadow); }
+.kies-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.kies-kop h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.kies .choices { gap: 10px; }
+.kies .choice { font-size: 1.05rem; padding: 10px 20px; }
+#verder:not(:empty) { margin-bottom: 18px; }
+.verder { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--soft); border-radius: 18px; padding: 14px 18px; }
+.verder b { display: block; font-size: 1.1rem; }
+.verder span { color: var(--muted); font-size: .95rem; }
+.streak { font-weight: 800; color: var(--orange); white-space: nowrap; }
+.uitslag { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.uitslag[hidden] { display: none; }
+.kolom, .kolom .grid, .kolom .card { min-width: 0; }
+.kolom h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.15rem; }
+.kolom h3 img { width: 30px; height: 30px; border-radius: 9px; }
+.kolom .grid { grid-template-columns: 1fr; gap: 12px; }
+.kolom .card { flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px; }
+.kolom .card .icon { margin: 0; flex: none; width: 50px; height: 50px; font-size: 1.6rem; }
+.kolom .card h3 { font-size: 1.05rem; margin: 0; }
+.kolom .card p { font-size: .9rem; }
+.kolom .card .go { margin-left: auto; padding-left: 6px; }
+.kolom.en .icon { background: #e5f0ff; } .kolom.topo .icon { background: #e3f5ee; }
+.done { background: #e6f6ec; color: #23824a; font-weight: 800; font-size: .75rem; border-radius: 999px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+.leeg { background: var(--soft); border-radius: 18px; padding: 18px; color: var(--muted); }
+.leeg b { color: var(--ink); display: block; }
+@media (prefers-color-scheme: dark) { .done { background: #183626; color: #7fdca0; } .kolom.en .icon, .kolom.topo .icon { background: var(--soft); } }
+@media (max-width: 760px) { .uitslag { grid-template-columns: 1fr; } .kies { padding: 20px 16px; } .kies .choices { gap: 8px; } .kies .choice { font-size: .95rem; padding: 8px 14px; } }
+
+/* ---------- Showcases ---------- */
+.show { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 80px 0 10px; }
+.show.omgekeerd .tekst { order: 2; }
+.label-klein { display: inline-block; font-weight: 900; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.show.topo-s .label-klein { color: #1f9a8a; }
+.show h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.02; }
+.show p { color: var(--muted); font-size: 1.08rem; margin: 0 0 18px; }
+.punten { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+.punten li { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; }
+.punten li span { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--soft); font-size: 1.1rem; }
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.meer { font-weight: 800; text-decoration: none; }
+.rij-tel { position: relative; height: 470px; border-radius: 34px; overflow: hidden; }
+.show.en-s .rij-tel { background: linear-gradient(160deg, #2a62e0, #59a7ff); }
+.show.topo-s .rij-tel { background: linear-gradient(160deg, #2A7FE0, #35AFCF 55%, #5CCB9A); }
+.rij-tel .tel { width: 148px; top: 50%; }
+.rij-tel .t1 { left: 50%; transform: translate(-138%, -46%) rotate(-7deg); }
+.rij-tel .t2 { left: 50%; transform: translate(-50%, -54%); z-index: 2; width: 168px; }
+.rij-tel .t3 { left: 50%; transform: translate(38%, -46%) rotate(7deg); }
+@media (max-width: 880px) {
+  .show { grid-template-columns: 1fr; gap: 26px; padding-top: 60px; }
+  .show.omgekeerd .tekst { order: 0; }
+  .rij-tel { height: 380px; }
+  .rij-tel .tel { width: 118px; } .rij-tel .t2 { width: 134px; }
+}
+
+/* ---------- Vertrouwen ---------- */
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 80px; }
+.trust div { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+.trust b { display: block; font-size: 1.05rem; margin: 6px 0 2px; }
+.trust span { font-size: 1.8rem; }
+.trust p { margin: 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 880px) { .trust { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Leerkrachten en meer ---------- */
+.duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+.blok { border-radius: 26px; padding: 26px 28px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: block; transition: transform .15s; }
+a.blok:hover { transform: translateY(-3px); }
+.blok > span:first-child { font-size: 1.9rem; }
+.blok h3 { margin: 6px 0 4px; font-size: 1.3rem; }
+.blok p { margin: 0; color: var(--muted); }
+.blok .go { display: inline-block; margin-top: 10px; font-weight: 800; }
+.blok.lk { background: #17324d; color: #fff; border: 0; }
+.blok.lk p { color: rgba(255,255,255,.82); } .blok.lk .go { color: #ffd23f; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* ---------- Privacy en voortgang ---------- */
+.private { color: var(--muted); font-size: .92rem; text-align: center; margin: 40px 0 0; }
+.private button { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.spelers-rij { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.spelers-rij .choice { font-size: .88rem; padding: 5px 12px; }
+.choice.add { border-style: dashed; color: var(--muted); }
+.mee { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; margin: 16px auto 0; max-width: 720px; box-shadow: var(--shadow); }
+.mee h3 { margin: 0 0 6px; }
+.mee p { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+.mee-rij { display: flex; gap: 8px; flex-wrap: wrap; }
+.mee-rij input { flex: 1 1 260px; font: inherit; font-size: .9rem; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
+.btn.licht { background: var(--soft); color: var(--ink); }
+.mee-melding { margin: 10px 0 0 !important; font-weight: 700; color: var(--ink) !important; }
+.mee-gevonden { border: 2px solid #65cf8a; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0 0 18px; max-width: none; box-shadow: none; }
+.mee-gevonden[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bel { animation: none; opacity: 1; transform: none; }
+  .kaart .pv { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <nav class="nav on-brand">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="app/img/icon.png" alt="">ArtGames</a>
+      <div class="nav-links"><a href="#kies">Spelen</a><a href="leerkrachten/">Voor leerkrachten</a><a class="pill" href="#apps">📱 De apps</a></div>
+    </div>
+  </nav>
+  <header class="hero wrap">
+    <h1>Leren dat voelt<br>als <span class="hl">spelen</span>.</h1>
+    <p class="lead">Engels en topografie voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app.</p>
+    <div class="chips-top"><span>✓ Gratis</span><span>✓ Geen reclame</span><span>✓ Geen account</span></div>
+  </header>
+</div>
+
+<main class="wrap">
+  <div class="deuren">
+    <section class="deur en" aria-labelledby="d-en">
+      <div class="kopje"><img src="app/img/icon.png" alt=""><div><small>Groep 4 t/m brugklas</small><h2 id="d-en">Engels</h2></div></div>
+      <p class="wat">Luisteren, nazeggen en lezen. Een paar minuten per dag, en je praat zo mee.</p>
+      <div class="podium" aria-hidden="true">
+        <span class="bel b1">Hello! 👋</span>
+        <span class="bel b2">🍎 apple</span>
+        <span class="bel b3">🎤 Say it!</span>
+        <span class="bel b4">⭐ Great job!</span>
+        <div class="tel"><img src="app/img/screens/home.jpg" alt=""></div>
+      </div>
+      <div class="knoppen">
+        <a class="btn wit" href="engels/">▶ Speel online</a>
+        <a class="store" href="https://apps.apple.com/app/artgames-engels-oefenen/id6836407113">{{APPLE}}<span><small>Download in de</small>App Store</span></a>
+      </div>
+    </section>
+
+    <section class="deur topo" aria-labelledby="d-topo">
+      <div class="kopje"><img src="topografie/img/icon.png" alt=""><div><small>Groep 3 t/m 8</small><h2 id="d-topo">Topografie</h2></div></div>
+      <p class="wat">Elke plaats die je kent, kleurt je kaart verder in. Van je eigen woonplaats tot de hele wereld.</p>
+      <div class="podium" aria-hidden="true">
+        <svg class="kaart" viewBox="-20 -20 1040 1194" role="img" aria-label="Kaart van Nederland die provincie voor provincie inkleurt">
+          <defs><clipPath id="nlclip">{{CLIP}}</clipPath></defs>
+          {{PROV}}
+          <g clip-path="url(#nlclip)">{{WATER}}</g>
+          <g class="lbl"><circle r="22"/><rect rx="32" height="100"/><text></text></g>
+        </svg>
+        <div class="teller"><small>Provincies</small><span id="tel-n">0</span> van 12 ✓<div class="balk"><i id="tel-b"></i></div></div>
+      </div>
+      <div class="knoppen">
+        <a class="btn wit" href="#kies" data-vak="topografie">▶ Speel online</a>
+        <a class="store soon" href="topografie/">{{APPLE}}<span><small>Binnenkort in de</small>App Store</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="kies" id="kies" aria-labelledby="kies-titel">
+    <div class="mee mee-gevonden" id="gevonden" hidden></div>
+    <div id="verder"></div>
+    <div class="kies-kop"><h2 id="kies-titel">In welke groep zit je?</h2><span class="count" id="kies-hint" style="color:var(--muted);font-weight:700">Dan zie je meteen wat je kunt spelen</span></div>
+    <div class="choices" id="niveaus" role="group" aria-label="Kies je groep"></div>
+    <div class="uitslag" id="uitslag" aria-live="polite" hidden>
+      <div class="kolom en"><h3><img src="app/img/icon.png" alt="">Engels</h3><div class="grid" id="lijst-engels"></div></div>
+      <div class="kolom topo"><h3><img src="topografie/img/icon.png" alt="">Topografie</h3><div class="grid" id="lijst-topografie"></div></div>
+    </div>
+  </section>
+
+  <div id="apps"></div>
+  <section class="show en-s" aria-labelledby="s-en">
+    <div class="tekst">
+      <span class="label-klein">📱 Nu in de App Store</span>
+      <h2 id="s-en">Engels leer je door het te doen.</h2>
+      <p>Korte lessen op je eigen niveau, met echte Britse stemmen. Je luistert, zegt het na en leest mee.</p>
+      <ul class="punten">
+        <li><span>🎤</span>Hardop oefenen met spraakherkenning</li>
+        <li><span>📚</span>Een eigen leerpad van groep 4 tot de brugklas</li>
+        <li><span>🧠</span>Slim herhalen, zodat woorden blijven hangen</li>
+      </ul>
+      <div class="cta"><a class="store" href="https://apps.apple.com/app/artgames-engels-oefenen/id6836407113">{{APPLE}}<span><small>Download in de</small>App Store</span></a><a class="meer" href="app/">Meer over de app →</a></div>
+    </div>
+    <div class="rij-tel" aria-hidden="true">
+      <div class="tel t1"><img src="app/img/screens/listen.jpg" alt="" loading="lazy"></div>
+      <div class="tel t2"><img src="app/img/screens/speak.jpg" alt="" loading="lazy"></div>
+      <div class="tel t3"><img src="app/img/screens/story.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="show topo-s omgekeerd" aria-labelledby="s-topo">
+    <div class="tekst">
+      <span class="label-klein">🗺️ Binnenkort in de App Store</span>
+      <h2 id="s-topo">Topo oefenen zonder stampen.</h2>
+      <p>Eerst leer je de plekken kennen, dan wijs je ze zelf aan. Tot slot de meesterproef: een puzzel, plakken of een rivier natrekken.</p>
+      <ul class="punten">
+        <li><span>🧩</span>Puzzels, plakspellen en rivieren natrekken</li>
+        <li><span>🛂</span>Een stempel in je paspoort voor elk gebied</li>
+        <li><span>🏳️</span>Bonus: alle landen en alle 197 vlaggen</li>
+      </ul>
+      <div class="cta"><a class="btn" href="#kies" data-vak="topografie">▶ Speel online</a><a class="meer" href="topografie/">Meer over de app →</a></div>
+    </div>
+    <div class="rij-tel" aria-hidden="true">
+      <div class="tel t1"><img src="topografie/img/screens/europa.jpg" alt="" loading="lazy"></div>
+      <div class="tel t2"><img src="topografie/img/screens/oefenen.jpg" alt="" loading="lazy"></div>
+      <div class="tel t3"><img src="topografie/img/screens/paspoort.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div><span>🔒</span><b>Privacy voorop</b><p>Geen account, geen cookies. Voortgang blijft op je eigen apparaat.</p></div>
+    <div><span>🚫</span><b>Geen reclame</b><p>Geen advertenties en geen aankopen. Nooit.</p></div>
+    <div><span>📴</span><b>Werkt offline</b><p>De apps werken ook zonder internet.</p></div>
+    <div><span>🎓</span><b>Sluit aan bij SLO</b><p>Gebouwd rond de kerndoelen voor het basisonderwijs.</p></div>
+  </div>
+
+  <div class="duo">
+    <a class="blok lk" href="leerkrachten/"><span>👩‍🏫</span><h3>Voor leerkrachten</h3><p>Gebruik ArtGames gratis in de klas. Met directe links per groep en vak, zonder dat leerlingen hoeven in te loggen.</p><span class="go">Naar de leerkrachtenpagina →</span></a>
+    <a class="blok" href="rekenspel/spel-tafels.html"><span>✏️</span><h3>Ook: tafels oefenen</h3><p>De grote tafels tot en met 25, met slimme rekentrucs.</p><span class="go">Speel →</span></a>
+  </div>
+
+  <p class="private">🔒 Je voortgang blijft alleen in deze browser. We slaan niets op en gebruiken geen cookies. <button type="button" id="mee-knop">📲 Neem je voortgang mee</button> · <button type="button" id="wis">Wis mijn voortgang</button></p>
+  <div class="spelers-rij" id="spelers" aria-label="Speler"></div>
+
+  <div class="mee" id="mee" hidden>
+    <h3>Verder op een ander apparaat</h3>
+    <p>Open deze link op je andere computer, tablet of telefoon. Je voortgang zit in de link zelf; wij slaan niets op. Bewaar de link goed: zonder link is je voortgang daar niet terug te halen.</p>
+    <div class="mee-rij"><input id="mee-link" readonly aria-label="Link met je voortgang"><button class="btn" type="button" id="mee-kopieer">Kopieer</button><button class="btn licht" type="button" id="mee-deel" hidden>Delen</button></div>
+    <h3 style="margin-top:22px">Heb je al een link of code?</h3>
+    <div class="mee-rij"><input id="mee-invoer" placeholder="Plak hier je link of code" aria-label="Link of code"><button class="btn" type="button" id="mee-neem">Overnemen</button></div>
+    <p class="mee-melding" id="mee-melding" aria-live="polite"></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Wychert Oskam · ArtGames</span>
+    <span><a href="leerkrachten/">Voor leerkrachten</a> · <a href="app/">Engels-app</a> · <a href="topografie/">Topografie-app</a> · <a href="app/privacy.html#website">Privacy</a> · <a href="mailto:wychert@gmail.com">Contact</a></span>
+  </div>
+</footer>
+
+<script src="assets/progress.js?v=2"></script>
+<script src="assets/catalog.js?v=7"></script>
+<script>
+(function () {
+  var D = window.ARTGAMES, KEY = "artgames.keuze";
+  var state = { niveau: "" };
+  var stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var q = new URLSearchParams(location.search);
+  if (q.get("niveau")) state.niveau = q.get("niveau");
+  else { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.niveau && s.niveau !== "alle") state.niveau = s.niveau; } catch (e) {} }
+  if (!D.NIVEAUS.some(function (n) { return n.id === state.niveau; })) state.niveau = "";
+
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function naamNiveau(id) { var n = D.NIVEAUS.filter(function (x) { return x.id === id; })[0]; return n ? n.naam : ""; }
+
+  /* ---- Topo-kaart die inkleurt ---- */
+  (function () {
+    var svg = document.querySelector(".kaart"); if (!svg) return;
+    var kleuren = ["#f6c85f", "#6fcf97", "#f2994a", "#56b4f2", "#bb6bd9", "#eb5757", "#f2c94c", "#2fbf71", "#2d9cdb", "#9b7bf0", "#f78fb3", "#4fd1c5"];
+    var volgorde = ["Utrecht", "Noord-Holland", "Friesland", "Zeeland", "Groningen", "Limburg", "Gelderland", "Zuid-Holland", "Drenthe", "Noord-Brabant", "Overijssel", "Flevoland"];
+    var pv = volgorde.map(function (n) { return svg.querySelector('.pv[data-naam="' + n + '"]'); }).filter(Boolean);
+    var lbl = svg.querySelector(".lbl"), txt = lbl.querySelector("text"), rect = lbl.querySelector("rect"), dot = lbl.querySelector("circle");
+    var nEl = document.getElementById("tel-n"), bEl = document.getElementById("tel-b");
+    function teller(i) { nEl.textContent = i; bEl.style.width = (i / pv.length * 100) + "%"; }
+    if (stil) { pv.forEach(function (p, i) { p.style.fill = kleuren[i]; }); teller(pv.length); return; }
+    var i = 0;
+    function stap() {
+      if (i === pv.length) {
+        lbl.classList.remove("aan");
+        setTimeout(function () { pv.forEach(function (p) { p.style.fill = ""; }); teller(0); i = 0; setTimeout(stap, 900); }, 2600);
+        return;
+      }
+      var p = pv[i], b = p.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      p.style.fill = kleuren[i];
+      txt.textContent = p.getAttribute("data-naam") + " ✓";
+      var w = txt.getComputedTextLength() + 60, x = Math.max(-10, Math.min(1010 - w, cx - w / 2)), y = cy - 140;
+      rect.setAttribute("x", x); rect.setAttribute("y", y); rect.setAttribute("width", w);
+      txt.setAttribute("x", x + 30); txt.setAttribute("y", y + 72);
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+      lbl.classList.add("aan");
+      teller(++i);
+      setTimeout(stap, 1100);
+    }
+    setTimeout(stap, 700);
+  })();
+
+  /* ---- Kies je groep ---- */
+  function gespeeld(id) {
+    if (!id) return 0; var n = 0, sp = AG.speler().spellen;
+    Object.keys(sp).forEach(function (k) { if (k === id || k.indexOf(id + "-") === 0) n += Math.max(1, sp[k].keer || 0); });
+    return n;
+  }
+  function kaart(s) {
+    return el("a", { class: "card", href: s.href },
+      '<span class="icon">' + s.emoji + '</span><span style="flex:1;min-width:0"><h3>' + esc(s.titel) + (gespeeld(s.id) ? '<span class="done">✓ gespeeld</span>' : "") +
+      "</h3><p>" + esc(s.tekst) + '</p></span><span class="go">' + esc(s.label) + " →</span>");
+  }
+  function niveaus() {
+    var box = document.getElementById("niveaus"); box.innerHTML = "";
+    D.NIVEAUS.forEach(function (n) {
+      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(state.niveau === n.id) }, esc(n.naam));
+      b.addEventListener("click", function () { state.niveau = state.niveau === n.id ? "" : n.id; render(); });
+      box.appendChild(b);
+    });
+  }
+  function lijst(vak) {
+    var box = document.getElementById("lijst-" + vak); box.innerHTML = "";
+    var sp = D.SPELLEN.filter(function (s) { return s.vak === vak && s.type !== "app" && s.niveaus.indexOf(state.niveau) >= 0; });
+    if (!sp.length) {
+      var tekst = vak === "engels" ? "Engels begint in groep 4. Kijk alvast eens bij groep 4!" : "Topografie gaat tot en met groep 8. Probeer Alle landen of de Vlaggen bij groep 8!";
+      box.appendChild(el("div", { class: "leeg" }, "<b>Nog niets voor " + esc(naamNiveau(state.niveau).toLowerCase()) + "</b>" + tekst));
+    }
+    sp.forEach(function (s) { box.appendChild(kaart(s)); });
+  }
+  function verder() {
+    var box = document.getElementById("verder"), sp = AG.speler(), l = sp.laatst; box.innerHTML = "";
+    if (!l) return;
+    var r = AG.reeks(), info = AG.info(l.id) || {};
+    box.appendChild(el("div", { class: "verder" },
+      "<div><b>" + (sp.naam ? "Welkom terug, " + esc(sp.naam) + "!" : "Welkom terug!") + "</b><span>Ga verder met " + esc(l.titel) +
+      (info.laatsteTekst ? " · laatst: " + esc(info.laatsteTekst) : "") + "</span></div>" +
+      '<div style="display:flex;gap:14px;align-items:center">' + (r > 1 ? '<span class="streak">🔥 ' + r + " dagen op rij</span>" : "") +
+      '<a class="btn" href="' + esc(l.href) + '">Ga verder →</a></div>'));
+  }
+  function spelers() {
+    var box = document.getElementById("spelers"); box.innerHTML = "";
+    var l = AG.spelers().filter(function (p) { return p.naam; });
+    l.forEach(function (p) {
+      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(p.actief) }, "🙂 " + esc(p.naam));
+      b.addEventListener("click", function () { AG.kies(p.id); render(); });
+      box.appendChild(b);
+    });
+    var add = el("button", { type: "button", class: "choice add" }, l.length ? "+ Nieuwe speler" : "+ Zet je naam erbij");
+    add.addEventListener("click", function () { var n = window.prompt("Hoe heet je? (een voornaam of bijnaam is genoeg)"); if (n && n.trim()) { AG.nieuw(n); render(); } });
+    box.appendChild(add);
+  }
+  function render() {
+    try { localStorage.setItem(KEY, JSON.stringify({ niveau: state.niveau || "alle", vak: "alle" })); } catch (e) {}
+    var url = new URL(location.href); url.search = state.niveau ? "?niveau=" + state.niveau : "";
+    history.replaceState(null, "", url);
+    niveaus(); verder(); spelers();
+    var u = document.getElementById("uitslag");
+    u.hidden = !state.niveau;
+    document.getElementById("kies-hint").textContent = state.niveau ? naamNiveau(state.niveau) + ": dit kun je spelen" : "Dan zie je meteen wat je kunt spelen";
+    if (state.niveau) { lijst("engels"); lijst("topografie"); }
+  }
+
+  document.getElementById("wis").addEventListener("click", function () {
+    if (window.confirm("Weet je zeker dat je alle voortgang en namen op dit apparaat wilt wissen?")) {
+      AG.wisAlles(); try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname;
+    }
+  });
+
+  /* ---- Voortgang meenemen ---- */
+  var mee = document.getElementById("mee"), melding = document.getElementById("mee-melding");
+  document.getElementById("mee-knop").addEventListener("click", function () {
+    mee.hidden = !mee.hidden; if (mee.hidden) return;
+    AG.exporteer().then(function (code) {
+      var link = location.origin + "/#voortgang=" + code;
+      document.getElementById("mee-link").value = link;
+      var deel = document.getElementById("mee-deel");
+      if (navigator.share) { deel.hidden = false; deel.onclick = function () { navigator.share({ title: "Mijn ArtGames-voortgang", url: link }).catch(function () {}); }; }
+    });
+  });
+  document.getElementById("mee-kopieer").addEventListener("click", function () {
+    var i = document.getElementById("mee-link"); i.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { melding.textContent = "✓ Gekopieerd. Stuur de link naar jezelf of bewaar hem."; }, function () { document.execCommand && document.execCommand("copy"); melding.textContent = "Selecteer de link en kopieer hem."; });
+  });
+  document.getElementById("mee-neem").addEventListener("click", function () {
+    AG.lees(document.getElementById("mee-invoer").value).then(function (mini) { var naam = AG.importeer(mini); render(); melding.textContent = "✓ De voortgang van " + naam + " staat nu op dit apparaat."; }, function () { melding.textContent = "Deze link of code werkt niet. Kopieer hem nog eens helemaal."; });
+  });
+  var h = location.hash.match(/voortgang=([A-Za-z0-9_-]+)/);
+  if (h) {
+    history.replaceState(null, "", location.pathname + location.search);
+    AG.lees(h[1]).then(function (mini) {
+      var g = document.getElementById("gevonden"); g.hidden = false;
+      var n = Object.keys(mini.s).length;
+      g.innerHTML = "<div><b>Voortgang gevonden" + (mini.n ? " van " + esc(mini.n) : "") + "</b><br><span style='color:var(--muted)'>" + n + (n === 1 ? " spel" : " spellen") + " gespeeld. Wil je die op dit apparaat zetten?</span></div><div class='mee-rij'><button class='btn' type='button' id='ja'>Ja, overnemen</button><button class='btn licht' type='button' id='nee'>Nee</button></div>";
+      document.getElementById("ja").onclick = function () { var naam = AG.importeer(mini); g.innerHTML = "<b>✓ Welkom, " + esc(naam) + "! Je kunt verder waar je was.</b>"; render(); };
+      document.getElementById("nee").onclick = function () { g.hidden = true; };
+      document.getElementById("kies").scrollIntoView();
+    }, function () {});
+  }
+
+  /* "Speel online" bij Topografie: naar de groepkeuze, met een duwtje */
+  document.querySelectorAll('a[href="#kies"]').forEach(function (a) {
+    a.addEventListener("click", function () { if (!state.niveau) { var k = document.getElementById("niveaus"); k.animate && !stil && k.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 500, delay: 400 }); } });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

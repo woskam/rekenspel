@@ -3,43 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArtGames · Leren met spellen</title>
-<meta name="description" content="Gratis oefenspellen voor groep 3 tot en met de brugklas. Kies je groep en je vak en speel direct in de browser. Ook als app voor Engels.">
+<title>ArtGames · Engels en topografie oefenen met spellen</title>
+<meta name="description" content="Gratis Engels en topografie oefenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app. Zonder reclame en zonder account.">
 <meta name="apple-itunes-app" content="app-id=6836407113">
 <link rel="icon" href="app/img/icon.png">
 <link rel="apple-touch-icon" href="app/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
-.hero { position: relative; z-index: 1; text-align: center; padding: 26px 0 110px; }
-.hero .lead { margin: 0 auto; }
-.floaters span { position: absolute; font-size: 2.1rem; opacity: .9; filter: drop-shadow(0 6px 10px rgba(0,0,0,.12)); }
-@media (max-width: 760px) { .floaters { display: none; } }
+/* ---------- Kop ---------- */
+.top { padding-bottom: 150px; }
+.top::after { height: 90px; }
+.hero { position: relative; z-index: 1; text-align: center; padding: 34px 0 0; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.2rem); font-weight: 900; letter-spacing: -.035em; line-height: .98; margin: 0 0 18px; }
+.hero h1 .hl { position: relative; white-space: nowrap; color: #fff6c9; }
+.hero h1 .hl::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .16em; border-radius: 99px; background: #ffd23f; z-index: -1; transform: rotate(-1.5deg); opacity: .9; }
+.hero .lead { margin: 0 auto; max-width: 46ch; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+.chips-top { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chips-top span { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 13px; font-weight: 800; font-size: .9rem; }
 
-.picker { position: relative; z-index: 2; margin-top: -86px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px 28px; box-shadow: var(--shadow); display: grid; gap: 18px; }
-.picker .row { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: start; }
-.picker .label { font-weight: 800; padding-top: 9px; color: var(--muted); font-size: .95rem; }
-@media (max-width: 640px) { .picker { padding: 20px 16px; } .picker .row { grid-template-columns: 1fr; gap: 8px; } .picker .label { padding-top: 0; } }
+/* ---------- Twee deuren ---------- */
+.deuren { position: relative; z-index: 2; margin-top: -130px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.deur { position: relative; overflow: hidden; border-radius: 34px; color: #fff; min-height: 540px; padding: 30px 30px 28px; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(10,40,80,.22); isolation: isolate; }
+.deur.en { background: radial-gradient(120% 90% at 100% 0%, #6db5ff 0%, rgba(109,181,255,0) 55%), linear-gradient(160deg, #2a62e0 0%, #3d86f2 60%, #59a7ff 100%); }
+.deur.topo { background: linear-gradient(160deg, #2A7FE0 0%, #35AFCF 55%, #5CCB9A 100%); }
+.deur .kopje { display: flex; align-items: center; gap: 12px; }
+.deur .kopje img { width: 54px; height: 54px; border-radius: 15px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.deur .kopje small { display: block; font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.deur h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 900; margin: 0; line-height: 1; letter-spacing: -.03em; }
+.deur .wat { margin: 14px 0 0; font-size: 1.05rem; opacity: .96; max-width: 30ch; }
+.deur .podium { position: relative; flex: 1; min-height: 270px; margin: 8px 0 14px; }
+.deur .knoppen { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: relative; z-index: 3; }
+.btn.wit { background: #fff; color: #17324d; box-shadow: 0 10px 22px rgba(0,0,0,.15); padding: 13px 20px; font-size: 1.02rem; }
+.btn.wit:hover { transform: translateY(-1px); }
+.store.soon { background: rgba(10,25,40,.55); box-shadow: none; }
+.deur .klein { margin-top: 12px; font-size: .88rem; opacity: .9; font-weight: 700; position: relative; z-index: 3; }
 
-.results { padding: 40px 0 10px; }
-.result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.result-head h2 { margin: 0; }
-.count { color: var(--muted); font-weight: 700; }
-.vak-block + .vak-block { margin-top: 36px; }
-.vak-title { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; margin: 0 0 14px; }
-.vak-title .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
-.card.app { background: var(--brand); color: #fff; border: 0; }
-.card.app p, .card.app .go { color: #fff; opacity: .95; }
-.card.app .tag { background: rgba(255,255,255,.25); color: #fff; }
-.card.app .icon { background: rgba(255,255,255,.25); }
+/* telefoontjes */
+.tel { position: absolute; width: 170px; background: #0b0f12; border-radius: 30px; padding: 7px; box-shadow: 0 24px 44px rgba(5,20,50,.35); }
+.tel img { border-radius: 24px; width: 100%; height: auto; aspect-ratio: 506/1100; object-fit: cover; object-position: top; background: #dfe9f3; }
+.deur.en .tel { right: 6%; top: -6px; transform: rotate(5deg); }
+
+/* Engels: tekstballonnen */
+.bel { position: absolute; background: #fff; color: #17324d; font-weight: 900; border-radius: 18px; padding: 10px 15px; font-size: 1.15rem; box-shadow: 0 14px 28px rgba(5,20,50,.22); opacity: 0; transform: scale(.6) translateY(10px); animation: pop 6s infinite; white-space: nowrap; }
+.bel::after { content: ""; position: absolute; bottom: -7px; left: 22px; width: 16px; height: 16px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.bel.b1 { left: 2%; top: 14px; animation-delay: .2s; }
+.bel.b2 { left: 14%; top: 92px; animation-delay: 1.2s; background: #ffd23f; }
+.bel.b3 { left: 0; top: 172px; animation-delay: 2.2s; }
+.bel.b4 { left: 22%; top: 238px; animation-delay: 3.2s; background: #6fe3a1; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6) translateY(10px); } 6%, 80% { opacity: 1; transform: scale(1) translateY(0); } 9% { transform: scale(1.06); } 92%, 100% { opacity: 0; transform: scale(.9) translateY(-6px); } }
+
+/* Topo: kaart die inkleurt */
+.kaart { position: absolute; right: -3%; top: -40px; height: 370px; width: auto; filter: drop-shadow(0 18px 26px rgba(5,40,60,.25)); }
+.kaart .pv { fill: rgba(255,255,255,.88); stroke: #fff; stroke-width: 5; stroke-linejoin: round; transition: fill .55s ease; }
+.kaart .wt { fill: #3fb2d3; }
+.kaart .rv { fill: none; stroke: #3fb2d3; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.kaart .lbl { opacity: 0; transition: opacity .25s; }
+.kaart .lbl.aan { opacity: 1; }
+.kaart .lbl rect { fill: #fff; filter: drop-shadow(0 8px 10px rgba(0,0,0,.18)); }
+.kaart .lbl text { font: 900 66px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #17324d; }
+.kaart .lbl circle { fill: #e5484d; stroke: #fff; stroke-width: 6; }
+.teller { position: absolute; left: 0; bottom: 8px; background: rgba(255,255,255,.95); color: #17324d; border-radius: 16px; padding: 10px 14px; font-weight: 900; box-shadow: 0 12px 26px rgba(5,40,60,.2); line-height: 1.2; }
+.teller small { display: block; font-weight: 700; color: #56656d; font-size: .78rem; }
+.teller .balk { height: 8px; width: 150px; border-radius: 9px; background: #e3ebe8; margin-top: 6px; overflow: hidden; }
+.teller .balk i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #35AFCF, #5CCB9A); border-radius: 9px; transition: width .5s ease; }
+.vlagje { position: absolute; left: 4%; top: 10px; font-size: 2.2rem; transform: rotate(-10deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+
+@media (max-width: 880px) {
+  .deuren { grid-template-columns: 1fr; }
+  .deur { min-height: 500px; }
+}
+@media (max-width: 480px) {
+  .deur { padding: 24px 20px 22px; border-radius: 28px; }
+  .tel { width: 140px; }
+  .kaart { height: 280px; }
+  .bel { font-size: 1rem; }
+  .bel.b4 { display: none; }
+  .kolom .card { padding: 14px; gap: 12px; }
+  .kolom .card .icon { width: 42px; height: 42px; font-size: 1.3rem; }
+  .kolom .card .go { display: none; }
+}
+
+/* ---------- Kies je groep ---------- */
+.kies { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px 28px; box-shadow: var(--shadow); }
+.kies-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.kies-kop h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.kies .choices { gap: 10px; }
+.kies .choice { font-size: 1.05rem; padding: 10px 20px; }
+#verder:not(:empty) { margin-bottom: 18px; }
 .verder { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--soft); border-radius: 18px; padding: 14px 18px; }
 .verder b { display: block; font-size: 1.1rem; }
 .verder span { color: var(--muted); font-size: .95rem; }
 .streak { font-weight: 800; color: var(--orange); white-space: nowrap; }
-.done { position: absolute; top: 16px; right: 16px; background: #e6f6ec; color: #23824a; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 3px 10px; }
-@media (prefers-color-scheme: dark) { .done { background: #183626; color: #7fdca0; } }
-.choice.add { border-style: dashed; color: var(--muted); }
-.private { color: var(--muted); font-size: .92rem; text-align: center; margin: 28px 0 0; }
+.uitslag { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.uitslag[hidden] { display: none; }
+.kolom, .kolom .grid, .kolom .card { min-width: 0; }
+.kolom h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 1.15rem; }
+.kolom h3 img { width: 30px; height: 30px; border-radius: 9px; }
+.kolom .grid { grid-template-columns: 1fr; gap: 12px; }
+.kolom .card { flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px; }
+.kolom .card .icon { margin: 0; flex: none; width: 50px; height: 50px; font-size: 1.6rem; }
+.kolom .card h3 { font-size: 1.05rem; margin: 0; }
+.kolom .card p { font-size: .9rem; }
+.kolom .card .go { margin-left: auto; padding-left: 6px; }
+.kolom.en .icon { background: #e5f0ff; } .kolom.topo .icon { background: #e3f5ee; }
+.done { background: #e6f6ec; color: #23824a; font-weight: 800; font-size: .75rem; border-radius: 999px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+.leeg { background: var(--soft); border-radius: 18px; padding: 18px; color: var(--muted); }
+.leeg b { color: var(--ink); display: block; }
+@media (prefers-color-scheme: dark) { .done { background: #183626; color: #7fdca0; } .kolom.en .icon, .kolom.topo .icon { background: var(--soft); } }
+@media (max-width: 760px) { .uitslag { grid-template-columns: 1fr; } .kies { padding: 20px 16px; } .kies .choices { gap: 8px; } .kies .choice { font-size: .95rem; padding: 8px 14px; } }
+
+/* ---------- Showcases ---------- */
+.show { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 80px 0 10px; }
+.show.omgekeerd .tekst { order: 2; }
+.label-klein { display: inline-block; font-weight: 900; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.show.topo-s .label-klein { color: #1f9a8a; }
+.show h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.02; }
+.show p { color: var(--muted); font-size: 1.08rem; margin: 0 0 18px; }
+.punten { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+.punten li { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; }
+.punten li span { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--soft); font-size: 1.1rem; }
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.meer { font-weight: 800; text-decoration: none; }
+.rij-tel { position: relative; height: 470px; border-radius: 34px; overflow: hidden; }
+.show.en-s .rij-tel { background: linear-gradient(160deg, #2a62e0, #59a7ff); }
+.show.topo-s .rij-tel { background: linear-gradient(160deg, #2A7FE0, #35AFCF 55%, #5CCB9A); }
+.rij-tel .tel { width: 148px; top: 50%; }
+.rij-tel .t1 { left: 50%; transform: translate(-138%, -46%) rotate(-7deg); }
+.rij-tel .t2 { left: 50%; transform: translate(-50%, -54%); z-index: 2; width: 168px; }
+.rij-tel .t3 { left: 50%; transform: translate(38%, -46%) rotate(7deg); }
+@media (max-width: 880px) {
+  .show { grid-template-columns: 1fr; gap: 26px; padding-top: 60px; }
+  .show.omgekeerd .tekst { order: 0; }
+  .rij-tel { height: 380px; }
+  .rij-tel .tel { width: 118px; } .rij-tel .t2 { width: 134px; }
+}
+
+/* ---------- Vertrouwen ---------- */
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 80px; }
+.trust div { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+.trust b { display: block; font-size: 1.05rem; margin: 6px 0 2px; }
+.trust span { font-size: 1.8rem; }
+.trust p { margin: 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 880px) { .trust { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Leerkrachten en meer ---------- */
+.duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+.blok { border-radius: 26px; padding: 26px 28px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: block; transition: transform .15s; }
+a.blok:hover { transform: translateY(-3px); }
+.blok > span:first-child { font-size: 1.9rem; }
+.blok h3 { margin: 6px 0 4px; font-size: 1.3rem; }
+.blok p { margin: 0; color: var(--muted); }
+.blok .go { display: inline-block; margin-top: 10px; font-weight: 800; }
+.blok.lk { background: #17324d; color: #fff; border: 0; }
+.blok.lk p { color: rgba(255,255,255,.82); } .blok.lk .go { color: #ffd23f; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* ---------- Privacy en voortgang ---------- */
+.private { color: var(--muted); font-size: .92rem; text-align: center; margin: 40px 0 0; }
 .private button { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.spelers-rij { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.spelers-rij .choice { font-size: .88rem; padding: 5px 12px; }
+.choice.add { border-style: dashed; color: var(--muted); }
 .mee { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; margin: 16px auto 0; max-width: 720px; box-shadow: var(--shadow); }
 .mee h3 { margin: 0 0 6px; }
 .mee p { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
@@ -47,29 +171,12 @@
 .mee-rij input { flex: 1 1 260px; font: inherit; font-size: .9rem; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
 .btn.licht { background: var(--soft); color: var(--ink); }
 .mee-melding { margin: 10px 0 0 !important; font-weight: 700; color: var(--ink) !important; }
-.mee-gevonden { border: 2px solid #65cf8a; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0; max-width: none; box-shadow: none; }
+.mee-gevonden { border: 2px solid #65cf8a; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0 0 18px; max-width: none; box-shadow: none; }
 .mee-gevonden[hidden] { display: none; }
-.empty { background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius); padding: 26px; text-align: center; color: var(--muted); }
-.empty b { color: var(--ink); display: block; font-size: 1.1rem; margin-bottom: 4px; }
 
-.app-band { margin: 56px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 32px; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; box-shadow: var(--shadow); }
-.app-band .text { padding: 44px 44px 40px; }
-.badge { display: inline-block; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
-.app-band p { color: var(--muted); margin: 0 0 18px; }
-.ticks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 6px; }
-.ticks li::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 10px; }
-.cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.more { font-weight: 700; text-decoration: none; }
-.app-band .visual { background: var(--brand); position: relative; min-height: 380px; }
-.phone { position: absolute; width: 200px; background: #0b0f12; border-radius: 34px; padding: 8px; box-shadow: 0 26px 50px rgba(10,30,60,.3); }
-.phone img { border-radius: 27px; }
-.ph1 { left: 12%; top: 40px; transform: rotate(-6deg); }
-.ph2 { right: 10%; top: 90px; transform: rotate(6deg); }
-@media (max-width: 820px) {
-  .app-band { grid-template-columns: 1fr; }
-  .app-band .text { padding: 30px 24px; }
-  .app-band .visual { min-height: 330px; order: -1; }
-  .phone { width: 160px; }
+@media (prefers-reduced-motion: reduce) {
+  .bel { animation: none; opacity: 1; transform: none; }
+  .kaart .pv { transition: none; }
 }
 </style>
 <!-- meta -->
@@ -77,10 +184,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ArtGames">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:title" content="ArtGames · Leren met spellen">
+<meta property="og:title" content="ArtGames · Engels en topografie oefenen met spellen">
 <meta property="og:url" content="https://artgames.nl/">
 <meta property="og:image" content="https://artgames.nl/app/img/icon.png">
-<meta property="og:description" content="Gratis oefenspellen voor groep 3 tot en met de brugklas. Kies je groep en je vak en speel direct in de browser. Ook als app voor Engels.">
+<meta property="og:description" content="Gratis Engels en topografie oefenen voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app. Zonder reclame en zonder account.">
 <!-- /meta -->
 </head>
 <body>
@@ -89,51 +196,128 @@
   <nav class="nav on-brand">
     <div class="wrap">
       <a class="logo" href="./"><img src="app/img/icon.png" alt="">ArtGames</a>
-      <div class="nav-links"><a href="leerkrachten/">Voor leerkrachten</a><a class="pill" href="app/">📱 De app</a></div>
+      <div class="nav-links"><a href="#kies">Spelen</a><a href="leerkrachten/">Voor leerkrachten</a><a class="pill" href="#apps">📱 De apps</a></div>
     </div>
   </nav>
-  <div class="floaters" aria-hidden="true">
-    <span style="left:8%;top:110px">✏️</span>
-    <span style="right:9%;top:100px">⭐</span>
-    <span style="left:16%;top:220px;font-size:1.5rem">🎈</span>
-    <span style="right:17%;top:210px;font-size:1.5rem">🏆</span>
-  </div>
   <header class="hero wrap">
-    <h1>Wat wil je oefenen?</h1>
-    <p class="lead">Gratis oefenspellen voor groep 3 tot en met de brugklas. Kies je groep en je vak en speel direct in je browser.</p>
+    <h1>Leren dat voelt<br>als <span class="hl">spelen</span>.</h1>
+    <p class="lead">Engels en topografie voor groep 3 tot en met de brugklas. Speel direct in je browser of met de app.</p>
+    <div class="chips-top"><span>✓ Gratis</span><span>✓ Geen reclame</span><span>✓ Geen account</span></div>
   </header>
 </div>
 
 <main class="wrap">
-  <div class="picker" role="group" aria-label="Kies wat je wilt oefenen">
-    <div id="verder"></div>
-    <div class="row">
-      <span class="label" id="lbl-speler">Speler</span>
-      <div class="choices" id="spelers" aria-labelledby="lbl-speler"></div>
-    </div>
-    <div class="row">
-      <span class="label" id="lbl-niveau">Niveau</span>
-      <div class="choices" id="niveaus" aria-labelledby="lbl-niveau"></div>
-    </div>
-    <div class="row">
-      <span class="label" id="lbl-vak">Vak</span>
-      <div class="choices" id="vakken" aria-labelledby="lbl-vak"></div>
-    </div>
+  <div class="deuren">
+    <section class="deur en" aria-labelledby="d-en">
+      <div class="kopje"><img src="app/img/icon.png" alt=""><div><small>Groep 4 t/m brugklas</small><h2 id="d-en">Engels</h2></div></div>
+      <p class="wat">Luisteren, nazeggen en lezen. Een paar minuten per dag, en je praat zo mee.</p>
+      <div class="podium" aria-hidden="true">
+        <span class="bel b1">Hello! 👋</span>
+        <span class="bel b2">🍎 apple</span>
+        <span class="bel b3">🎤 Say it!</span>
+        <span class="bel b4">⭐ Great job!</span>
+        <div class="tel"><img src="app/img/screens/home.jpg" alt=""></div>
+      </div>
+      <div class="knoppen">
+        <a class="btn wit" href="engels/">▶ Speel online</a>
+        <a class="store" href="https://apps.apple.com/app/artgames-engels-oefenen/id6836407113"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.31-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.2z"/></svg><span><small>Download in de</small>App Store</span></a>
+      </div>
+    </section>
+
+    <section class="deur topo" aria-labelledby="d-topo">
+      <div class="kopje"><img src="topografie/img/icon.png" alt=""><div><small>Groep 3 t/m 8</small><h2 id="d-topo">Topografie</h2></div></div>
+      <p class="wat">Elke plaats die je kent, kleurt je kaart verder in. Van je eigen woonplaats tot de hele wereld.</p>
+      <div class="podium" aria-hidden="true">
+        <svg class="kaart" viewBox="-20 -20 1040 1194" role="img" aria-label="Kaart van Nederland die provincie voor provincie inkleurt">
+          <defs><clipPath id="nlclip"><path d="M974,141 974,165 969,189 974,225 972,252 946,297 939,294 931,290 936,274 911,243 860,192 837,197 825,178 812,163 797,157 777,176 765,203 756,201 743,194 728,189 724,178 728,164 736,143 745,124 750,114 750,102 740,102 727,94 728,75 759,80 804,64 885,60 894,66 910,103 922,112 936,116 941,119 946,116 948,118 946,133 974,141ZM790,17 794,17 807,22 805,23 804,25 795,22 791,20 790,17Z"/><path d="M944,302 940,322 936,379 919,383 894,381 863,384 856,386 853,377 832,369 813,376 809,382 800,388 794,391 788,387 777,391 772,381 762,371 736,364 727,365 715,339 724,332 733,320 735,281 754,268 768,275 788,255 786,245 769,213 758,202 765,203 777,176 797,157 812,163 825,178 837,197 860,192 911,243 936,274 931,290 939,294Z"/><path d="M858,387 856,394 856,407 851,421 850,427 852,447 864,456 896,464 909,464 920,457 939,491 930,523 932,539 933,545 914,564 899,573 889,589 871,593 844,586 847,574 840,569 830,571 827,565 810,566 797,559 776,538 746,546 722,547 718,543 718,538 713,529 704,515 702,497 703,489 716,476 710,462 698,442 690,433 676,444 666,445 656,430 646,407 642,399 657,390 680,387 682,376 670,363 664,342 648,326 640,312 650,316 661,312 672,303 675,302 681,309 694,306 704,301 733,320 724,332 715,339 728,366 736,364 762,371 772,381 777,391 788,387 794,391 800,388 809,382 813,376 832,369 853,377 856,386Z"/><path d="M871,593 862,600 849,613 848,623 857,627 880,645 878,654 870,666 858,677 812,686 796,697 775,692 776,705 766,702 753,698 738,691 722,682 706,682 721,700 694,698 680,705 666,710 671,718 674,734 662,733 652,726 650,732 607,719 600,716 585,704 561,702 537,709 529,726 521,735 472,742 472,735 464,722 455,723 442,712 442,698 447,696 468,680 487,650 497,646 515,653 527,646 542,647 552,642 581,655 590,655 587,640 579,629 577,608 570,596 570,604 561,609 553,604 560,591 563,586 555,573 542,567 546,559 536,549 543,532 569,526 580,500 592,489 627,472 648,445 650,429 665,444 676,444 690,433 698,442 710,462 716,476 703,489 702,497 704,515 713,529 718,538 718,543 722,547 746,546 776,538 797,559 810,566 827,565 830,571 840,569 846,571 847,580 868,591Z"/><path d="M670,738 668,743 678,744 685,764 707,778 704,798 730,832 730,876 732,884 728,901 706,932 697,950 698,967 716,961 714,969 715,979 679,1005 671,1019 663,1023 654,1014 648,1027 652,1048 675,1046 684,1047 683,1063 698,1071 698,1086 694,1097 685,1098 684,1109 679,1117 676,1122 682,1134 659,1134 632,1133 622,1125 616,1132 611,1132 610,1116 595,1108 591,1093 615,1070 623,1049 625,1035 625,1021 629,1010 634,1010 635,996 645,994 641,983 641,972 630,974 621,964 614,961 600,963 578,952 584,945 589,942 593,926 604,909 667,882 653,857 643,809 661,813 671,812 691,813 695,806 684,780 680,770 673,751 660,747 654,740 650,732 652,726 662,734 670,738Z"/><path d="M62,941 47,936 37,920 36,885 79,869 99,879 130,893 145,895 160,897 188,883 191,871 202,874 212,887 225,892 239,884 249,888 236,916 194,942 177,953 145,952 142,939 136,930 100,919 77,923 74,939ZM264,888 258,886 255,870 250,872 222,873 212,868 195,854 181,855 168,876 156,879 150,878 129,863 116,853 100,858 82,852 64,828 60,817 88,798 159,792 170,802 165,812 164,816 199,823 212,839 221,857 239,857 249,858 260,858 259,868 262,882ZM251,828 243,826 232,822 217,822 212,818 192,800 205,794 212,792 234,793 240,795 246,800 253,809 255,814 255,818 251,828ZM240,789 231,789 228,788 224,784 222,777 227,773 232,775 238,779 243,781 240,789ZM204,762 219,768 217,778 190,787 176,783 167,769 154,762 145,756 127,765 119,759 128,740 154,737 180,740 190,744 204,762Z"/><path d="M396,870 397,851 394,842 382,837 355,865 345,868 330,868 322,864 325,849 320,845 300,851 290,862 288,872 297,886 291,895 266,888 262,882 259,868 260,858 268,847 260,832 251,828 255,814 246,800 242,789 243,781 264,777 286,767 319,758 352,748 372,734 381,721 401,715 417,704 436,707 442,712 455,723 464,722 472,735 472,742 521,735 529,726 537,709 561,702 585,704 600,716 607,719 650,732 654,740 660,747 673,751 680,770 684,780 695,806 691,813 671,812 661,813 643,809 653,857 667,882 604,909 593,926 589,942 584,945 572,947 565,924 554,920 539,930 505,930 492,932 487,912 469,910 456,886 455,873 458,860 446,845 438,857 429,871 417,879 386,872 382,865 396,870Z"/><path d="M222,777 226,764 238,762 213,749 208,731 191,712 180,718 169,719 164,721 169,705 186,698 199,699 211,702 206,687 203,678 205,667 201,639 221,640 265,592 319,503 328,512 338,511 333,530 328,546 332,549 343,552 368,543 372,552 382,549 394,560 403,572 406,583 398,580 388,589 395,593 409,608 398,616 391,630 403,634 412,660 419,658 428,650 446,647 455,640 465,635 471,638 484,650 468,686 440,696 441,706 423,704 407,713 388,715 376,726 360,748 328,758 293,753 276,773 253,778 238,779 227,773Z"/><path d="M319,503 336,445 351,358 369,293 372,263 377,252 394,252 392,267 408,277 423,273 439,262 458,257 502,292 527,362 507,364 462,405 480,449 478,466 465,492 486,508 508,510 520,526 503,527 494,547 488,562 470,565 456,568 447,555 453,542 446,530 455,526 441,526 436,523 423,527 417,535 402,539 394,545 375,554 370,545 353,549 337,552 332,549 328,546 334,529 338,511 328,512 319,503ZM413,195 413,197 418,197 413,208 406,219 395,228 389,239 381,241 372,238 368,227 369,217 374,205 380,196 392,186 397,174 404,164 411,164 412,167 412,171 411,173 415,178 417,185 417,192 413,195Z"/><path d="M483,235 527,203 536,190 548,151 562,136 583,118 608,107 656,86 678,77 724,85 735,97 745,100 751,105 753,116 743,131 738,151 726,169 725,186 743,194 758,202 769,213 786,245 788,255 768,275 754,268 735,281 704,301 694,306 681,309 675,302 672,303 661,312 650,316 640,312 628,311 614,304 599,305 575,321 502,292ZM410,151 420,138 436,123 452,114 465,116 465,118 458,118 448,123 429,141 423,149 417,154 410,151ZM542,68 546,65 582,58 576,66 569,68 555,69 556,74 553,76 543,77 532,82 524,84 490,98 483,98 480,92 483,85 496,81 500,77 506,77 538,71 542,68ZM603,53 662,50 672,55 648,61 623,61 616,62 605,68 598,66 594,60 596,54 600,51 603,53ZM735,36 759,34 766,36 766,39 762,39 720,52 715,58 714,54 715,53 713,47 719,42 728,38 735,36Z"/><path d="M620,303 630,317 660,336 668,352 665,369 688,383 668,391 645,396 642,404 650,429 648,445 627,472 592,489 580,500 569,526 543,532 528,524 500,507 478,506 464,479 486,466 468,431 503,379 514,359 529,322 593,307 605,303 620,303Z"/><path d="M539,530 537,552 546,563 544,570 564,582 563,592 556,601 554,606 563,608 571,599 574,595 576,617 582,635 589,646 589,657 562,644 549,642 532,645 520,651 501,645 493,649 481,650 471,638 465,635 455,640 446,647 428,650 419,658 412,660 403,634 391,630 398,616 409,608 395,593 388,589 398,580 406,583 403,572 394,560 382,549 399,543 408,536 421,528 430,526 439,524 445,525 448,528 448,536 449,547 450,570 461,566 484,566 493,551 499,534 506,526 528,524Z"/></clipPath></defs>
+          <path class="pv" data-naam="Groningen" d="M974,141 974,165 969,189 974,225 972,252 946,297 939,294 931,290 936,274 911,243 860,192 837,197 825,178 812,163 797,157 777,176 765,203 756,201 743,194 728,189 724,178 728,164 736,143 745,124 750,114 750,102 740,102 727,94 728,75 759,80 804,64 885,60 894,66 910,103 922,112 936,116 941,119 946,116 948,118 946,133 974,141ZM790,17 794,17 807,22 805,23 804,25 795,22 791,20 790,17Z"/>
+<path class="pv" data-naam="Drenthe" d="M944,302 940,322 936,379 919,383 894,381 863,384 856,386 853,377 832,369 813,376 809,382 800,388 794,391 788,387 777,391 772,381 762,371 736,364 727,365 715,339 724,332 733,320 735,281 754,268 768,275 788,255 786,245 769,213 758,202 765,203 777,176 797,157 812,163 825,178 837,197 860,192 911,243 936,274 931,290 939,294Z"/>
+<path class="pv" data-naam="Overijssel" d="M858,387 856,394 856,407 851,421 850,427 852,447 864,456 896,464 909,464 920,457 939,491 930,523 932,539 933,545 914,564 899,573 889,589 871,593 844,586 847,574 840,569 830,571 827,565 810,566 797,559 776,538 746,546 722,547 718,543 718,538 713,529 704,515 702,497 703,489 716,476 710,462 698,442 690,433 676,444 666,445 656,430 646,407 642,399 657,390 680,387 682,376 670,363 664,342 648,326 640,312 650,316 661,312 672,303 675,302 681,309 694,306 704,301 733,320 724,332 715,339 728,366 736,364 762,371 772,381 777,391 788,387 794,391 800,388 809,382 813,376 832,369 853,377 856,386Z"/>
+<path class="pv" data-naam="Gelderland" d="M871,593 862,600 849,613 848,623 857,627 880,645 878,654 870,666 858,677 812,686 796,697 775,692 776,705 766,702 753,698 738,691 722,682 706,682 721,700 694,698 680,705 666,710 671,718 674,734 662,733 652,726 650,732 607,719 600,716 585,704 561,702 537,709 529,726 521,735 472,742 472,735 464,722 455,723 442,712 442,698 447,696 468,680 487,650 497,646 515,653 527,646 542,647 552,642 581,655 590,655 587,640 579,629 577,608 570,596 570,604 561,609 553,604 560,591 563,586 555,573 542,567 546,559 536,549 543,532 569,526 580,500 592,489 627,472 648,445 650,429 665,444 676,444 690,433 698,442 710,462 716,476 703,489 702,497 704,515 713,529 718,538 718,543 722,547 746,546 776,538 797,559 810,566 827,565 830,571 840,569 846,571 847,580 868,591Z"/>
+<path class="pv" data-naam="Limburg" d="M670,738 668,743 678,744 685,764 707,778 704,798 730,832 730,876 732,884 728,901 706,932 697,950 698,967 716,961 714,969 715,979 679,1005 671,1019 663,1023 654,1014 648,1027 652,1048 675,1046 684,1047 683,1063 698,1071 698,1086 694,1097 685,1098 684,1109 679,1117 676,1122 682,1134 659,1134 632,1133 622,1125 616,1132 611,1132 610,1116 595,1108 591,1093 615,1070 623,1049 625,1035 625,1021 629,1010 634,1010 635,996 645,994 641,983 641,972 630,974 621,964 614,961 600,963 578,952 584,945 589,942 593,926 604,909 667,882 653,857 643,809 661,813 671,812 691,813 695,806 684,780 680,770 673,751 660,747 654,740 650,732 652,726 662,734 670,738Z"/>
+<path class="pv" data-naam="Zeeland" d="M62,941 47,936 37,920 36,885 79,869 99,879 130,893 145,895 160,897 188,883 191,871 202,874 212,887 225,892 239,884 249,888 236,916 194,942 177,953 145,952 142,939 136,930 100,919 77,923 74,939ZM264,888 258,886 255,870 250,872 222,873 212,868 195,854 181,855 168,876 156,879 150,878 129,863 116,853 100,858 82,852 64,828 60,817 88,798 159,792 170,802 165,812 164,816 199,823 212,839 221,857 239,857 249,858 260,858 259,868 262,882ZM251,828 243,826 232,822 217,822 212,818 192,800 205,794 212,792 234,793 240,795 246,800 253,809 255,814 255,818 251,828ZM240,789 231,789 228,788 224,784 222,777 227,773 232,775 238,779 243,781 240,789ZM204,762 219,768 217,778 190,787 176,783 167,769 154,762 145,756 127,765 119,759 128,740 154,737 180,740 190,744 204,762Z"/>
+<path class="pv" data-naam="Noord-Brabant" d="M396,870 397,851 394,842 382,837 355,865 345,868 330,868 322,864 325,849 320,845 300,851 290,862 288,872 297,886 291,895 266,888 262,882 259,868 260,858 268,847 260,832 251,828 255,814 246,800 242,789 243,781 264,777 286,767 319,758 352,748 372,734 381,721 401,715 417,704 436,707 442,712 455,723 464,722 472,735 472,742 521,735 529,726 537,709 561,702 585,704 600,716 607,719 650,732 654,740 660,747 673,751 680,770 684,780 695,806 691,813 671,812 661,813 643,809 653,857 667,882 604,909 593,926 589,942 584,945 572,947 565,924 554,920 539,930 505,930 492,932 487,912 469,910 456,886 455,873 458,860 446,845 438,857 429,871 417,879 386,872 382,865 396,870Z"/>
+<path class="pv" data-naam="Zuid-Holland" d="M222,777 226,764 238,762 213,749 208,731 191,712 180,718 169,719 164,721 169,705 186,698 199,699 211,702 206,687 203,678 205,667 201,639 221,640 265,592 319,503 328,512 338,511 333,530 328,546 332,549 343,552 368,543 372,552 382,549 394,560 403,572 406,583 398,580 388,589 395,593 409,608 398,616 391,630 403,634 412,660 419,658 428,650 446,647 455,640 465,635 471,638 484,650 468,686 440,696 441,706 423,704 407,713 388,715 376,726 360,748 328,758 293,753 276,773 253,778 238,779 227,773Z"/>
+<path class="pv" data-naam="Noord-Holland" d="M319,503 336,445 351,358 369,293 372,263 377,252 394,252 392,267 408,277 423,273 439,262 458,257 502,292 527,362 507,364 462,405 480,449 478,466 465,492 486,508 508,510 520,526 503,527 494,547 488,562 470,565 456,568 447,555 453,542 446,530 455,526 441,526 436,523 423,527 417,535 402,539 394,545 375,554 370,545 353,549 337,552 332,549 328,546 334,529 338,511 328,512 319,503ZM413,195 413,197 418,197 413,208 406,219 395,228 389,239 381,241 372,238 368,227 369,217 374,205 380,196 392,186 397,174 404,164 411,164 412,167 412,171 411,173 415,178 417,185 417,192 413,195Z"/>
+<path class="pv" data-naam="Friesland" d="M483,235 527,203 536,190 548,151 562,136 583,118 608,107 656,86 678,77 724,85 735,97 745,100 751,105 753,116 743,131 738,151 726,169 725,186 743,194 758,202 769,213 786,245 788,255 768,275 754,268 735,281 704,301 694,306 681,309 675,302 672,303 661,312 650,316 640,312 628,311 614,304 599,305 575,321 502,292ZM410,151 420,138 436,123 452,114 465,116 465,118 458,118 448,123 429,141 423,149 417,154 410,151ZM542,68 546,65 582,58 576,66 569,68 555,69 556,74 553,76 543,77 532,82 524,84 490,98 483,98 480,92 483,85 496,81 500,77 506,77 538,71 542,68ZM603,53 662,50 672,55 648,61 623,61 616,62 605,68 598,66 594,60 596,54 600,51 603,53ZM735,36 759,34 766,36 766,39 762,39 720,52 715,58 714,54 715,53 713,47 719,42 728,38 735,36Z"/>
+<path class="pv" data-naam="Flevoland" d="M620,303 630,317 660,336 668,352 665,369 688,383 668,391 645,396 642,404 650,429 648,445 627,472 592,489 580,500 569,526 543,532 528,524 500,507 478,506 464,479 486,466 468,431 503,379 514,359 529,322 593,307 605,303 620,303Z"/>
+<path class="pv" data-naam="Utrecht" d="M539,530 537,552 546,563 544,570 564,582 563,592 556,601 554,606 563,608 571,599 574,595 576,617 582,635 589,646 589,657 562,644 549,642 532,645 520,651 501,645 493,649 481,650 471,638 465,635 455,640 446,647 428,650 419,658 412,660 403,634 391,630 398,616 409,608 395,593 388,589 398,580 406,583 403,572 394,560 382,549 399,543 408,536 421,528 430,526 439,524 445,525 448,528 448,536 449,547 450,570 461,566 484,566 493,551 499,534 506,526 528,524Z"/>
+          <g clip-path="url(#nlclip)"><path class="wt" d="M651,422 652,437 644,454 629,474 613,484 591,495 572,527 548,535 527,529 500,512 483,513 466,502 450,500 431,489 435,486 438,484 441,483 449,476 455,472 461,462 454,453 458,448 461,437 451,410 448,388 460,380 472,388 494,377 502,363 513,355 509,339 493,333 481,340 469,328 467,294 450,265 470,255 530,208 536,224 540,231 538,241 542,252 536,262 538,272 531,279 529,287 547,298 566,299 575,304 587,298 612,302 606,305 593,318 586,338 585,370 592,380 604,394 641,394 647,401ZM648,435 644,410 598,393 580,402 565,415 556,417 547,434 526,448 498,466 476,481 474,490 476,500 492,502 513,509 536,525 558,527 572,516 572,494 586,489 595,480 604,477 630,467 641,453 648,435Z"/><path class="rv" d="M648,407 661,410 677,429 690,433 698,442 710,462 716,476 712,485 704,494 700,509 709,517 713,535 718,540 719,545 726,542 728,555 730,585 734,599 713,612 713,622 721,621 719,631 701,635 683,641 674,648 668,653 668,653"/><path class="rv" d="M690,685 675,667 666,651 649,647 630,653 611,652 592,658 562,644 549,642 539,647 527,646 520,652"/><path class="rv" d="M520,652 501,645 493,649 481,650 471,638 465,635 455,640 446,647 428,650 419,658 398,658 376,670 340,677 324,670 308,674 270,677 253,669 219,641 219,641"/><path class="rv" d="M1227,1844 1240,1827 1264,1745 1271,1734 1289,1707 1283,1702 1290,1667 1291,1654 1279,1648 1284,1642 1275,1618 1272,1600 1259,1566 1263,1548 1278,1542 1287,1525 1274,1525 1266,1506 1254,1476 1252,1449 1223,1415 1213,1414 1173,1433 1151,1443 1137,1437 1134,1428 1114,1407 1103,1383 1102,1370 1086,1361 1076,1343 1068,1333 1082,1331 1085,1326 1073,1313 1071,1300 1068,1269 1050,1266 1024,1254 1008,1239 986,1201 979,1196 975,1166 966,1150 953,1138 937,1122 934,1112 921,1098 936,1084 923,1074 918,1058 923,1050 924,1042 919,1025 915,1021 893,1006 891,1000 897,989 890,984 891,974 884,972 879,974 873,961 862,960 859,950 862,942 870,943 867,935 855,921 861,911 856,900 842,891 860,882 863,873 856,860 858,854 858,848 850,844 857,835 857,828 848,816 843,807 828,798 829,780 826,772 816,772 800,766 789,751 785,740 777,732 764,726 751,708 692,685 682,683 677,694 670,691 659,688 645,695 632,688 614,679 552,680 530,709 513,704 507,706 476,709 461,704 436,707"/><path class="rv" d="M436,707 417,704 401,715 381,721 372,733 360,748M294,753 234,716 214,699"/><path class="rv" d="M1359,684 1326,702 1303,704 1296,713 1279,718 1276,716 1259,707 1245,695 1249,680 1247,677 1249,674 1207,647 1172,655 1136,648 1115,636 1117,634 1105,630 1101,622 1093,621 1087,614 1078,604 1070,586 1075,580 1078,575 1081,571 1061,565 1059,552 1055,547 1051,544 1051,539 1040,535 1014,504 1011,490 1010,486 1011,483 1006,481 1006,470 1010,465 999,441 1000,426 993,420 991,413 994,410 988,403 986,396 990,390 988,382 990,380 988,377 991,372 998,358 991,343 988,322 991,318 986,315 995,306 1003,288 998,262 1004,234 1003,219 998,201 1015,192 1016,180 1021,164 1027,155 1031,148 1024,138 1022,120 1016,118 1016,118"/><path class="rv" d="M16,1436 2,1423 5,1403 10,1390 -5,1380 3,1364 29,1322 38,1311 50,1305 66,1306 81,1279 91,1252 62,1233 56,1225 58,1207 55,1199 45,1187 38,1171 41,1147 96,1101 107,1083 118,1070 111,1061 112,1054 118,1052 129,1037 135,1016 152,1031 158,1034 193,1029 203,1027 208,1017 214,1013 225,1017 232,1011 242,1017 240,1000 240,993 248,986 262,985 275,976 280,956 292,941 270,928"/><path class="rv" d="M608,1127 611,1104 605,1081 615,1070 623,1049 625,1035 625,1021 629,1010 634,1010 635,996 645,993 640,983 652,974 670,968 670,963 675,958 679,948 687,935 690,927 707,912 722,887 720,869 727,844 725,831 715,818 700,811 694,803 684,780 680,770 673,751 660,747 654,740 649,732 607,719 600,716 585,704 566,706 547,710 532,712 526,731 516,737 456,747 416,748 406,748 397,751M238,762 256,774 276,773 294,753 328,758 360,748 381,746 398,751 398,751"/><path class="rv" d="M587,2228 572,2226 568,2218 579,2152 593,2125 596,2119 600,2105 603,2068 608,2048 612,2033 616,2014 614,2019 609,2011 603,2008 607,2002 610,1976 607,1967 616,1961 610,1947 604,1946 594,1949 595,1941 598,1937 591,1930 580,1917 578,1907 572,1907 565,1894 569,1887 570,1881 562,1879 569,1867 562,1858 541,1820 542,1801 537,1775 533,1764 526,1758 517,1742 512,1737 521,1730 503,1706 499,1697 487,1693 483,1670 487,1667 488,1658 487,1640 477,1613 460,1607 456,1604 463,1595 458,1585 424,1558 416,1536 413,1547 414,1548 392,1554 385,1549 384,1533 364,1528 364,1522 368,1525 371,1520 379,1517 377,1504 379,1494 386,1495 381,1488 376,1480 370,1481 366,1466 359,1465 358,1457 354,1461 348,1457 352,1454 356,1446 358,1439 369,1434 366,1433 368,1427 373,1426 374,1398 385,1386 388,1394 394,1392 391,1383 398,1375 399,1370 398,1348 405,1350 410,1347 414,1338 421,1334 415,1319 411,1300 404,1293 408,1290 412,1270 407,1254 413,1245 439,1244 445,1236 465,1233 482,1225 496,1224 504,1217 515,1221 533,1204 552,1197 576,1190 583,1173 594,1169 607,1148 607,1132 608,1127"/></g>
+          <g class="lbl"><circle r="22"/><rect rx="32" height="100"/><text></text></g>
+        </svg>
+        <div class="teller"><small>Provincies</small><span id="tel-n">0</span> van 12 ✓<div class="balk"><i id="tel-b"></i></div></div>
+      </div>
+      <div class="knoppen">
+        <a class="btn wit" href="#kies" data-vak="topografie">▶ Speel online</a>
+        <a class="store soon" href="topografie/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.31-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.2z"/></svg><span><small>Binnenkort in de</small>App Store</span></a>
+      </div>
+    </section>
   </div>
 
-  <section class="results" aria-live="polite">
-    <div class="result-head"><h2 id="result-title">Alle spellen</h2><span class="count" id="result-count"></span></div>
-    <div id="result-list"></div>
-    <noscript>
-      <div class="grid">
-        <a class="card" href="rekenspel/index.html"><span class="icon">🔢</span><h3>Rekenen</h3><p>Tafels van 11 tot 20.</p></a>
-        <a class="card" href="engels/brugklas/index.html"><span class="icon">🇬🇧</span><h3>Engels brugklas</h3><p>Podcasts en spellen.</p></a>
-        <a class="card" href="app/"><span class="icon">📱</span><h3>ArtGames-app</h3><p>Engels oefenen op iPhone en iPad.</p></a>
-      </div>
-    </noscript>
+  <section class="kies" id="kies" aria-labelledby="kies-titel">
+    <div class="mee mee-gevonden" id="gevonden" hidden></div>
+    <div id="verder"></div>
+    <div class="kies-kop"><h2 id="kies-titel">In welke groep zit je?</h2><span class="count" id="kies-hint" style="color:var(--muted);font-weight:700">Dan zie je meteen wat je kunt spelen</span></div>
+    <div class="choices" id="niveaus" role="group" aria-label="Kies je groep"></div>
+    <div class="uitslag" id="uitslag" aria-live="polite" hidden>
+      <div class="kolom en"><h3><img src="app/img/icon.png" alt="">Engels</h3><div class="grid" id="lijst-engels"></div></div>
+      <div class="kolom topo"><h3><img src="topografie/img/icon.png" alt="">Topografie</h3><div class="grid" id="lijst-topografie"></div></div>
+    </div>
   </section>
 
+  <div id="apps"></div>
+  <section class="show en-s" aria-labelledby="s-en">
+    <div class="tekst">
+      <span class="label-klein">📱 Nu in de App Store</span>
+      <h2 id="s-en">Engels leer je door het te doen.</h2>
+      <p>Korte lessen op je eigen niveau, met echte Britse stemmen. Je luistert, zegt het na en leest mee.</p>
+      <ul class="punten">
+        <li><span>🎤</span>Hardop oefenen met spraakherkenning</li>
+        <li><span>📚</span>Een eigen leerpad van groep 4 tot de brugklas</li>
+        <li><span>🧠</span>Slim herhalen, zodat woorden blijven hangen</li>
+      </ul>
+      <div class="cta"><a class="store" href="https://apps.apple.com/app/artgames-engels-oefenen/id6836407113"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.31-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.2z"/></svg><span><small>Download in de</small>App Store</span></a><a class="meer" href="app/">Meer over de app →</a></div>
+    </div>
+    <div class="rij-tel" aria-hidden="true">
+      <div class="tel t1"><img src="app/img/screens/listen.jpg" alt="" loading="lazy"></div>
+      <div class="tel t2"><img src="app/img/screens/speak.jpg" alt="" loading="lazy"></div>
+      <div class="tel t3"><img src="app/img/screens/story.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="show topo-s omgekeerd" aria-labelledby="s-topo">
+    <div class="tekst">
+      <span class="label-klein">🗺️ Binnenkort in de App Store</span>
+      <h2 id="s-topo">Topo oefenen zonder stampen.</h2>
+      <p>Eerst leer je de plekken kennen, dan wijs je ze zelf aan. Tot slot de meesterproef: een puzzel, plakken of een rivier natrekken.</p>
+      <ul class="punten">
+        <li><span>🧩</span>Puzzels, plakspellen en rivieren natrekken</li>
+        <li><span>🛂</span>Een stempel in je paspoort voor elk gebied</li>
+        <li><span>🏳️</span>Bonus: alle landen en alle 197 vlaggen</li>
+      </ul>
+      <div class="cta"><a class="btn" href="#kies" data-vak="topografie">▶ Speel online</a><a class="meer" href="topografie/">Meer over de app →</a></div>
+    </div>
+    <div class="rij-tel" aria-hidden="true">
+      <div class="tel t1"><img src="topografie/img/screens/europa.jpg" alt="" loading="lazy"></div>
+      <div class="tel t2"><img src="topografie/img/screens/oefenen.jpg" alt="" loading="lazy"></div>
+      <div class="tel t3"><img src="topografie/img/screens/paspoort.jpg" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div><span>🔒</span><b>Privacy voorop</b><p>Geen account, geen cookies. Voortgang blijft op je eigen apparaat.</p></div>
+    <div><span>🚫</span><b>Geen reclame</b><p>Geen advertenties en geen aankopen. Nooit.</p></div>
+    <div><span>📴</span><b>Werkt offline</b><p>De apps werken ook zonder internet.</p></div>
+    <div><span>🎓</span><b>Sluit aan bij SLO</b><p>Gebouwd rond de kerndoelen voor het basisonderwijs.</p></div>
+  </div>
+
+  <div class="duo">
+    <a class="blok lk" href="leerkrachten/"><span>👩‍🏫</span><h3>Voor leerkrachten</h3><p>Gebruik ArtGames gratis in de klas. Met directe links per groep en vak, zonder dat leerlingen hoeven in te loggen.</p><span class="go">Naar de leerkrachtenpagina →</span></a>
+    <a class="blok" href="rekenspel/spel-tafels.html"><span>✏️</span><h3>Ook: tafels oefenen</h3><p>De grote tafels tot en met 25, met slimme rekentrucs.</p><span class="go">Speel →</span></a>
+  </div>
+
   <p class="private">🔒 Je voortgang blijft alleen in deze browser. We slaan niets op en gebruiken geen cookies. <button type="button" id="mee-knop">📲 Neem je voortgang mee</button> · <button type="button" id="wis">Wis mijn voortgang</button></p>
+  <div class="spelers-rij" id="spelers" aria-label="Speler"></div>
 
   <div class="mee" id="mee" hidden>
     <h3>Verder op een ander apparaat</h3>
@@ -143,144 +327,122 @@
     <div class="mee-rij"><input id="mee-invoer" placeholder="Plak hier je link of code" aria-label="Link of code"><button class="btn" type="button" id="mee-neem">Overnemen</button></div>
     <p class="mee-melding" id="mee-melding" aria-live="polite"></p>
   </div>
-  <div class="mee mee-gevonden" id="gevonden" hidden></div>
-
-  <section class="app-band" style="padding:0">
-    <div class="text">
-      <span class="badge">📱 Nu in de App Store · iPhone en iPad</span>
-      <h2>Engels oefenen met de ArtGames-app</h2>
-      <p>Korte, speelse lessen voor groep 4 tot en met de brugklas. Luisteren, nazeggen en lezen, een paar minuten per dag.</p>
-      <ul class="ticks">
-        <li>Een eigen leerpad per niveau</li>
-        <li>Hardop oefenen met spraakherkenning</li>
-        <li>Gratis, offline en zonder advertenties</li>
-      </ul>
-      <div class="cta"><a class="store" href="https://apps.apple.com/app/artgames-engels-oefenen/id6836407113"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.32.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.31-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.64-1.050 1.67-.92 2.66.97.08 1.96-.49 2.56-1.2z"/></svg><span><small>Download in de</small>App Store</span></a>
-      <a class="more" href="app/">Meer over de app →</a></div>
-    </div>
-    <div class="visual" aria-hidden="true">
-      <div class="phone ph1"><img src="app/img/screens/home.jpg" alt="" loading="lazy"></div>
-      <div class="phone ph2"><img src="app/img/screens/story.jpg" alt="" loading="lazy"></div>
-    </div>
-  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <span>© 2026 Wychert Oskam · ArtGames</span>
-    <span><a href="leerkrachten/">Voor leerkrachten</a> · <a href="app/">ArtGames-app</a> · <a href="app/privacy.html#website">Privacy</a> · <a href="mailto:wychert@gmail.com">Contact</a></span>
+    <span><a href="leerkrachten/">Voor leerkrachten</a> · <a href="app/">Engels-app</a> · <a href="topografie/">Topografie-app</a> · <a href="app/privacy.html#website">Privacy</a> · <a href="mailto:wychert@gmail.com">Contact</a></span>
   </div>
 </footer>
 
 <script src="assets/progress.js?v=2"></script>
-<script src="assets/catalog.js?v=6"></script>
+<script src="assets/catalog.js?v=7"></script>
 <script>
 (function () {
   var D = window.ARTGAMES, KEY = "artgames.keuze";
-  var state = { niveau: "alle", vak: "alle" };
+  var state = { niveau: "" };
+  var stil = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Keuze uit de link (handig voor leerkrachten: ?niveau=groep7&vak=rekenen), anders uit de browser
   var q = new URLSearchParams(location.search);
-  if (q.get("niveau") || q.get("vak")) {
-    state.niveau = q.get("niveau") || "alle"; state.vak = q.get("vak") || "alle";
-  } else {
-    try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
-  }
-  if (state.niveau !== "alle" && !D.NIVEAUS.some(function (n) { return n.id === state.niveau; })) state.niveau = "alle";
-  if (state.vak !== "alle" && !D.VAKKEN.some(function (v) { return v.id === state.vak; })) state.vak = "alle";
+  if (q.get("niveau")) state.niveau = q.get("niveau");
+  else { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.niveau && s.niveau !== "alle") state.niveau = s.niveau; } catch (e) {} }
+  if (!D.NIVEAUS.some(function (n) { return n.id === state.niveau; })) state.niveau = "";
 
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function naamNiveau(id) { var n = D.NIVEAUS.filter(function (x) { return x.id === id; })[0]; return n ? n.naam : ""; }
-  function vakById(id) { return D.VAKKEN.filter(function (x) { return x.id === id; })[0]; }
 
-  function knoppen(container, items, key) {
-    container.innerHTML = "";
-    [{ id: "alle", naam: "Alle" }].concat(items).forEach(function (it) {
-      var label = (it.emoji ? it.emoji + "\u00a0" : "") + esc(it.naam) + (it.status === "binnenkort" ? ' <span class="dim">· binnenkort</span>' : "");
-      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(state[key] === it.id) }, label);
-      b.addEventListener("click", function () { state[key] = it.id; render(); });
-      container.appendChild(b);
-    });
-  }
+  /* ---- Topo-kaart die inkleurt ---- */
+  (function () {
+    var svg = document.querySelector(".kaart"); if (!svg) return;
+    var kleuren = ["#f6c85f", "#6fcf97", "#f2994a", "#56b4f2", "#bb6bd9", "#eb5757", "#f2c94c", "#2fbf71", "#2d9cdb", "#9b7bf0", "#f78fb3", "#4fd1c5"];
+    var volgorde = ["Utrecht", "Noord-Holland", "Friesland", "Zeeland", "Groningen", "Limburg", "Gelderland", "Zuid-Holland", "Drenthe", "Noord-Brabant", "Overijssel", "Flevoland"];
+    var pv = volgorde.map(function (n) { return svg.querySelector('.pv[data-naam="' + n + '"]'); }).filter(Boolean);
+    var lbl = svg.querySelector(".lbl"), txt = lbl.querySelector("text"), rect = lbl.querySelector("rect"), dot = lbl.querySelector("circle");
+    var nEl = document.getElementById("tel-n"), bEl = document.getElementById("tel-b");
+    function teller(i) { nEl.textContent = i; bEl.style.width = (i / pv.length * 100) + "%"; }
+    if (stil) { pv.forEach(function (p, i) { p.style.fill = kleuren[i]; }); teller(pv.length); return; }
+    var i = 0;
+    function stap() {
+      if (i === pv.length) {
+        lbl.classList.remove("aan");
+        setTimeout(function () { pv.forEach(function (p) { p.style.fill = ""; }); teller(0); i = 0; setTimeout(stap, 900); }, 2600);
+        return;
+      }
+      var p = pv[i], b = p.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      p.style.fill = kleuren[i];
+      txt.textContent = p.getAttribute("data-naam") + " ✓";
+      var w = txt.getComputedTextLength() + 60, x = Math.max(-10, Math.min(1010 - w, cx - w / 2)), y = cy - 140;
+      rect.setAttribute("x", x); rect.setAttribute("y", y); rect.setAttribute("width", w);
+      txt.setAttribute("x", x + 30); txt.setAttribute("y", y + 72);
+      dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+      lbl.classList.add("aan");
+      teller(++i);
+      setTimeout(stap, 1100);
+    }
+    setTimeout(stap, 700);
+  })();
 
-  function spelers() {
-    var box = document.getElementById("spelers"); box.innerHTML = "";
-    var lijst = AG.spelers().filter(function (p) { return p.naam; });
-    lijst.forEach(function (p) {
-      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(p.actief) }, "🙂\u00a0" + esc(p.naam));
-      b.addEventListener("click", function () { AG.kies(p.id); render(); });
-      box.appendChild(b);
-    });
-    var add = el("button", { type: "button", class: "choice add" }, lijst.length ? "+ Nieuwe speler" : "+ Vul je naam in");
-    add.addEventListener("click", function () {
-      var n = window.prompt("Hoe heet je? (een voornaam of bijnaam is genoeg)");
-      if (n && n.trim()) { AG.nieuw(n); render(); }
-    });
-    box.appendChild(add);
-  }
-
-  function verder() {
-    var box = document.getElementById("verder"), sp = AG.speler(), l = sp.laatst; box.innerHTML = "";
-    if (!l) return;
-    var r = AG.reeks(), info = AG.info(l.id) || {};
-    var w = el("div", { class: "verder" },
-      "<div><b>" + (sp.naam ? "Welkom terug, " + esc(sp.naam) + "!" : "Welkom terug!") + "</b><span>Ga verder met " + esc(l.titel) +
-      (info.laatsteTekst ? " · laatst: " + esc(info.laatsteTekst) : "") + "</span></div>" +
-      '<div style="display:flex;gap:14px;align-items:center">' + (r > 1 ? '<span class="streak">🔥 ' + r + " dagen op rij</span>" : "") +
-      '<a class="btn" href="' + esc(l.href) + '">Ga verder →</a></div>');
-    box.appendChild(w);
-  }
-
+  /* ---- Kies je groep ---- */
   function gespeeld(id) {
     if (!id) return 0; var n = 0, sp = AG.speler().spellen;
     Object.keys(sp).forEach(function (k) { if (k === id || k.indexOf(id + "-") === 0) n += Math.max(1, sp[k].keer || 0); });
     return n;
   }
-
   function kaart(s) {
-    var v = vakById(s.vak);
-    var tags = s.niveaus.length >= 3 ? naamNiveau(s.niveaus[0]) + " t/m " + naamNiveau(s.niveaus[s.niveaus.length - 1]) : s.niveaus.map(naamNiveau).join(", ");
-    var a = el("a", { class: "card" + (s.type === "app" ? " app" : ""), href: s.href },
-      '<span class="icon">' + s.emoji + "</span><h3>" + esc(s.titel) + "</h3><p>" + esc(s.tekst) + "</p>" +
-      '<span class="meta"><span class="tag">' + esc(tags) + '</span><span class="go">' + esc(s.label) + " →</span></span>");
-    if (gespeeld(s.id)) a.appendChild(el("span", { class: "done" }, "✓ gespeeld"));
-    return a;
+    return el("a", { class: "card", href: s.href },
+      '<span class="icon">' + s.emoji + '</span><span style="flex:1;min-width:0"><h3>' + esc(s.titel) + (gespeeld(s.id) ? '<span class="done">✓ gespeeld</span>' : "") +
+      "</h3><p>" + esc(s.tekst) + '</p></span><span class="go">' + esc(s.label) + " →</span>");
   }
-
-  function render() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    var url = new URL(location.href);
-    url.search = (state.niveau !== "alle" || state.vak !== "alle") ? "?niveau=" + state.niveau + "&vak=" + state.vak : "";
-    history.replaceState(null, "", url);
-
-    spelers(); verder();
-    knoppen(document.getElementById("niveaus"), D.NIVEAUS, "niveau");
-    knoppen(document.getElementById("vakken"), D.VAKKEN, "vak");
-
-    var vakken = state.vak === "alle" ? D.VAKKEN : [vakById(state.vak)];
-    var list = document.getElementById("result-list"); list.innerHTML = "";
-    var totaal = 0;
-
-    vakken.forEach(function (v) {
-      var spellen = D.SPELLEN.filter(function (s) { return s.vak === v.id && (state.niveau === "alle" || s.niveaus.indexOf(state.niveau) >= 0); });
-      if (state.vak === "alle" && spellen.length === 0 && v.status === "binnenkort") return;
-      var block = el("div", { class: "vak-block" });
-      if (state.vak === "alle") block.appendChild(el("h3", { class: "vak-title" }, '<span class="icon" style="background:' + v.kleur + '">' + v.emoji + "</span>" + esc(v.naam)));
-      if (spellen.length) {
-        var grid = el("div", { class: "grid" });
-        spellen.forEach(function (s) { grid.appendChild(kaart(s)); });
-        block.appendChild(grid); totaal += spellen.length;
-      } else {
-        var wie = state.niveau === "alle" ? "" : " voor " + naamNiveau(state.niveau).toLowerCase();
-        block.appendChild(el("div", { class: "empty" }, "<b>" + esc(v.naam) + wie + " komt eraan</b>We werken aan nieuwe spellen. Kijk binnenkort nog eens!"));
-      }
-      list.appendChild(block);
+  function niveaus() {
+    var box = document.getElementById("niveaus"); box.innerHTML = "";
+    D.NIVEAUS.forEach(function (n) {
+      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(state.niveau === n.id) }, esc(n.naam));
+      b.addEventListener("click", function () { state.niveau = state.niveau === n.id ? "" : n.id; render(); });
+      box.appendChild(b);
     });
-
-    var titel = (state.vak === "alle" ? "Alle vakken" : vakById(state.vak).naam) + (state.niveau === "alle" ? "" : " · " + naamNiveau(state.niveau));
-    document.getElementById("result-title").textContent = titel;
-    document.getElementById("result-count").textContent = totaal === 1 ? "1 spel" : totaal + " spellen";
+  }
+  function lijst(vak) {
+    var box = document.getElementById("lijst-" + vak); box.innerHTML = "";
+    var sp = D.SPELLEN.filter(function (s) { return s.vak === vak && s.type !== "app" && s.niveaus.indexOf(state.niveau) >= 0; });
+    if (!sp.length) {
+      var tekst = vak === "engels" ? "Engels begint in groep 4. Kijk alvast eens bij groep 4!" : "Topografie gaat tot en met groep 8. Probeer Alle landen of de Vlaggen bij groep 8!";
+      box.appendChild(el("div", { class: "leeg" }, "<b>Nog niets voor " + esc(naamNiveau(state.niveau).toLowerCase()) + "</b>" + tekst));
+    }
+    sp.forEach(function (s) { box.appendChild(kaart(s)); });
+  }
+  function verder() {
+    var box = document.getElementById("verder"), sp = AG.speler(), l = sp.laatst; box.innerHTML = "";
+    if (!l) return;
+    var r = AG.reeks(), info = AG.info(l.id) || {};
+    box.appendChild(el("div", { class: "verder" },
+      "<div><b>" + (sp.naam ? "Welkom terug, " + esc(sp.naam) + "!" : "Welkom terug!") + "</b><span>Ga verder met " + esc(l.titel) +
+      (info.laatsteTekst ? " · laatst: " + esc(info.laatsteTekst) : "") + "</span></div>" +
+      '<div style="display:flex;gap:14px;align-items:center">' + (r > 1 ? '<span class="streak">🔥 ' + r + " dagen op rij</span>" : "") +
+      '<a class="btn" href="' + esc(l.href) + '">Ga verder →</a></div>'));
+  }
+  function spelers() {
+    var box = document.getElementById("spelers"); box.innerHTML = "";
+    var l = AG.spelers().filter(function (p) { return p.naam; });
+    l.forEach(function (p) {
+      var b = el("button", { type: "button", class: "choice", "aria-pressed": String(p.actief) }, "🙂 " + esc(p.naam));
+      b.addEventListener("click", function () { AG.kies(p.id); render(); });
+      box.appendChild(b);
+    });
+    var add = el("button", { type: "button", class: "choice add" }, l.length ? "+ Nieuwe speler" : "+ Zet je naam erbij");
+    add.addEventListener("click", function () { var n = window.prompt("Hoe heet je? (een voornaam of bijnaam is genoeg)"); if (n && n.trim()) { AG.nieuw(n); render(); } });
+    box.appendChild(add);
+  }
+  function render() {
+    try { localStorage.setItem(KEY, JSON.stringify({ niveau: state.niveau || "alle", vak: "alle" })); } catch (e) {}
+    var url = new URL(location.href); url.search = state.niveau ? "?niveau=" + state.niveau : "";
+    history.replaceState(null, "", url);
+    niveaus(); verder(); spelers();
+    var u = document.getElementById("uitslag");
+    u.hidden = !state.niveau;
+    document.getElementById("kies-hint").textContent = state.niveau ? naamNiveau(state.niveau) + ": dit kun je spelen" : "Dan zie je meteen wat je kunt spelen";
+    if (state.niveau) { lijst("engels"); lijst("topografie"); }
   }
 
   document.getElementById("wis").addEventListener("click", function () {
@@ -289,7 +451,7 @@
     }
   });
 
-  /* Voortgang meenemen */
+  /* ---- Voortgang meenemen ---- */
   var mee = document.getElementById("mee"), melding = document.getElementById("mee-melding");
   document.getElementById("mee-knop").addEventListener("click", function () {
     mee.hidden = !mee.hidden; if (mee.hidden) return;
@@ -304,13 +466,9 @@
     var i = document.getElementById("mee-link"); i.select();
     (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { melding.textContent = "✓ Gekopieerd. Stuur de link naar jezelf of bewaar hem."; }, function () { document.execCommand && document.execCommand("copy"); melding.textContent = "Selecteer de link en kopieer hem."; });
   });
-  function neemOver(code, box) {
-    return AG.lees(code).then(function (mini) { var naam = AG.importeer(mini); render(); return naam; });
-  }
   document.getElementById("mee-neem").addEventListener("click", function () {
-    neemOver(document.getElementById("mee-invoer").value).then(function (naam) { melding.textContent = "✓ De voortgang van " + naam + " staat nu op dit apparaat."; }, function () { melding.textContent = "Deze link of code werkt niet. Kopieer hem nog eens helemaal."; });
+    AG.lees(document.getElementById("mee-invoer").value).then(function (mini) { var naam = AG.importeer(mini); render(); melding.textContent = "✓ De voortgang van " + naam + " staat nu op dit apparaat."; }, function () { melding.textContent = "Deze link of code werkt niet. Kopieer hem nog eens helemaal."; });
   });
-  // Geopend via een meeneem-link?
   var h = location.hash.match(/voortgang=([A-Za-z0-9_-]+)/);
   if (h) {
     history.replaceState(null, "", location.pathname + location.search);
@@ -320,9 +478,14 @@
       g.innerHTML = "<div><b>Voortgang gevonden" + (mini.n ? " van " + esc(mini.n) : "") + "</b><br><span style='color:var(--muted)'>" + n + (n === 1 ? " spel" : " spellen") + " gespeeld. Wil je die op dit apparaat zetten?</span></div><div class='mee-rij'><button class='btn' type='button' id='ja'>Ja, overnemen</button><button class='btn licht' type='button' id='nee'>Nee</button></div>";
       document.getElementById("ja").onclick = function () { var naam = AG.importeer(mini); g.innerHTML = "<b>✓ Welkom, " + esc(naam) + "! Je kunt verder waar je was.</b>"; render(); };
       document.getElementById("nee").onclick = function () { g.hidden = true; };
-      document.querySelector(".picker").prepend(g);
+      document.getElementById("kies").scrollIntoView();
     }, function () {});
   }
+
+  /* "Speel online" bij Topografie: naar de groepkeuze, met een duwtje */
+  document.querySelectorAll('a[href="#kies"]').forEach(function (a) {
+    a.addEventListener("click", function () { if (!state.niveau) { var k = document.getElementById("niveaus"); k.animate && !stil && k.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 500, delay: 400 }); } });
+  });
 
   render();
 })();

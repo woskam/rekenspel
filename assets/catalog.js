@@ -22,9 +22,7 @@ window.ARTGAMES = {
   VAKKEN: [
     { id: "rekenen",    naam: "Rekenen",    emoji: "🔢", kleur: "#fff1df", status: "open" },
     { id: "engels",     naam: "Engels",     emoji: "🇬🇧", kleur: "#e5f0ff", status: "open" },
-    { id: "topografie", naam: "Topografie", emoji: "🗺️", kleur: "#e3f5ee", status: "open" },
-    { id: "nederlands", naam: "Nederlands", emoji: "📖", kleur: "#fff4cc", status: "binnenkort" },
-    { id: "frans",      naam: "Frans",      emoji: "🇫🇷", kleur: "#ffe8e8", status: "binnenkort" }
+    { id: "topografie", naam: "Topografie", emoji: "🗺️", kleur: "#e3f5ee", status: "open" }
   ],
 
   // type: "spel", "les" of "app"

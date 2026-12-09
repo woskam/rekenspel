@@ -9,6 +9,7 @@ for d, dirs, files in os.walk(ROOT):
     rel = os.path.relpath(d, ROOT).replace(os.sep, "/")
     for f in sorted(files):
         if not f.endswith(".html") or f.startswith("_") or f == "404.html": continue
+        if 'name="robots" content="noindex"' in open(os.path.join(d, f), encoding="utf-8").read(): continue
         path = ("/" if rel == "." else "/" + rel + "/") + ("" if f == "index.html" else f)
         urls.append(path)
 today = datetime.date.today().isoformat()
