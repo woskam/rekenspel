@@ -537,12 +537,13 @@
   /**
    * "Waar ligt…?": tik op de kaart. o: { etappe, proef, dagelijks }
    */
+  // Gebieden zonder rand op de kaart (de Randstad naast Het Gooi): die zie je niet, dus een tik erin telt niet als "iets anders".
+  var ONZICHTBAAR = { gebied: 1, natuurgebied: 1, gebergte: 1, woestijn: 1, schiereiland: 1, werelddeel: 1 };
   function waarLigt(vragen, o) {
     o = o || {};
     if (!vragen.length) return;
     var i = 0, uitkomst = null, tik = null, goedAantal = 0, erbij = 0, nuGekend = 0, opgetild = {};
     var s = openScherm(), view = null;
-    function marge(v) { return v.kaart === "wereld" ? 20 : v.kaart === "europa" ? 30 : 55; }
     // Bij een stad: alle steden van deze groep op dezelfde kaart staan als stip op de kaart,
     // zoals op een topokaart van school. Een tik telt voor de dichtstbijzijnde stip.
     var STIP_RAAK = 30, STIP_RUIMTE = 26;
@@ -617,18 +618,22 @@
     }
     function antwoord(v, q) {
       tik = q;
-      var vinger = v.kaart === "wereld" ? 26 / view.basisSchaal() : 0, goed = false, bijna = false, k = kaartVan(v), anderStip = null;
+      var goed = false, bijna = false, k = kaartVan(v), anderStip = null;
+      // Alles gemeten op het scherm, zodat een vingertop overal even groot is.
+      var sch = view.basisSchaal();
       if (v.vlak) {
+        // Net over de grens telt ook; bij Luxemburg, Malta of Kosovo een vingertop ernaast.
         var op = provincieOp(k, q);
-        goed = (op && op.id === v.vlak) || (isKlein(v) && vlakAfstand(vlakVan(v), q) <= (v.kaart === "wereld" ? Math.max(3, vinger * 0.5) : 6));
+        goed = (op && op.id === v.vlak) || vlakAfstand(vlakVan(v), q) * sch <= (isKlein(v) ? 18 : 6);
       } else if (v.vorm) {
-        var d = vormAfstand(v.vorm, q);
-        var dichter = G.plaatsen.some(function (x) { return x.id !== v.id && x.kaart === v.kaart && klasse(x.soort) === klasse(v.soort) && x.vorm && vormAfstand(x.vorm, q) < d; });
-        goed = d === 0 || (d <= (v.kaart === "caribisch" ? 45 : v.kaart === "europa" ? 12 : v.kaart === "wereld" ? 6 : 22) && !dichter);
-        bijna = !goed && d <= marge(v) * 0.7;
+        // Binnen een vingertop is goed, als er niets van dezelfde soort dichterbij ligt (Waal of Maas).
+        var d = vormAfstand(v.vorm, q) * sch;
+        var ander = Math.min.apply(null, [Infinity].concat(G.plaatsen.filter(function (x) { return x.id !== v.id && x.kaart === v.kaart && klasse(x.soort) === klasse(v.soort) && x.vorm && !ONZICHTBAAR[x.soort]; }).map(function (x) { return vormAfstand(x.vorm, q) * sch; })));
+        goed = d === 0 || (d <= 22 && d < ander);
+        bijna = !goed && d <= 50;
       } else if (punt(v)) {
         // Een tik telt voor de dichtstbijzijnde stip, als die binnen een vingertop ligt.
-        var sch = view.basisSchaal(), af = function (a) { return Math.hypot(a[0] - q[0], a[1] - q[1]) * sch; };
+        var af = function (a) { return Math.hypot(a[0] - q[0], a[1] - q[1]) * sch; };
         var dichtste = null; stippen(v).forEach(function (x) { if (!dichtste || af(punt(x)) < af(punt(dichtste))) dichtste = x; });
         if (dichtste && af(punt(dichtste)) <= STIP_RAAK) {
           // Twee stippen bijna op elkaar (Keulen en Düsseldorf): een tik die ook bij deze stad hoort, telt.
@@ -774,10 +779,11 @@
       var r = view.box.getBoundingClientRect();
       if (pos.x < r.left || pos.x > r.right || pos.y < r.top || pos.y > r.bottom) return; // terug in het bakje
       var q = view.naarKaart(pos.x, pos.y), sch = view.beeld()[4];
-      var marge = nl ? 45 : 16 / sch, raak = nl ? 18 : 8 / sch;
+      // Raak = binnen een vingertop (op het scherm), en niet dichter bij een andere plek.
+      var marge = 14 / sch, raak = 22 / sch;
       var d = afstandTot(p, q, marge);
-      var dichtste = Math.min.apply(null, ps.filter(function (x) { return klasse(x.soort) === klasse(p.soort); }).map(function (x) { return afstandTot(x, q, marge); }));
-      if (d <= raak && d <= dichtste) {
+      var dichtste = Math.min.apply(null, [Infinity].concat(ps.filter(function (x) { return x.id !== p.id && klasse(x.soort) === klasse(p.soort); }).map(function (x) { return afstandTot(x, q, marge); })));
+      if (d === 0 || (d <= raak && d <= dichtste)) {
         registreer(p, !foutBij[p.id]); geplakt[p.id] = 1; mis = "";
         if (Object.keys(geplakt).length === ps.length) einde();
       } else {
@@ -946,7 +952,13 @@
       laterTekenen(function () { view.teken(); });
     }
     function beoordeel() {
-      var v = vragen[i], goed = isRivier() ? score(v.vorm) : vormAfstand(v.vorm, spoor[spoor.length - 1]) === 0;
+      var v = vragen[i], goed;
+      if (isRivier()) goed = score(v.vorm);
+      else {
+        // Een vingertop naast het water telt ook, behalve als je midden in ander water tikte.
+        var q = spoor[spoor.length - 1], d = vormAfstand(v.vorm, q) * view.beeld()[4];
+        goed = d === 0 || (d <= 14 && !vragen.some(function (x) { return x.id !== v.id && x.vorm && vormAfstand(x.vorm, q) === 0; }));
+      }
       if (!goed) fouten++;
       registreer(v, goed); uitkomst = { goed: goed }; teken();
     }
