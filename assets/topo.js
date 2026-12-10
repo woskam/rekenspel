@@ -543,6 +543,26 @@
     var i = 0, uitkomst = null, tik = null, goedAantal = 0, erbij = 0, nuGekend = 0, opgetild = {};
     var s = openScherm(), view = null;
     function marge(v) { return v.kaart === "wereld" ? 20 : v.kaart === "europa" ? 30 : 55; }
+    // Bij een stad: alle steden van deze groep op dezelfde kaart staan als stip op de kaart,
+    // zoals op een topokaart van school. Een tik telt voor de dichtstbijzijnde stip.
+    var STIP_RAAK = 30, STIP_RUIMTE = 26;
+    function stippen(v) {
+      if (v.vlak || v.vorm || !punt(v)) return [];
+      var alle = G.plaatsen.filter(function (x) { return x.kaart === v.kaart && klasse(x.soort) === klasse(v.soort) && !x.vlak && !x.vorm && punt(x); });
+      return alle.some(function (x) { return x.id === v.id; }) ? alle : alle.concat([v]);
+    }
+    /** Liggen er steden vlak naast deze stad, dan zoomen we vooraf in op het midden van dat groepje. */
+    function richt(v) {
+      var ps = stippen(v), p = punt(v);
+      if (ps.length < 2 || !p) return view.heel();
+      var s1 = view.basisSchaal() / view.zoom, buren = ps.filter(function (x) { return x.id !== v.id; }).map(punt);
+      var afst = function (a) { return Math.hypot(a[0] - p[0], a[1] - p[1]); };
+      var kleinste = Math.min.apply(null, buren.map(afst));
+      if (!(kleinste * s1 < STIP_RUIMTE)) return view.heel();
+      var z = Math.min(view.maxZoom(), v.kaart ? 6 : 4, Math.max(1.6, STIP_RUIMTE / Math.max(kleinste * s1, 1)));
+      var groepje = [p].concat(buren.filter(function (a) { return afst(a) * s1 * z < 70; }));
+      view.focus([groepje.reduce(function (t, a) { return t + a[0]; }, 0) / groepje.length, groepje.reduce(function (t, a) { return t + a[1]; }, 0) / groepje.length], z);
+    }
     function aanwijzingTekst(v) {
       if (kaartVan(v).groot) { if (v.soort === "lijn") return "Tik op de stippellijn"; if (v.soort === "werelddeel") return "Tik op het werelddeel"; return v.vlak ? "Tik op het land" : "Tik op de kaart"; }
       if (v.vlak) return "Tik op de provincie";
@@ -574,6 +594,7 @@
         sets: function () { var x = kaartSets(); x.opgetild = opgetild; return x; },
         overlay: function (vw) {
           var v = vragen[i], u = vw.eenheid(), m = "";
+          stippen(v).forEach(function (x) { var a = punt(x); m += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + 4.3 * u + '" fill="#fff" stroke="' + K.inkt + '" stroke-opacity=".75" stroke-width="' + 2.5 * u + '"/>'; });
           if (tik && uitkomst) m += '<circle cx="' + tik[0] + '" cy="' + tik[1] + '" r="' + 5 * u + '" fill="' + K.inkt + '" fill-opacity=".5"/>';
           if (uitkomst && v.vorm) m += aanwijzing(v, vw, uitkomst.goed ? K.groen : K.geel);
           if (uitkomst && !uitkomst.goed && !v.vorm) { var a = anker(v); if (a) m += v.vlak ? aanwijzing(v, vw, K.geel) : ping(a, u, "#fff"); }
@@ -585,7 +606,7 @@
         }
       });
       }
-      if (!uitkomst && !nieuw) view.heel();
+      if (!uitkomst) laterTekenen(function () { richt(vragen[i]); });
       else if (nieuw) laterTekenen(function () { view.teken(); });
       else view.teken();
       if (uitkomst && !uitkomst.goed && kaartVan(v).groot) {
@@ -596,7 +617,7 @@
     }
     function antwoord(v, q) {
       tik = q;
-      var vinger = v.kaart === "wereld" ? 26 / view.basisSchaal() : 0, goed = false, bijna = false, k = kaartVan(v);
+      var vinger = v.kaart === "wereld" ? 26 / view.basisSchaal() : 0, goed = false, bijna = false, k = kaartVan(v), anderStip = null;
       if (v.vlak) {
         var op = provincieOp(k, q);
         goed = (op && op.id === v.vlak) || (isKlein(v) && vlakAfstand(vlakVan(v), q) <= (v.kaart === "wereld" ? Math.max(3, vinger * 0.5) : 6));
@@ -606,15 +627,19 @@
         goed = d === 0 || (d <= (v.kaart === "caribisch" ? 45 : v.kaart === "europa" ? 12 : v.kaart === "wereld" ? 6 : 22) && !dichter);
         bijna = !goed && d <= marge(v) * 0.7;
       } else if (punt(v)) {
-        var p = punt(v), dd = Math.hypot(p[0] - q[0], p[1] - q[1]);
-        var dichterP = G.plaatsen.some(function (x) { return x.id !== v.id && x.kaart === v.kaart && klasse(x.soort) === klasse(v.soort) && !x.vlak && !x.vorm && punt(x) && Math.hypot(x.x - q[0], x.y - q[1]) < dd; });
-        goed = (dd <= vinger && (!dichterP || dd <= vinger * 0.5)) || (dd <= marge(v) && !dichterP);
-        bijna = !goed && dd <= marge(v) * 2;
+        // Een tik telt voor de dichtstbijzijnde stip, als die binnen een vingertop ligt.
+        var sch = view.basisSchaal(), af = function (a) { return Math.hypot(a[0] - q[0], a[1] - q[1]) * sch; };
+        var dichtste = null; stippen(v).forEach(function (x) { if (!dichtste || af(punt(x)) < af(punt(dichtste))) dichtste = x; });
+        if (dichtste && af(punt(dichtste)) <= STIP_RAAK) {
+          // Twee stippen bijna op elkaar (Keulen en Düsseldorf): een tik die ook bij deze stad hoort, telt.
+          goed = dichtste.id === v.id || af(punt(v)) <= Math.min(STIP_RAAK, af(punt(dichtste)) + 8);
+          if (!goed) anderStip = dichtste.naam;
+        } else bijna = af(punt(v)) <= STIP_RAAK * 2.5;
       }
       var nooit = !((B(v.id) || {}).g), nu = registreer(v, goed);
       if (goed && nooit) erbij++; if (nu) nuGekend++;
       if (goed) { goedAantal++; if (v.vlak) opgetild[v.vlak] = 1; if (v.provincie && !v.vlak) opgetild[v.provincie] = 1; setTimeout(function () { opgetild = {}; if (view) view.teken(); }, 450); }
-      var getikt = null; if (!goed && v.vlak) { var w = provincieOp(k, q); getikt = w ? w.naam : null; }
+      var getikt = anderStip; if (!goed && v.vlak) { var w = provincieOp(k, q); getikt = w ? w.naam : null; }
       uitkomst = { goed: goed, bijna: bijna, getikt: getikt, nuGekend: nu };
       if (navigator.vibrate) try { navigator.vibrate(goed ? 15 : [10, 40, 10]); } catch (e) {}
       teken();

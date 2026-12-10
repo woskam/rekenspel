@@ -16,7 +16,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 APPDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/ArtGamesTopografie")
 RES = os.path.join(APPDIR, "App", "Resources")
 OUT = os.path.join(ROOT, "topografie")
-V = "5"
+V = "6"
 
 # groep-id in de app → (map op de site, titel, niveaus op de homepage, korte uitleg)
 GROEPEN = {
