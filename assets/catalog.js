@@ -79,7 +79,7 @@ window.ARTGAMES = {
       emoji: "🏳️", titel: "Vlaggen van de wereld", tekst: "Alle 197 vlaggen: leer ze herkennen en plak ze op de kaart.",
       id: "topo-vlaggen", href: "topografie/vlaggen/", label: "Speel" },
     { vak: "topografie", type: "app", niveaus: ["groep3", "groep4", "groep5", "groep6", "groep7", "groep8"],
-      emoji: "📱", titel: "Topografie-app", tekst: "Met puzzels, plakspellen, vlaggen en een paspoort vol stempels. Binnenkort voor iPhone en iPad.",
+      emoji: "📱", titel: "Topografie-app", tekst: "Met puzzels, plakspellen, vlaggen en een paspoort vol stempels. Gratis voor iPhone en iPad.",
       href: "topografie/", label: "Bekijk de app" },
 
     { vak: "rekenen", type: "les", niveaus: ["groep3"],

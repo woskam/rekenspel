@@ -83,7 +83,7 @@ def pagina(gid, map_, naam, titel, uitleg, n_plaatsen, n_etappes):
 <div class="wrap">
   <div class="app-tip topo-tip">
     <div><b>Ook als app voor iPhone en iPad</b><p>Met puzzels, plakspellen, rivieren natrekken en een paspoort vol stempels. Werkt ook zonder internet.</p></div>
-    <a class="store" href="/topografie/">{APPLE}<span><small>Binnenkort in de</small>App Store</span></a>
+    <a class="store" href="https://apps.apple.com/app/artgames-topografie/id6843003888">{APPLE}<span><small>Download in de</small>App Store</span></a>
   </div>
 </div>
 <footer class="site"><div class="wrap">
