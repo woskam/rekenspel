@@ -135,10 +135,12 @@
     return uit;
   }
   function vormAfstand(vorm, q) {
-    if ((vorm.uitsluiten || []).some(function (r) { return inRing(q, r); })) return 1;
-    var best = Infinity, vl = vorm.vlakken || [];
+    var inUitGat = (vorm.uitsluitenGaten || []).some(function (r) { return inRing(q, r); });
+    if (!inUitGat && (vorm.uitsluiten || []).some(function (r) { return inRing(q, r); })) return 1;
+    var inGat = (vorm.gaten || []).some(function (r) { return inRing(q, r); });
+    var best = Infinity, vl = (vorm.vlakken || []).concat(vorm.gaten || []), nv = (vorm.vlakken || []).length;
     for (var i = 0; i < vl.length; i++) {
-      if (inRing(q, vl[i])) return 0;
+      if (i < nv && !inGat && inRing(q, vl[i])) return 0;
       var r = vl[i]; for (var a = 0, b = r.length - 1; a < r.length; b = a++) best = Math.min(best, seg(q, r[b], r[a]));
     }
     (vorm.cirkels || []).forEach(function (c) { best = Math.min(best, Math.max(0, Math.hypot(q[0] - c[0], q[1] - c[1]) - c[2])); });
@@ -434,8 +436,8 @@
     kleur = kleur || K.geel; var u = view.eenheid(), v = vlakVan(p);
     if (v) return '<path d="' + v.d + '" transform="translate(0 ' + -10 * u + ')" fill="none" stroke="' + kleur + '" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
     if (p.vorm) {
-      var vlak = (p.vorm.vlakken || []).map(function (r) { return padVan([r]); }).join("") + (p.vorm.cirkels || []).map(cirkelPad).join(""), lijn = lijnPad(p.vorm.lijnen);
-      return (vlak ? '<path d="' + vlak + '" fill="' + kleur + '" fill-opacity=".6" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' : "") +
+      var vlak = (p.vorm.vlakken || []).concat(p.vorm.gaten || []).map(function (r) { return padVan([r]); }).join("") + (p.vorm.cirkels || []).map(cirkelPad).join(""), lijn = lijnPad(p.vorm.lijnen);
+      return (vlak ? '<path d="' + vlak + '"' + (p.vorm.gaten ? ' fill-rule="evenodd"' : "") + ' fill="' + kleur + '" fill-opacity=".6" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' : "") +
         (lijn ? '<path d="' + lijn + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="' + lijn + '" fill="none" stroke="' + kleur + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' : "");
     }
     var q = punt(p); if (!q) return "";
