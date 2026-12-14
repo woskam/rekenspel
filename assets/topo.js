@@ -750,7 +750,7 @@
         view = new KaartView(s.querySelector(".ts-kaart"), { kaart: k, kader: kader,
           sets: function () {
             var x = { gekend: {}, bezig: {}, lichten: {}, opgetild: {} };
-            ps.forEach(function (p) { if (p.vlak) x.bezig[p.vlak] = 1; if (geplakt[p.id]) { if (p.vlak) x.gekend[p.vlak] = 1; if (p.provincie) x.lichten[p.provincie] = 1; } });
+            ps.forEach(function (p) { if (p.vlak) x.bezig[p.vlak] = 1; else if (p.kaart === "vs" && p.provincie) x.bezig[p.provincie] = 1; if (geplakt[p.id]) { if (p.vlak) x.gekend[p.vlak] = 1; if (p.provincie) x.lichten[p.provincie] = 1; } });
             return x;
           },
           html: function (vw) {

@@ -76,7 +76,7 @@ window.ARTGAMES = {
       emoji: "🦒", titel: "Alle landen van de wereld", tekst: "155 landen met hun hoofdstad, per werelddeel.",
       id: "topo-bonus", href: "topografie/alle-landen/", label: "Speel" },
     { vak: "topografie", type: "spel", niveaus: ["groep8", "brugklas"],
-      emoji: "🗽", titel: "De staten van Amerika", tekst: "Alle 50 staten van de VS, van New England tot Alaska en Hawaii.",
+      emoji: "🗽", titel: "De staten van Amerika", tekst: "Alle 50 staten van de VS en hun hoofdsteden, van New England tot Alaska en Hawaii.",
       id: "topo-vs", href: "topografie/amerika/", label: "Speel" },
     { vak: "topografie", type: "spel", niveaus: ["groep7", "groep8", "brugklas"],
       emoji: "🏳️", titel: "Vlaggen van de wereld", tekst: "Alle 197 vlaggen: leer ze herkennen en plak ze op de kaart.",

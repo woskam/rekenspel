@@ -27,7 +27,7 @@ GROEPEN = {
     "groep8": ("groep8", "Groep 8", ["groep8"], "De wereld: werelddelen, oceanen, de evenaar, landen en steden."),
     "bonus": ("alle-landen", "Bonus", ["groep8", "brugklas"], "Alle landen van de wereld met hun hoofdstad, per werelddeel."),
     "vlaggen": ("vlaggen", "Vlaggen", ["groep7", "groep8", "brugklas"], "Alle 197 vlaggen van de wereld: leer ze herkennen en plak ze op de kaart."),
-    "vs": ("amerika", "Amerika", ["groep8", "brugklas"], "De 50 staten van de Verenigde Staten, van New England tot Alaska en Hawaii."),
+    "vs": ("amerika", "Amerika", ["groep8", "brugklas"], "De 50 staten van de Verenigde Staten en hun hoofdsteden, van New England tot Alaska en Hawaii."),
 }
 
 def e(s): return html.escape(str(s), quote=True)
