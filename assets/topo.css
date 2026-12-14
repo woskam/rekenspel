@@ -114,6 +114,7 @@ body.ts-open { overflow: hidden; }
 .ts-zweef { position: fixed; z-index: 300; pointer-events: none; transform: translate(-50%, -50%) scale(1.08); }
 .ts-zweef.ts-etiket { box-shadow: 0 8px 20px rgba(0,0,0,.25); font-size: 1.05rem; padding: 9px 14px; }
 .tk-plak { position: absolute; transform: translate(-50%, -50%); background: #fff; font-weight: 800; font-size: .8rem; padding: 3px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.sleept .tk-plak { opacity: .35; }
 .tk-plak .ts-vlag { font-size: 1.6rem; cursor: default; } .tk-plak:has(.ts-vlag) { background: none; box-shadow: none; padding: 0; }
 .ts-kaart.avond .tk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(26,31,89,.62), rgba(89,46,102,.45)); pointer-events: none; transition: opacity 1s; }
 .ts-plakeind { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }

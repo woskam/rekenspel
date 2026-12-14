@@ -785,13 +785,15 @@
       var marge = 14 / sch, raak = 22 / sch;
       var d = afstandTot(p, q, marge);
       var dichtste = Math.min.apply(null, [Infinity].concat(ps.filter(function (x) { return x.id !== p.id && klasse(x.soort) === klasse(p.soort); }).map(function (x) { return afstandTot(x, q, marge); })));
-      if (d === 0 || (d <= raak && d <= dichtste)) {
+      // Een heel klein land (Luxemburg) is kleiner dan een vingertop: daar telt alleen de vingertop.
+      if (d === 0 || (d <= raak && (isKlein(p) || d <= dichtste))) {
         registreer(p, !foutBij[p.id]); geplakt[p.id] = 1; mis = "";
         if (Object.keys(geplakt).length === ps.length) einde();
       } else {
         fouten++; if (!foutBij[p.id]) { foutBij[p.id] = 1; registreer(p, false); }
         var daar = ps.filter(function (x) { return x.id !== p.id && afstandTot(x, q, marge) === 0; })[0];
-        mis = daar ? "Daar ligt " + daar.naam + ". Probeer nog eens!" : "Net mis. Probeer nog eens!";
+        // Zelfde naam (het land en de hoofdstad Luxemburg): zeg wat er ligt.
+        mis = daar ? "Daar ligt " + (daar.naam === p.naam ? (LIDWOORD[daar.soort] || "") + " " : "") + daar.naam + ". Probeer nog eens!" : "Net mis. Probeer nog eens!";
         setTimeout(function () { if (mis) { mis = ""; if (s.parentNode) teken(); } }, 2200);
       }
       teken();
@@ -806,7 +808,8 @@
       var t = ev.target.closest(".ts-bak [data-id]"); if (!t || klaar) return;
       var p = ps.filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
       t.classList.add("weg");
-      sleep(ev, function () { var d = el("div", "", etiket(p, true)); return d.firstChild; }, function (pos) { t.classList.remove("weg"); laatLos(p, pos); });
+      view.box.classList.add("sleept");  // tijdens het slepen: kijk door de namen heen
+      sleep(ev, function () { var d = el("div", "", etiket(p, true)); return d.firstChild; }, function (pos) { view.box.classList.remove("sleept"); t.classList.remove("weg"); laatLos(p, pos); });
     });
     s.addEventListener("click", function (ev) {
       var t = ev.target.closest("button"); if (!t) return;
