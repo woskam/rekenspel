@@ -60,7 +60,7 @@
   // ---------------------------------------------------------------- kaarten
   var KAARTEN = {};
   function maakKaart(naam, d) {
-    var k = { naam: naam, w: d.breedte, h: d.hoogte, groot: naam === "europa" || naam === "wereld", fijn: naam === "wereld", byId: {} };
+    var k = { naam: naam, w: d.breedte, h: d.hoogte, groot: naam === "europa" || naam === "wereld" || naam === "vs", fijn: naam === "wereld", byId: {} };
     function vlakken(laag) {
       return (d.lagen[laag] || []).map(function (it) {
         var rings = [], buiten = [];
@@ -122,13 +122,13 @@
     rivier: "de rivier", meer: "het meer", zee: "de zee", eiland: "het eiland", kanaal: "het kanaal", zeearm: "de zeearm", gebied: "het gebied",
     natuurgebied: "het gebied", polder: "de polder", dijk: "de dijk", deltawerk: "het deltawerk", berg: "de berg", buurland: "het land", land: "het land",
     "land in het Koninkrijk": "het eiland", "bijzondere gemeente": "het eiland", gebergte: "het gebergte", oceaan: "de oceaan",
-    schiereiland: "het schiereiland", werelddeel: "het werelddeel", woestijn: "de woestijn", lijn: "de" };
+    schiereiland: "het schiereiland", werelddeel: "het werelddeel", woestijn: "de woestijn", lijn: "de", staat: "de staat"};
   var WELKE = { provincie: "Welke provincie is dit?", provinciehoofdstad: "Welke hoofdstad is dit?", hoofdstad: "Welke hoofdstad is dit?",
     regeringsstad: "Welke stad is dit?", stad: "Welke stad is dit?", rivier: "Welke rivier is dit?", meer: "Welk meer is dit?", zee: "Welke zee is dit?",
     eiland: "Welk eiland is dit?", kanaal: "Welk kanaal is dit?", zeearm: "Welke zeearm is dit?", gebied: "Welk gebied is dit?", natuurgebied: "Welk gebied is dit?",
     polder: "Welke polder is dit?", dijk: "Welke dijk is dit?", deltawerk: "Welk deltawerk is dit?", berg: "Welke berg is dit?", buurland: "Welk land is dit?",
     land: "Welk land is dit?", "land in het Koninkrijk": "Welk eiland is dit?", "bijzondere gemeente": "Welk eiland is dit?", gebergte: "Welk gebergte is dit?",
-    oceaan: "Welke oceaan is dit?", schiereiland: "Welk schiereiland is dit?", werelddeel: "Welk werelddeel is dit?", lijn: "Welke lijn is dit?", woestijn: "Welke woestijn is dit?" };
+    oceaan: "Welke oceaan is dit?", schiereiland: "Welk schiereiland is dit?", werelddeel: "Welk werelddeel is dit?", lijn: "Welke lijn is dit?", woestijn: "Welke woestijn is dit?" , staat: "Welke staat is dit?"};
 
   function vormRingen(vorm) {
     var uit = (vorm.vlakken || []).slice();

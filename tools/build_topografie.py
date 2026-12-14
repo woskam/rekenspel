@@ -5,7 +5,7 @@ Topografie op artgames.nl: dezelfde kaarten, plaatsen en etappes als de app ArtG
   python3 tools/build_topografie.py [pad naar de app-map]     # standaard ~/ArtGamesTopografie
 
 Leest App/Resources/*.json uit de app en schrijft:
-  topografie/data/kaart-<naam>.json   de kaarten (nederland, caribisch, europa, wereld)
+  topografie/data/kaart-<naam>.json   de kaarten (nederland, caribisch, europa, wereld, vs)
   topografie/data/<groep>.json        plaatsen en etappes per groep
   topografie/<pagina>/index.html      een speelpagina per groep (de spellen zelf staan in assets/topo.js)
 Draai daarna tools/meta.py en tools/sitemap.py.
@@ -16,7 +16,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 APPDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/ArtGamesTopografie")
 RES = os.path.join(APPDIR, "App", "Resources")
 OUT = os.path.join(ROOT, "topografie")
-V = "9"
+V = "10"
 
 # groep-id in de app → (map op de site, titel, niveaus op de homepage, korte uitleg)
 GROEPEN = {
@@ -27,6 +27,7 @@ GROEPEN = {
     "groep8": ("groep8", "Groep 8", ["groep8"], "De wereld: werelddelen, oceanen, de evenaar, landen en steden."),
     "bonus": ("alle-landen", "Bonus", ["groep8", "brugklas"], "Alle landen van de wereld met hun hoofdstad, per werelddeel."),
     "vlaggen": ("vlaggen", "Vlaggen", ["groep7", "groep8", "brugklas"], "Alle 197 vlaggen van de wereld: leer ze herkennen en plak ze op de kaart."),
+    "vs": ("amerika", "Amerika", ["groep8", "brugklas"], "De 50 staten van de Verenigde Staten, van New England tot Alaska en Hawaii."),
 }
 
 def e(s): return html.escape(str(s), quote=True)
@@ -50,6 +51,7 @@ def pagina(gid, map_, naam, titel, uitleg, n_plaatsen, n_etappes):
     kop = f"Topografie {naam.lower() if naam.startswith('Groep') else naam}"
     if gid == "bonus": kop = "Alle landen van de wereld"
     if gid == "vlaggen": kop = "Vlaggen van de wereld"
+    if gid == "vs": kop = "De staten van Amerika"
     beschrijving = f"Gratis topografie oefenen voor {naam.lower() if naam.startswith('Groep') else 'iedereen'}: {uitleg} Op een kaart die vanzelf kleur krijgt, zonder account."
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -98,7 +100,7 @@ def pagina(gid, map_, naam, titel, uitleg, n_plaatsen, n_etappes):
 
 def main():
     groepen = json.load(open(os.path.join(RES, "groepen.json"), encoding="utf-8"))["groepen"]
-    for naam in ("nederland", "caribisch", "europa", "wereld"):
+    for naam in ("nederland", "caribisch", "europa", "wereld", "vs"):
         k = json.load(open(os.path.join(RES, naam + ".json"), encoding="utf-8"))
         kb = schrijf(os.path.join(OUT, "data", f"kaart-{naam}.json"), r1(k))
         print(f"kaart {naam}: {kb} kB")
