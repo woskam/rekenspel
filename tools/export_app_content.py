@@ -19,7 +19,8 @@ def slug(s):
 
 def export(app):
     exe = os.path.join(tempfile.gettempdir(), "artgames-export-content")
-    files = [os.path.join(ROOT, "tools", "export", "main.swift")] + sorted(glob.glob(os.path.join(app, "Models", "*.swift"))) + sorted(glob.glob(os.path.join(app, "Data", "*.swift")))
+    files = [os.path.join(ROOT, "tools", "export", "main.swift")] + sorted(glob.glob(os.path.join(app, "Models", "*.swift"))) + sorted(glob.glob(os.path.join(app, "Data", "*.swift"))) \
+        + [f for f in [os.path.join(app, "Services", "StorageService.swift")] if os.path.exists(f)]   # modellen lezen tolerant (TolerantDictionary)
     subprocess.run(["swiftc", "-O", "-o", exe] + files, check=True)
     return json.loads(subprocess.run([exe], check=True, capture_output=True).stdout)
 

@@ -2233,6 +2233,4615 @@
    },
    "title": "Feesten & tradities",
    "slug": "feesten-en-tradities"
+  },
+  {
+   "description": "Dagritme: hoe laat en hoe vaak",
+   "emoji": "🌞",
+   "lessons": [
+    {
+     "emoji": "⏰",
+     "sentences": [
+      "I wake up at seven every morning."
+     ],
+     "subtitle": "Douche, spiegel, tandenborstel",
+     "title": "Opstaan",
+     "words": [
+      {
+       "emoji": "👕",
+       "en": "to get dressed",
+       "nl": "aankleden"
+      },
+      {
+       "emoji": "🪞",
+       "en": "mirror",
+       "nl": "spiegel"
+      },
+      {
+       "emoji": "😴",
+       "en": "to oversleep",
+       "nl": "je verslapen"
+      },
+      {
+       "emoji": "🚿",
+       "en": "shower",
+       "nl": "douche"
+      },
+      {
+       "emoji": "🏃",
+       "en": "to hurry",
+       "nl": "opschieten"
+      },
+      {
+       "emoji": "🪥",
+       "en": "toothbrush",
+       "nl": "tandenborstel"
+      }
+     ]
+    },
+    {
+     "emoji": "🔁",
+     "sentences": [
+      "I usually take the bus to school."
+     ],
+     "subtitle": "Altijd, vaak, soms, nooit",
+     "title": "Hoe vaak?",
+     "words": [
+      {
+       "emoji": "♾️",
+       "en": "always",
+       "nl": "altijd"
+      },
+      {
+       "emoji": "🔁",
+       "en": "often",
+       "nl": "vaak"
+      },
+      {
+       "emoji": "🎲",
+       "en": "sometimes",
+       "nl": "soms"
+      },
+      {
+       "emoji": "🚫",
+       "en": "never",
+       "nl": "nooit"
+      },
+      {
+       "emoji": "📆",
+       "en": "usually",
+       "nl": "meestal"
+      },
+      {
+       "emoji": "1️⃣",
+       "en": "once",
+       "nl": "één keer"
+      }
+     ]
+    },
+    {
+     "emoji": "🕰️",
+     "sentences": [
+      "The train is never on time."
+     ],
+     "subtitle": "Vroeg, laat, op tijd, wekker",
+     "title": "Hoe laat is het?",
+     "words": [
+      {
+       "emoji": "🌅",
+       "en": "early",
+       "nl": "vroeg"
+      },
+      {
+       "emoji": "📅",
+       "en": "daily",
+       "nl": "dagelijks"
+      },
+      {
+       "emoji": "🌙",
+       "en": "late",
+       "nl": "laat"
+      },
+      {
+       "emoji": "✅",
+       "en": "on time",
+       "nl": "op tijd"
+      },
+      {
+       "emoji": "⏲️",
+       "en": "half an hour",
+       "nl": "een half uur"
+      },
+      {
+       "emoji": "⏰",
+       "en": "alarm clock",
+       "nl": "wekker"
+      }
+     ]
+    },
+    {
+     "emoji": "🌙",
+     "sentences": [
+      "I do the dishes after dinner."
+     ],
+     "subtitle": "Afwassen, dekbed, snurken",
+     "title": "'s Avonds",
+     "words": [
+      {
+       "emoji": "😴",
+       "en": "to snore",
+       "nl": "snurken"
+      },
+      {
+       "emoji": "😪",
+       "en": "to fall asleep",
+       "nl": "in slaap vallen"
+      },
+      {
+       "emoji": "📴",
+       "en": "to switch off",
+       "nl": "uitzetten"
+      },
+      {
+       "emoji": "🛏️",
+       "en": "duvet",
+       "nl": "dekbed"
+      },
+      {
+       "emoji": "🧽",
+       "en": "to do the dishes",
+       "nl": "afwassen"
+      },
+      {
+       "emoji": "🍴",
+       "en": "to set the table",
+       "nl": "de tafel dekken"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 16,
+   "seasonal": false,
+   "story": {
+    "emoji": "🌞",
+    "sentences": [
+     {
+      "emoji": "⏰",
+      "en": "I wake up early on Monday.",
+      "nl": "Ik word maandag vroeg wakker."
+     },
+     {
+      "emoji": "🏃",
+      "en": "I always hurry in the morning.",
+      "nl": "Ik haast me altijd 's ochtends."
+     },
+     {
+      "emoji": "🛋️",
+      "en": "After dinner I relax on the sofa.",
+      "nl": "Na het avondeten ontspan ik op de bank."
+     }
+    ],
+    "title": "Mijn dag"
+   },
+   "title": "Mijn dag",
+   "slug": "mijn-dag"
+  },
+  {
+   "description": "Zon, wolken, lente en herfst",
+   "emoji": "🌦️",
+   "lessons": [
+    {
+     "emoji": "⛅",
+     "sentences": [
+      "There was thunder and lightning last night."
+     ],
+     "subtitle": "Motregen, bliksem, hagel",
+     "title": "Wat voor weer?",
+     "words": [
+      {
+       "emoji": "🍃",
+       "en": "breeze",
+       "nl": "briesje"
+      },
+      {
+       "emoji": "⚡",
+       "en": "lightning",
+       "nl": "bliksem"
+      },
+      {
+       "emoji": "⛈️",
+       "en": "thunderstorm",
+       "nl": "onweer"
+      },
+      {
+       "emoji": "🧊",
+       "en": "hail",
+       "nl": "hagel"
+      },
+      {
+       "emoji": "🌦️",
+       "en": "drizzle",
+       "nl": "motregen"
+      },
+      {
+       "emoji": "🌫️",
+       "en": "foggy",
+       "nl": "mistig"
+      }
+     ]
+    },
+    {
+     "emoji": "🍂",
+     "sentences": [
+      "In spring the trees blossom."
+     ],
+     "subtitle": "Bloeien, oogst, vorst, slee",
+     "title": "De seizoenen",
+     "words": [
+      {
+       "emoji": "💧",
+       "en": "puddle",
+       "nl": "plas"
+      },
+      {
+       "emoji": "🌾",
+       "en": "harvest",
+       "nl": "oogst"
+      },
+      {
+       "emoji": "🛷",
+       "en": "sledge",
+       "nl": "slee"
+      },
+      {
+       "emoji": "🌸",
+       "en": "to blossom",
+       "nl": "bloeien"
+      },
+      {
+       "emoji": "❄️",
+       "en": "frost",
+       "nl": "vorst"
+      },
+      {
+       "emoji": "🟫",
+       "en": "mud",
+       "nl": "modder"
+      }
+     ]
+    },
+    {
+     "emoji": "🌡️",
+     "sentences": [
+      "It is ten degrees outside."
+     ],
+     "subtitle": "Graden, ijskoud, regenjas",
+     "title": "Warm of koud?",
+     "words": [
+      {
+       "emoji": "🌡️",
+       "en": "temperature",
+       "nl": "temperatuur"
+      },
+      {
+       "emoji": "🥶",
+       "en": "freezing",
+       "nl": "ijskoud"
+      },
+      {
+       "emoji": "📺",
+       "en": "weather forecast",
+       "nl": "weerbericht"
+      },
+      {
+       "emoji": "🔢",
+       "en": "degrees",
+       "nl": "graden"
+      },
+      {
+       "emoji": "🥵",
+       "en": "hot",
+       "nl": "heet"
+      },
+      {
+       "emoji": "🧥",
+       "en": "raincoat",
+       "nl": "regenjas"
+      }
+     ]
+    },
+    {
+     "emoji": "🌤️",
+     "sentences": [
+      "The sun is shining in the sky."
+     ],
+     "subtitle": "Lucht, schaduw, bevriezen",
+     "title": "Buiten",
+     "words": [
+      {
+       "emoji": "🌳",
+       "en": "shade",
+       "nl": "schaduw"
+      },
+      {
+       "emoji": "🌞",
+       "en": "to shine",
+       "nl": "schijnen"
+      },
+      {
+       "emoji": "🌌",
+       "en": "sky",
+       "nl": "lucht"
+      },
+      {
+       "emoji": "💦",
+       "en": "damp",
+       "nl": "vochtig"
+      },
+      {
+       "emoji": "🥶",
+       "en": "to freeze",
+       "nl": "bevriezen"
+      },
+      {
+       "emoji": "🧊",
+       "en": "ice",
+       "nl": "ijs"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 17,
+   "seasonal": false,
+   "story": {
+    "emoji": "🌦️",
+    "sentences": [
+     {
+      "emoji": "🌈",
+      "en": "After the rain we see a rainbow.",
+      "nl": "Na de regen zien we een regenboog."
+     },
+     {
+      "emoji": "🍂",
+      "en": "In autumn it is windy and cloudy.",
+      "nl": "In de herfst is het winderig en bewolkt."
+     },
+     {
+      "emoji": "⛄",
+      "en": "In winter we make a snowman.",
+      "nl": "In de winter maken we een sneeuwpop."
+     }
+    ],
+    "title": "Weer & seizoenen"
+   },
+   "title": "Weer & seizoenen",
+   "slug": "weer-en-seizoenen"
+  },
+  {
+   "description": "Pijn, ziek zijn en de dokter",
+   "emoji": "🩺",
+   "lessons": [
+    {
+     "emoji": "🦵",
+     "sentences": [
+      "My knee hurts after football."
+     ],
+     "subtitle": "Schouder, knie, elleboog, enkel",
+     "title": "Mijn lichaam",
+     "words": [
+      {
+       "emoji": "☝️",
+       "en": "finger",
+       "nl": "vinger"
+      },
+      {
+       "emoji": "🦵",
+       "en": "knee",
+       "nl": "knie"
+      },
+      {
+       "emoji": "🦶",
+       "en": "ankle",
+       "nl": "enkel"
+      },
+      {
+       "emoji": "🧣",
+       "en": "neck",
+       "nl": "nek"
+      },
+      {
+       "emoji": "🤷",
+       "en": "shoulder",
+       "nl": "schouder"
+      },
+      {
+       "emoji": "🦾",
+       "en": "elbow",
+       "nl": "elleboog"
+      }
+     ]
+    },
+    {
+     "emoji": "🤒",
+     "sentences": [
+      "I have got a headache and a fever."
+     ],
+     "subtitle": "Koorts, hoest, keelpijn",
+     "title": "Ziek zijn",
+     "words": [
+      {
+       "emoji": "😷",
+       "en": "cough",
+       "nl": "hoest"
+      },
+      {
+       "emoji": "🤒",
+       "en": "ill",
+       "nl": "ziek"
+      },
+      {
+       "emoji": "🤧",
+       "en": "a cold",
+       "nl": "een verkoudheid"
+      },
+      {
+       "emoji": "🌡️",
+       "en": "fever",
+       "nl": "koorts"
+      },
+      {
+       "emoji": "💊",
+       "en": "pill",
+       "nl": "pil"
+      },
+      {
+       "emoji": "🗣️",
+       "en": "sore throat",
+       "nl": "keelpijn"
+      }
+     ]
+    },
+    {
+     "emoji": "🏥",
+     "sentences": [
+      "I have an appointment with the doctor."
+     ],
+     "subtitle": "Wachtkamer, apotheek, tandarts",
+     "title": "Bij de dokter",
+     "words": [
+      {
+       "emoji": "🩹",
+       "en": "plaster",
+       "nl": "pleister"
+      },
+      {
+       "emoji": "😣",
+       "en": "to hurt",
+       "nl": "pijn doen"
+      },
+      {
+       "emoji": "🧑‍⚕️",
+       "en": "nurse",
+       "nl": "verpleegster"
+      },
+      {
+       "emoji": "🪑",
+       "en": "waiting room",
+       "nl": "wachtkamer"
+      },
+      {
+       "emoji": "💊",
+       "en": "pharmacy",
+       "nl": "apotheek"
+      },
+      {
+       "emoji": "🦷",
+       "en": "dentist",
+       "nl": "tandarts"
+      }
+     ]
+    },
+    {
+     "emoji": "🤸",
+     "sentences": [
+      "Breathe in and stretch your arms."
+     ],
+     "subtitle": "Ademen, rekken, spieren",
+     "title": "Fit blijven",
+     "words": [
+      {
+       "emoji": "🌬️",
+       "en": "to breathe",
+       "nl": "ademen"
+      },
+      {
+       "emoji": "🩼",
+       "en": "injury",
+       "nl": "blessure"
+      },
+      {
+       "emoji": "💦",
+       "en": "sweat",
+       "nl": "zweet"
+      },
+      {
+       "emoji": "🩸",
+       "en": "blood",
+       "nl": "bloed"
+      },
+      {
+       "emoji": "🤸",
+       "en": "to stretch",
+       "nl": "rekken"
+      },
+      {
+       "emoji": "💪",
+       "en": "muscle",
+       "nl": "spier"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 18,
+   "seasonal": false,
+   "story": {
+    "emoji": "🩺",
+    "sentences": [
+     {
+      "emoji": "🤒",
+      "en": "Tom is ill and has got a fever.",
+      "nl": "Tom is ziek en heeft koorts."
+     },
+     {
+      "emoji": "🏥",
+      "en": "He has an appointment with the doctor.",
+      "nl": "Hij heeft een afspraak met de dokter."
+     },
+     {
+      "emoji": "💊",
+      "en": "The medicine helps and he feels better.",
+      "nl": "Het medicijn helpt en hij voelt zich beter."
+     }
+    ],
+    "title": "Lichaam & gezondheid"
+   },
+   "title": "Lichaam & gezondheid",
+   "slug": "lichaam-en-gezondheid"
+  },
+  {
+   "description": "Wedstrijden, sporten en juichen",
+   "emoji": "🏆",
+   "lessons": [
+    {
+     "emoji": "⚽",
+     "sentences": [
+      "Our team won the match on Saturday."
+     ],
+     "subtitle": "Scoren, gelijkspel, strafschop",
+     "title": "De wedstrijd",
+     "words": [
+      {
+       "emoji": "🟨",
+       "en": "referee",
+       "nl": "scheidsrechter"
+      },
+      {
+       "emoji": "🆚",
+       "en": "opponent",
+       "nl": "tegenstander"
+      },
+      {
+       "emoji": "🎯",
+       "en": "penalty",
+       "nl": "strafschop"
+      },
+      {
+       "emoji": "⚽",
+       "en": "to score",
+       "nl": "scoren"
+      },
+      {
+       "emoji": "🤝",
+       "en": "draw",
+       "nl": "gelijkspel"
+      },
+      {
+       "emoji": "⏸️",
+       "en": "half-time",
+       "nl": "rust"
+      }
+     ]
+    },
+    {
+     "emoji": "🏊",
+     "sentences": [
+      "I go swimming on Wednesday afternoon."
+     ],
+     "subtitle": "Roeien, schaatsen, klimmen",
+     "title": "Welke sport?",
+     "words": [
+      {
+       "emoji": "🧗",
+       "en": "climbing",
+       "nl": "klimmen"
+      },
+      {
+       "emoji": "⛵",
+       "en": "sailing",
+       "nl": "zeilen"
+      },
+      {
+       "emoji": "🚣",
+       "en": "rowing",
+       "nl": "roeien"
+      },
+      {
+       "emoji": "🚴",
+       "en": "cycling",
+       "nl": "wielrennen"
+      },
+      {
+       "emoji": "⛸️",
+       "en": "skating",
+       "nl": "schaatsen"
+      },
+      {
+       "emoji": "🏃",
+       "en": "athletics",
+       "nl": "atletiek"
+      }
+     ]
+    },
+    {
+     "emoji": "🥅",
+     "sentences": [
+      "The coach blows the whistle."
+     ],
+     "subtitle": "Trainer, schoppen, gooien",
+     "title": "Op het veld",
+     "words": [
+      {
+       "emoji": "📣",
+       "en": "whistle",
+       "nl": "fluitje"
+      },
+      {
+       "emoji": "🔢",
+       "en": "score",
+       "nl": "stand"
+      },
+      {
+       "emoji": "🤾",
+       "en": "to throw",
+       "nl": "gooien"
+      },
+      {
+       "emoji": "📋",
+       "en": "coach",
+       "nl": "trainer"
+      },
+      {
+       "emoji": "🦶",
+       "en": "to kick",
+       "nl": "schoppen"
+      },
+      {
+       "emoji": "🏀",
+       "en": "to bounce",
+       "nl": "stuiteren"
+      }
+     ]
+    },
+    {
+     "emoji": "🏅",
+     "sentences": [
+      "She won a gold medal."
+     ],
+     "subtitle": "Stadion, medaille, beker",
+     "title": "De finale",
+     "words": [
+      {
+       "emoji": "🏆",
+       "en": "trophy",
+       "nl": "beker"
+      },
+      {
+       "emoji": "🏟️",
+       "en": "stadium",
+       "nl": "stadion"
+      },
+      {
+       "emoji": "🙌",
+       "en": "to cheer",
+       "nl": "juichen"
+      },
+      {
+       "emoji": "🏁",
+       "en": "final",
+       "nl": "finale"
+      },
+      {
+       "emoji": "🏅",
+       "en": "medal",
+       "nl": "medaille"
+      },
+      {
+       "emoji": "🥇",
+       "en": "champion",
+       "nl": "kampioen"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 19,
+   "seasonal": false,
+   "story": {
+    "emoji": "🏆",
+    "sentences": [
+     {
+      "emoji": "🏟️",
+      "en": "The stadium is full of fans.",
+      "nl": "Het stadion zit vol fans."
+     },
+     {
+      "emoji": "🥅",
+      "en": "In the last minute she scores a goal.",
+      "nl": "In de laatste minuut maakt zij een doelpunt."
+     },
+     {
+      "emoji": "🙌",
+      "en": "We cheer because our team is champion!",
+      "nl": "We juichen omdat ons team kampioen is!"
+     }
+    ],
+    "title": "Sport"
+   },
+   "title": "Sport",
+   "slug": "sport"
+  },
+  {
+   "description": "Liedjes, bioscoop en schilderijen",
+   "emoji": "🎨",
+   "lessons": [
+    {
+     "emoji": "🎵",
+     "sentences": [
+      "My sister plays the guitar in a band."
+     ],
+     "subtitle": "Zanger, koor, viool",
+     "title": "Muziek maken",
+     "words": [
+      {
+       "emoji": "🎤",
+       "en": "singer",
+       "nl": "zanger"
+      },
+      {
+       "emoji": "🥁",
+       "en": "drum",
+       "nl": "trommel"
+      },
+      {
+       "emoji": "📝",
+       "en": "lyrics",
+       "nl": "songtekst"
+      },
+      {
+       "emoji": "🔁",
+       "en": "to practise",
+       "nl": "oefenen"
+      },
+      {
+       "emoji": "🎻",
+       "en": "violin",
+       "nl": "viool"
+      },
+      {
+       "emoji": "🎶",
+       "en": "choir",
+       "nl": "koor"
+      }
+     ]
+    },
+    {
+     "emoji": "🍿",
+     "sentences": [
+      "The film was scary but exciting."
+     ],
+     "subtitle": "Acteur, ondertiteling, griezelfilm",
+     "title": "Naar de film",
+     "words": [
+      {
+       "emoji": "💬",
+       "en": "subtitles",
+       "nl": "ondertiteling"
+      },
+      {
+       "emoji": "🐭",
+       "en": "cartoon",
+       "nl": "tekenfilm"
+      },
+      {
+       "emoji": "🎭",
+       "en": "actor",
+       "nl": "acteur"
+      },
+      {
+       "emoji": "👻",
+       "en": "horror film",
+       "nl": "griezelfilm"
+      },
+      {
+       "emoji": "🎬",
+       "en": "director",
+       "nl": "regisseur"
+      },
+      {
+       "emoji": "🔚",
+       "en": "ending",
+       "nl": "einde"
+      }
+     ]
+    },
+    {
+     "emoji": "🖼️",
+     "sentences": [
+      "We saw a famous painting in the museum."
+     ],
+     "subtitle": "Schilderij, penseel, galerie",
+     "title": "Kunst",
+     "words": [
+      {
+       "emoji": "🏛️",
+       "en": "gallery",
+       "nl": "galerie"
+      },
+      {
+       "emoji": "🗿",
+       "en": "sculpture",
+       "nl": "beeldhouwwerk"
+      },
+      {
+       "emoji": "🖌️",
+       "en": "brush",
+       "nl": "penseel"
+      },
+      {
+       "emoji": "🖼️",
+       "en": "painting",
+       "nl": "schilderij"
+      },
+      {
+       "emoji": "✏️",
+       "en": "to sketch",
+       "nl": "schetsen"
+      },
+      {
+       "emoji": "🎟️",
+       "en": "exhibition",
+       "nl": "tentoonstelling"
+      }
+     ]
+    },
+    {
+     "emoji": "📚",
+     "sentences": [
+      "I am reading a novel about a dragon."
+     ],
+     "subtitle": "Schrijver, roman, gedicht",
+     "title": "Boeken & verhalen",
+     "words": [
+      {
+       "emoji": "🦸",
+       "en": "character",
+       "nl": "personage"
+      },
+      {
+       "emoji": "✍️",
+       "en": "author",
+       "nl": "schrijver"
+      },
+      {
+       "emoji": "🧚",
+       "en": "fairy tale",
+       "nl": "sprookje"
+      },
+      {
+       "emoji": "📕",
+       "en": "novel",
+       "nl": "roman"
+      },
+      {
+       "emoji": "📖",
+       "en": "chapter",
+       "nl": "hoofdstuk"
+      },
+      {
+       "emoji": "📜",
+       "en": "poem",
+       "nl": "gedicht"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 20,
+   "seasonal": false,
+   "story": {
+    "emoji": "🎨",
+    "sentences": [
+     {
+      "emoji": "🎸",
+      "en": "My brother practises the guitar every day.",
+      "nl": "Mijn broer oefent elke dag op de gitaar."
+     },
+     {
+      "emoji": "🍿",
+      "en": "On Friday we go to the cinema.",
+      "nl": "Vrijdag gaan we naar de bioscoop."
+     },
+     {
+      "emoji": "📕",
+      "en": "In bed I read a chapter of my novel.",
+      "nl": "In bed lees ik een hoofdstuk van mijn roman."
+     }
+    ],
+    "title": "Muziek, film & kunst"
+   },
+   "title": "Muziek, film & kunst",
+   "slug": "muziek-film-en-kunst"
+  },
+  {
+   "description": "Bos, boerderij en landschap",
+   "emoji": "🦊",
+   "lessons": [
+    {
+     "emoji": "🌲",
+     "sentences": [
+      "A squirrel is climbing the tree."
+     ],
+     "subtitle": "Hert, eekhoorn, das",
+     "title": "In het bos",
+     "words": [
+      {
+       "emoji": "🦡",
+       "en": "badger",
+       "nl": "das"
+      },
+      {
+       "emoji": "🐿️",
+       "en": "squirrel",
+       "nl": "eekhoorn"
+      },
+      {
+       "emoji": "🦔",
+       "en": "hedgehog",
+       "nl": "egel"
+      },
+      {
+       "emoji": "🦉",
+       "en": "owl",
+       "nl": "uil"
+      },
+      {
+       "emoji": "🦌",
+       "en": "deer",
+       "nl": "hert"
+      },
+      {
+       "emoji": "🍄",
+       "en": "mushroom",
+       "nl": "paddenstoel"
+      }
+     ]
+    },
+    {
+     "emoji": "🚜",
+     "sentences": [
+      "The farmer feeds the sheep every morning."
+     ],
+     "subtitle": "Schuur, geit, ezel",
+     "title": "Op de boerderij",
+     "words": [
+      {
+       "emoji": "🚜",
+       "en": "farm",
+       "nl": "boerderij"
+      },
+      {
+       "emoji": "🥕",
+       "en": "to feed",
+       "nl": "voeren"
+      },
+      {
+       "emoji": "🛖",
+       "en": "barn",
+       "nl": "schuur"
+      },
+      {
+       "emoji": "🐑",
+       "en": "lamb",
+       "nl": "lam"
+      },
+      {
+       "emoji": "🫏",
+       "en": "donkey",
+       "nl": "ezel"
+      },
+      {
+       "emoji": "🐐",
+       "en": "goat",
+       "nl": "geit"
+      }
+     ]
+    },
+    {
+     "emoji": "🐻",
+     "sentences": [
+      "Some snakes are very dangerous."
+     ],
+     "subtitle": "Krokodil, haai, arend",
+     "title": "Wilde dieren",
+     "words": [
+      {
+       "emoji": "⚠️",
+       "en": "dangerous",
+       "nl": "gevaarlijk"
+      },
+      {
+       "emoji": "🦈",
+       "en": "shark",
+       "nl": "haai"
+      },
+      {
+       "emoji": "🪼",
+       "en": "jellyfish",
+       "nl": "kwal"
+      },
+      {
+       "emoji": "🐊",
+       "en": "crocodile",
+       "nl": "krokodil"
+      },
+      {
+       "emoji": "🐋",
+       "en": "whale",
+       "nl": "walvis"
+      },
+      {
+       "emoji": "🦅",
+       "en": "eagle",
+       "nl": "arend"
+      }
+     ]
+    },
+    {
+     "emoji": "⛰️",
+     "sentences": [
+      "We swam in a lake in the mountains."
+     ],
+     "subtitle": "Vulkaan, dal, eiland",
+     "title": "Landschap",
+     "words": [
+      {
+       "emoji": "🐪",
+       "en": "desert",
+       "nl": "woestijn"
+      },
+      {
+       "emoji": "🏞️",
+       "en": "valley",
+       "nl": "dal"
+      },
+      {
+       "emoji": "🌋",
+       "en": "volcano",
+       "nl": "vulkaan"
+      },
+      {
+       "emoji": "🏝️",
+       "en": "island",
+       "nl": "eiland"
+      },
+      {
+       "emoji": "🛶",
+       "en": "lake",
+       "nl": "meer"
+      },
+      {
+       "emoji": "🌊",
+       "en": "coast",
+       "nl": "kust"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 21,
+   "seasonal": false,
+   "story": {
+    "emoji": "🦊",
+    "sentences": [
+     {
+      "emoji": "🌲",
+      "en": "We walk through the forest.",
+      "nl": "We lopen door het bos."
+     },
+     {
+      "emoji": "🦔",
+      "en": "Under a tree we see a hedgehog.",
+      "nl": "Onder een boom zien we een egel."
+     },
+     {
+      "emoji": "🦉",
+      "en": "At night an owl sits on the roof.",
+      "nl": "'s Nachts zit er een uil op het dak."
+     }
+    ],
+    "title": "Dieren & natuur"
+   },
+   "title": "Dieren & natuur",
+   "slug": "dieren-en-natuur"
+  },
+  {
+   "description": "Kamers, meubels en klusjes",
+   "emoji": "🏠",
+   "lessons": [
+    {
+     "emoji": "🛋️",
+     "sentences": [
+      "My bedroom is next to the bathroom."
+     ],
+     "subtitle": "Kelder, balkon, trap",
+     "title": "De kamers",
+     "words": [
+      {
+       "emoji": "🕳️",
+       "en": "basement",
+       "nl": "kelder"
+      },
+      {
+       "emoji": "🚪",
+       "en": "hall",
+       "nl": "gang"
+      },
+      {
+       "emoji": "🪴",
+       "en": "balcony",
+       "nl": "balkon"
+      },
+      {
+       "emoji": "🪜",
+       "en": "stairs",
+       "nl": "trap"
+      },
+      {
+       "emoji": "⬆️",
+       "en": "upstairs",
+       "nl": "boven"
+      },
+      {
+       "emoji": "⬇️",
+       "en": "downstairs",
+       "nl": "beneden"
+      }
+     ]
+    },
+    {
+     "emoji": "🪑",
+     "sentences": [
+      "The plates are in the cupboard."
+     ],
+     "subtitle": "Kledingkast, la, matras",
+     "title": "Meubels",
+     "words": [
+      {
+       "emoji": "📚",
+       "en": "bookcase",
+       "nl": "boekenkast"
+      },
+      {
+       "emoji": "🗃️",
+       "en": "drawer",
+       "nl": "la"
+      },
+      {
+       "emoji": "👗",
+       "en": "wardrobe",
+       "nl": "kledingkast"
+      },
+      {
+       "emoji": "🪟",
+       "en": "curtains",
+       "nl": "gordijnen"
+      },
+      {
+       "emoji": "🪑",
+       "en": "armchair",
+       "nl": "fauteuil"
+      },
+      {
+       "emoji": "🛌",
+       "en": "mattress",
+       "nl": "matras"
+      }
+     ]
+    },
+    {
+     "emoji": "🧹",
+     "sentences": [
+      "Please tidy up your room."
+     ],
+     "subtitle": "Opruimen, strijken, stofzuigen",
+     "title": "Klusjes",
+     "words": [
+      {
+       "emoji": "🗑️",
+       "en": "bin",
+       "nl": "vuilnisbak"
+      },
+      {
+       "emoji": "🌀",
+       "en": "to vacuum",
+       "nl": "stofzuigen"
+      },
+      {
+       "emoji": "🪴",
+       "en": "to water",
+       "nl": "water geven"
+      },
+      {
+       "emoji": "👔",
+       "en": "to iron",
+       "nl": "strijken"
+      },
+      {
+       "emoji": "🧹",
+       "en": "to tidy up",
+       "nl": "opruimen"
+      },
+      {
+       "emoji": "🧺",
+       "en": "laundry",
+       "nl": "was"
+      }
+     ]
+    },
+    {
+     "emoji": "🔑",
+     "sentences": [
+      "I can't find my key."
+     ],
+     "subtitle": "Sleutel, deurbel, stekker",
+     "title": "Spullen in huis",
+     "words": [
+      {
+       "emoji": "💡",
+       "en": "light switch",
+       "nl": "lichtknop"
+      },
+      {
+       "emoji": "🔌",
+       "en": "plug",
+       "nl": "stekker"
+      },
+      {
+       "emoji": "🔑",
+       "en": "key",
+       "nl": "sleutel"
+      },
+      {
+       "emoji": "🛎️",
+       "en": "doorbell",
+       "nl": "deurbel"
+      },
+      {
+       "emoji": "📫",
+       "en": "letterbox",
+       "nl": "brievenbus"
+      },
+      {
+       "emoji": "🔥",
+       "en": "heating",
+       "nl": "verwarming"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 22,
+   "seasonal": false,
+   "story": {
+    "emoji": "🏠",
+    "sentences": [
+     {
+      "emoji": "🛎️",
+      "en": "The doorbell rings at eight.",
+      "nl": "De deurbel gaat om acht uur."
+     },
+     {
+      "emoji": "🧹",
+      "en": "Mum says: tidy up your room!",
+      "nl": "Mama zegt: ruim je kamer op!"
+     },
+     {
+      "emoji": "🗃️",
+      "en": "I put my clothes in the drawer.",
+      "nl": "Ik leg mijn kleren in de la."
+     }
+    ],
+    "title": "In huis"
+   },
+   "title": "In huis",
+   "slug": "in-huis"
+  },
+  {
+   "description": "Keuken, recepten en smaken",
+   "emoji": "🍳",
+   "lessons": [
+    {
+     "emoji": "🔪",
+     "sentences": [
+      "The milk is in the fridge."
+     ],
+     "subtitle": "Koelkast, waterkoker, fornuis",
+     "title": "In de keuken",
+     "words": [
+      {
+       "emoji": "🔥",
+       "en": "cooker",
+       "nl": "fornuis"
+      },
+      {
+       "emoji": "🥣",
+       "en": "bowl",
+       "nl": "kom"
+      },
+      {
+       "emoji": "🫖",
+       "en": "kettle",
+       "nl": "waterkoker"
+      },
+      {
+       "emoji": "🧊",
+       "en": "fridge",
+       "nl": "koelkast"
+      },
+      {
+       "emoji": "🍳",
+       "en": "frying pan",
+       "nl": "koekenpan"
+      },
+      {
+       "emoji": "🥫",
+       "en": "tin opener",
+       "nl": "blikopener"
+      }
+     ]
+    },
+    {
+     "emoji": "🥔",
+     "sentences": [
+      "First peel the potatoes and boil them."
+     ],
+     "subtitle": "Bakken, schillen, raspen",
+     "title": "Aan het koken",
+     "words": [
+      {
+       "emoji": "🧀",
+       "en": "to grate",
+       "nl": "raspen"
+      },
+      {
+       "emoji": "♨️",
+       "en": "to boil",
+       "nl": "koken (water)"
+      },
+      {
+       "emoji": "🍳",
+       "en": "to fry",
+       "nl": "bakken (in de pan)"
+      },
+      {
+       "emoji": "🥄",
+       "en": "to mix",
+       "nl": "mengen"
+      },
+      {
+       "emoji": "🥔",
+       "en": "to peel",
+       "nl": "schillen"
+      },
+      {
+       "emoji": "👅",
+       "en": "to taste",
+       "nl": "proeven"
+      }
+     ]
+    },
+    {
+     "emoji": "🥪",
+     "sentences": [
+      "I have bread with peanut butter."
+     ],
+     "subtitle": "Boter, honing, pindakaas",
+     "title": "Ontbijt & lunch",
+     "words": [
+      {
+       "emoji": "🧈",
+       "en": "butter",
+       "nl": "boter"
+      },
+      {
+       "emoji": "🥒",
+       "en": "cucumber",
+       "nl": "komkommer"
+      },
+      {
+       "emoji": "🌭",
+       "en": "sausage",
+       "nl": "worst"
+      },
+      {
+       "emoji": "🍯",
+       "en": "honey",
+       "nl": "honing"
+      },
+      {
+       "emoji": "🥜",
+       "en": "peanut butter",
+       "nl": "pindakaas"
+      },
+      {
+       "emoji": "🥣",
+       "en": "cereal",
+       "nl": "ontbijtgranen"
+      }
+     ]
+    },
+    {
+     "emoji": "😋",
+     "sentences": [
+      "This soup is too spicy for me."
+     ],
+     "subtitle": "Lekker, zuur, knapperig",
+     "title": "Smaken",
+     "words": [
+      {
+       "emoji": "🥨",
+       "en": "crunchy",
+       "nl": "knapperig"
+      },
+      {
+       "emoji": "😋",
+       "en": "tasty",
+       "nl": "lekker"
+      },
+      {
+       "emoji": "🍋",
+       "en": "sour",
+       "nl": "zuur"
+      },
+      {
+       "emoji": "🧂",
+       "en": "salty",
+       "nl": "zout"
+      },
+      {
+       "emoji": "😐",
+       "en": "bland",
+       "nl": "flauw"
+      },
+      {
+       "emoji": "🤢",
+       "en": "disgusting",
+       "nl": "vies"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 23,
+   "seasonal": false,
+   "story": {
+    "emoji": "🍳",
+    "sentences": [
+     {
+      "emoji": "📋",
+      "en": "We follow a recipe for pancakes.",
+      "nl": "We volgen een recept voor pannenkoeken."
+     },
+     {
+      "emoji": "🥣",
+      "en": "I mix the eggs and the milk in a bowl.",
+      "nl": "Ik meng de eieren en de melk in een kom."
+     },
+     {
+      "emoji": "😋",
+      "en": "Dad tastes one. It is delicious!",
+      "nl": "Papa proeft er één. Hij is heerlijk!"
+     }
+    ],
+    "title": "Koken"
+   },
+   "title": "Koken",
+   "slug": "koken"
+  },
+  {
+   "description": "Bestellen, drinken en afrekenen",
+   "emoji": "☕",
+   "lessons": [
+    {
+     "emoji": "🤵",
+     "sentences": [
+      "Can I have the bill, please?"
+     ],
+     "subtitle": "Ober, rekening, hoofdgerecht",
+     "title": "Bestellen",
+     "words": [
+      {
+       "emoji": "🤵",
+       "en": "waiter",
+       "nl": "ober"
+      },
+      {
+       "emoji": "🍝",
+       "en": "main course",
+       "nl": "hoofdgerecht"
+      },
+      {
+       "emoji": "🪙",
+       "en": "tip",
+       "nl": "fooi"
+      },
+      {
+       "emoji": "🧾",
+       "en": "bill",
+       "nl": "rekening"
+      },
+      {
+       "emoji": "👍",
+       "en": "to recommend",
+       "nl": "aanraden"
+      },
+      {
+       "emoji": "🥗",
+       "en": "starter",
+       "nl": "voorgerecht"
+      }
+     ]
+    },
+    {
+     "emoji": "🍵",
+     "sentences": [
+      "Can I have a glass of water?"
+     ],
+     "subtitle": "Koffie, kraanwater, rietje",
+     "title": "Iets drinken",
+     "words": [
+      {
+       "emoji": "☕",
+       "en": "coffee",
+       "nl": "koffie"
+      },
+      {
+       "emoji": "🥃",
+       "en": "glass",
+       "nl": "glas"
+      },
+      {
+       "emoji": "🥤",
+       "en": "straw",
+       "nl": "rietje"
+      },
+      {
+       "emoji": "🚰",
+       "en": "tap water",
+       "nl": "kraanwater"
+      },
+      {
+       "emoji": "🍋",
+       "en": "lemonade",
+       "nl": "limonade"
+      },
+      {
+       "emoji": "🫗",
+       "en": "jug",
+       "nl": "kan"
+      }
+     ]
+    },
+    {
+     "emoji": "🕯️",
+     "sentences": [
+      "We have a reservation for four people."
+     ],
+     "subtitle": "Servet, bestek, reservering",
+     "title": "Aan tafel",
+     "words": [
+      {
+       "emoji": "🧻",
+       "en": "napkin",
+       "nl": "servet"
+      },
+      {
+       "emoji": "🥦",
+       "en": "vegetarian",
+       "nl": "vegetarisch"
+      },
+      {
+       "emoji": "🍴",
+       "en": "cutlery",
+       "nl": "bestek"
+      },
+      {
+       "emoji": "🤧",
+       "en": "allergic",
+       "nl": "allergisch"
+      },
+      {
+       "emoji": "📞",
+       "en": "reservation",
+       "nl": "reservering"
+      },
+      {
+       "emoji": "👫",
+       "en": "table for two",
+       "nl": "tafel voor twee"
+      }
+     ]
+    },
+    {
+     "emoji": "🍟",
+     "sentences": [
+      "A portion of chips with sauce, please."
+     ],
+     "subtitle": "Patat, chips, frisdrank",
+     "title": "Afhalen",
+     "words": [
+      {
+       "emoji": "🥡",
+       "en": "takeaway",
+       "nl": "afhaaleten"
+      },
+      {
+       "emoji": "🍟",
+       "en": "chips",
+       "nl": "patat"
+      },
+      {
+       "emoji": "🥔",
+       "en": "crisps",
+       "nl": "chips"
+      },
+      {
+       "emoji": "🥫",
+       "en": "sauce",
+       "nl": "saus"
+      },
+      {
+       "emoji": "🍱",
+       "en": "portion",
+       "nl": "portie"
+      },
+      {
+       "emoji": "🥤",
+       "en": "fizzy drink",
+       "nl": "frisdrank"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 24,
+   "seasonal": false,
+   "story": {
+    "emoji": "☕",
+    "sentences": [
+     {
+      "emoji": "🤵",
+      "en": "The waiter brings the menu.",
+      "nl": "De ober brengt de menukaart."
+     },
+     {
+      "emoji": "🍨",
+      "en": "I order chips and a dessert.",
+      "nl": "Ik bestel patat en een toetje."
+     },
+     {
+      "emoji": "🧾",
+      "en": "Dad pays the bill and gives a tip.",
+      "nl": "Papa betaalt de rekening en geeft een fooi."
+     }
+    ],
+    "title": "Restaurant & café"
+   },
+   "title": "Restaurant & café",
+   "slug": "restaurant-en-caf"
+  },
+  {
+   "description": "Uiterlijk, karakter en wie is wie",
+   "emoji": "🧑",
+   "lessons": [
+    {
+     "emoji": "👓",
+     "sentences": [
+      "My uncle is tall and has a beard."
+     ],
+     "subtitle": "Lang, krullen, bril",
+     "title": "Uiterlijk",
+     "words": [
+      {
+       "emoji": "🧑‍🦰",
+       "en": "freckles",
+       "nl": "sproeten"
+      },
+      {
+       "emoji": "👓",
+       "en": "glasses",
+       "nl": "bril"
+      },
+      {
+       "emoji": "🧍",
+       "en": "slim",
+       "nl": "slank"
+      },
+      {
+       "emoji": "🦒",
+       "en": "tall",
+       "nl": "lang"
+      },
+      {
+       "emoji": "👩‍🦱",
+       "en": "curly",
+       "nl": "krullend"
+      },
+      {
+       "emoji": "🧔",
+       "en": "beard",
+       "nl": "baard"
+      }
+     ]
+    },
+    {
+     "emoji": "🦁",
+     "sentences": [
+      "My little brother is shy but clever."
+     ],
+     "subtitle": "Verlegen, gul, egoïstisch",
+     "title": "Karakter",
+     "words": [
+      {
+       "emoji": "🎁",
+       "en": "generous",
+       "nl": "gul"
+      },
+      {
+       "emoji": "🙄",
+       "en": "selfish",
+       "nl": "egoïstisch"
+      },
+      {
+       "emoji": "😄",
+       "en": "cheerful",
+       "nl": "vrolijk"
+      },
+      {
+       "emoji": "🧠",
+       "en": "clever",
+       "nl": "slim"
+      },
+      {
+       "emoji": "🦥",
+       "en": "lazy",
+       "nl": "lui"
+      },
+      {
+       "emoji": "🙈",
+       "en": "shy",
+       "nl": "verlegen"
+      }
+     ]
+    },
+    {
+     "emoji": "👴",
+     "sentences": [
+      "My cousins are twins."
+     ],
+     "subtitle": "Tiener, volwassene, tweeling",
+     "title": "Jong en oud",
+     "words": [
+      {
+       "emoji": "👴",
+       "en": "grandparents",
+       "nl": "grootouders"
+      },
+      {
+       "emoji": "🏡",
+       "en": "neighbour",
+       "nl": "buurman/buurvrouw"
+      },
+      {
+       "emoji": "🧒",
+       "en": "cousin",
+       "nl": "neefje/nichtje"
+      },
+      {
+       "emoji": "🧑",
+       "en": "teenager",
+       "nl": "tiener"
+      },
+      {
+       "emoji": "🧑‍💼",
+       "en": "adult",
+       "nl": "volwassene"
+      },
+      {
+       "emoji": "👯",
+       "en": "twins",
+       "nl": "tweeling"
+      }
+     ]
+    },
+    {
+     "emoji": "🔀",
+     "sentences": [
+      "We both like the same music."
+     ],
+     "subtitle": "Allebei, elkaar, anders",
+     "title": "Hetzelfde of anders?",
+     "words": [
+      {
+       "emoji": "🟰",
+       "en": "similar",
+       "nl": "vergelijkbaar"
+      },
+      {
+       "emoji": "👯",
+       "en": "the same",
+       "nl": "hetzelfde"
+      },
+      {
+       "emoji": "🫂",
+       "en": "each other",
+       "nl": "elkaar"
+      },
+      {
+       "emoji": "✌️",
+       "en": "both",
+       "nl": "allebei"
+      },
+      {
+       "emoji": "🔀",
+       "en": "different",
+       "nl": "anders"
+      },
+      {
+       "emoji": "🧍",
+       "en": "alone",
+       "nl": "alleen"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 25,
+   "seasonal": false,
+   "story": {
+    "emoji": "🧑",
+    "sentences": [
+     {
+      "emoji": "👯",
+      "en": "Sam and Lily are twins.",
+      "nl": "Sam en Lily zijn een tweeling."
+     },
+     {
+      "emoji": "👓",
+      "en": "Sam has curly hair and wears glasses.",
+      "nl": "Sam heeft krullend haar en draagt een bril."
+     },
+     {
+      "emoji": "🔀",
+      "en": "They look the same, but they are very different.",
+      "nl": "Ze lijken op elkaar, maar ze zijn heel verschillend."
+     }
+    ],
+    "title": "Mensen beschrijven"
+   },
+   "title": "Mensen beschrijven",
+   "slug": "mensen-beschrijven"
+  },
+  {
+   "description": "Werkwoorden die je elke dag nodig hebt",
+   "emoji": "🧠",
+   "lessons": [
+    {
+     "emoji": "✊",
+     "sentences": [
+      "Can you help me carry this box?"
+     ],
+     "subtitle": "Dragen, duwen, trekken",
+     "title": "Met je handen",
+     "words": [
+      {
+       "emoji": "✊",
+       "en": "to hold",
+       "nl": "vasthouden"
+      },
+      {
+       "emoji": "🫳",
+       "en": "to drop",
+       "nl": "laten vallen"
+      },
+      {
+       "emoji": "📦",
+       "en": "to carry",
+       "nl": "dragen"
+      },
+      {
+       "emoji": "🫸",
+       "en": "to push",
+       "nl": "duwen"
+      },
+      {
+       "emoji": "🪢",
+       "en": "to pull",
+       "nl": "trekken"
+      },
+      {
+       "emoji": "🤏",
+       "en": "to pick up",
+       "nl": "oppakken"
+      }
+     ]
+    },
+    {
+     "emoji": "💭",
+     "sentences": [
+      "I forgot my homework at home."
+     ],
+     "subtitle": "Onthouden, vergeten, begrijpen",
+     "title": "In je hoofd",
+     "words": [
+      {
+       "emoji": "🧠",
+       "en": "to remember",
+       "nl": "onthouden"
+      },
+      {
+       "emoji": "💭",
+       "en": "to think",
+       "nl": "denken"
+      },
+      {
+       "emoji": "❓",
+       "en": "to guess",
+       "nl": "raden"
+      },
+      {
+       "emoji": "💡",
+       "en": "to know",
+       "nl": "weten"
+      },
+      {
+       "emoji": "🤷",
+       "en": "to forget",
+       "nl": "vergeten"
+      },
+      {
+       "emoji": "👌",
+       "en": "to understand",
+       "nl": "begrijpen"
+      }
+     ]
+    },
+    {
+     "emoji": "🤞",
+     "sentences": [
+      "Can I borrow your pen?"
+     ],
+     "subtitle": "Lenen, bedanken, beloven",
+     "title": "Met anderen",
+     "words": [
+      {
+       "emoji": "📤",
+       "en": "to lend",
+       "nl": "uitlenen"
+      },
+      {
+       "emoji": "🤞",
+       "en": "to promise",
+       "nl": "beloven"
+      },
+      {
+       "emoji": "👍",
+       "en": "to agree",
+       "nl": "mee eens zijn"
+      },
+      {
+       "emoji": "😤",
+       "en": "to complain",
+       "nl": "klagen"
+      },
+      {
+       "emoji": "🤲",
+       "en": "to borrow",
+       "nl": "lenen"
+      },
+      {
+       "emoji": "🙏",
+       "en": "to thank",
+       "nl": "bedanken"
+      }
+     ]
+    },
+    {
+     "emoji": "▶️",
+     "sentences": [
+      "Please wait here for a moment."
+     ],
+     "subtitle": "Opgeven, proberen, doorgaan",
+     "title": "Beginnen & stoppen",
+     "words": [
+      {
+       "emoji": "🏁",
+       "en": "to finish",
+       "nl": "eindigen"
+      },
+      {
+       "emoji": "🎯",
+       "en": "to try",
+       "nl": "proberen"
+      },
+      {
+       "emoji": "👌",
+       "en": "to manage",
+       "nl": "het lukken"
+      },
+      {
+       "emoji": "🤔",
+       "en": "to decide",
+       "nl": "besluiten"
+      },
+      {
+       "emoji": "🏳️",
+       "en": "to give up",
+       "nl": "opgeven"
+      },
+      {
+       "emoji": "⏩",
+       "en": "to continue",
+       "nl": "doorgaan"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 26,
+   "seasonal": false,
+   "story": {
+    "emoji": "🧠",
+    "sentences": [
+     {
+      "emoji": "🤷",
+      "en": "Oh no, I forgot my lunch!",
+      "nl": "O nee, ik ben mijn lunch vergeten!"
+     },
+     {
+      "emoji": "🤲",
+      "en": "Can I borrow some money from you?",
+      "nl": "Mag ik wat geld van je lenen?"
+     },
+     {
+      "emoji": "🤞",
+      "en": "I promise to pay you back tomorrow.",
+      "nl": "Ik beloof dat ik je morgen terugbetaal."
+     }
+    ],
+    "title": "Doen & denken"
+   },
+   "title": "Doen & denken",
+   "slug": "doen-en-denken"
+  },
+  {
+   "description": "Vol en leeg, zwaar en licht",
+   "emoji": "↔️",
+   "lessons": [
+    {
+     "emoji": "🔋",
+     "sentences": [
+      "My bag is very heavy today."
+     ],
+     "subtitle": "Zwaar, licht, hard, zacht",
+     "title": "Vol of leeg?",
+     "words": [
+      {
+       "emoji": "🏋️",
+       "en": "heavy",
+       "nl": "zwaar"
+      },
+      {
+       "emoji": "🧸",
+       "en": "soft",
+       "nl": "zacht"
+      },
+      {
+       "emoji": "🔋",
+       "en": "full",
+       "nl": "vol"
+      },
+      {
+       "emoji": "📢",
+       "en": "loud",
+       "nl": "luid"
+      },
+      {
+       "emoji": "🪶",
+       "en": "light",
+       "nl": "licht (niet zwaar)"
+      },
+      {
+       "emoji": "🪫",
+       "en": "empty",
+       "nl": "leeg"
+      }
+     ]
+    },
+    {
+     "emoji": "🧼",
+     "sentences": [
+      "The water is not deep here."
+     ],
+     "subtitle": "Glad, diep, smal, breed",
+     "title": "Glad of ruw?",
+     "words": [
+      {
+       "emoji": "🕳️",
+       "en": "deep",
+       "nl": "diep"
+      },
+      {
+       "emoji": "🪨",
+       "en": "rough",
+       "nl": "ruw"
+      },
+      {
+       "emoji": "🚪",
+       "en": "narrow",
+       "nl": "smal"
+      },
+      {
+       "emoji": "🧼",
+       "en": "smooth",
+       "nl": "glad"
+      },
+      {
+       "emoji": "🩴",
+       "en": "shallow",
+       "nl": "ondiep"
+      },
+      {
+       "emoji": "🛣️",
+       "en": "wide",
+       "nl": "breed"
+      }
+     ]
+    },
+    {
+     "emoji": "✅",
+     "sentences": [
+      "Is that story true?"
+     ],
+     "subtitle": "Mogelijk, belangrijk, vreemd",
+     "title": "Waar of niet?",
+     "words": [
+      {
+       "emoji": "✅",
+       "en": "true",
+       "nl": "waar"
+      },
+      {
+       "emoji": "❌",
+       "en": "false",
+       "nl": "onwaar"
+      },
+      {
+       "emoji": "🔓",
+       "en": "possible",
+       "nl": "mogelijk"
+      },
+      {
+       "emoji": "🚫",
+       "en": "impossible",
+       "nl": "onmogelijk"
+      },
+      {
+       "emoji": "❗",
+       "en": "important",
+       "nl": "belangrijk"
+      },
+      {
+       "emoji": "👽",
+       "en": "strange",
+       "nl": "vreemd"
+      }
+     ]
+    },
+    {
+     "emoji": "💪",
+     "sentences": [
+      "She wants to be rich and famous."
+     ],
+     "subtitle": "Rijk, arm, breekbaar, stevig",
+     "title": "Sterk of zwak?",
+     "words": [
+      {
+       "emoji": "💰",
+       "en": "rich",
+       "nl": "rijk"
+      },
+      {
+       "emoji": "🧱",
+       "en": "solid",
+       "nl": "stevig"
+      },
+      {
+       "emoji": "⚡",
+       "en": "powerful",
+       "nl": "machtig"
+      },
+      {
+       "emoji": "🪙",
+       "en": "poor",
+       "nl": "arm"
+      },
+      {
+       "emoji": "🥀",
+       "en": "weak",
+       "nl": "zwak"
+      },
+      {
+       "emoji": "🥚",
+       "en": "fragile",
+       "nl": "breekbaar"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 27,
+   "seasonal": false,
+   "story": {
+    "emoji": "↔️",
+    "sentences": [
+     {
+      "emoji": "🏋️",
+      "en": "My bag is heavy, but my head is empty.",
+      "nl": "Mijn tas is zwaar, maar mijn hoofd is leeg."
+     },
+     {
+      "emoji": "❗",
+      "en": "Tomorrow is an important test.",
+      "nl": "Morgen is er een belangrijke toets."
+     },
+     {
+      "emoji": "🔓",
+      "en": "If I study now, a good grade is possible.",
+      "nl": "Als ik nu leer, is een goed cijfer mogelijk."
+     }
+    ],
+    "title": "Tegenstellingen"
+   },
+   "title": "Tegenstellingen",
+   "slug": "tegenstellingen"
+  },
+  {
+   "description": "Richting, plaats en afstand",
+   "emoji": "🧭",
+   "lessons": [
+    {
+     "emoji": "🚦",
+     "sentences": [
+      "Go straight on and turn left at the corner."
+     ],
+     "subtitle": "Rechtdoor, hoek, rotonde",
+     "title": "De weg vragen",
+     "words": [
+      {
+       "emoji": "✖️",
+       "en": "junction",
+       "nl": "kruising"
+      },
+      {
+       "emoji": "🔄",
+       "en": "roundabout",
+       "nl": "rotonde"
+      },
+      {
+       "emoji": "🚦",
+       "en": "traffic lights",
+       "nl": "stoplicht"
+      },
+      {
+       "emoji": "⬆️",
+       "en": "straight on",
+       "nl": "rechtdoor"
+      },
+      {
+       "emoji": "📐",
+       "en": "corner",
+       "nl": "hoek"
+      },
+      {
+       "emoji": "🥾",
+       "en": "footpath",
+       "nl": "voetpad"
+      }
+     ]
+    },
+    {
+     "emoji": "📍",
+     "sentences": [
+      "The bakery is between the bank and the school."
+     ],
+     "subtitle": "Achter, tussen, tegenover",
+     "title": "Waar staat het?",
+     "words": [
+      {
+       "emoji": "🔝",
+       "en": "above",
+       "nl": "boven"
+      },
+      {
+       "emoji": "🔙",
+       "en": "behind",
+       "nl": "achter"
+      },
+      {
+       "emoji": "⏬",
+       "en": "below",
+       "nl": "onder"
+      },
+      {
+       "emoji": "🔁",
+       "en": "opposite",
+       "nl": "tegenover"
+      },
+      {
+       "emoji": "🔜",
+       "en": "in front of",
+       "nl": "voor"
+      },
+      {
+       "emoji": "↔️",
+       "en": "between",
+       "nl": "tussen"
+      }
+     ]
+    },
+    {
+     "emoji": "🗺️",
+     "sentences": [
+      "Scotland is in the north of Britain."
+     ],
+     "subtitle": "Noord, zuid, oost, west",
+     "title": "Op de kaart",
+     "words": [
+      {
+       "emoji": "↗️",
+       "en": "direction",
+       "nl": "richting"
+      },
+      {
+       "emoji": "🧭",
+       "en": "compass",
+       "nl": "kompas"
+      },
+      {
+       "emoji": "⬆️",
+       "en": "north",
+       "nl": "noorden"
+      },
+      {
+       "emoji": "⬇️",
+       "en": "south",
+       "nl": "zuiden"
+      },
+      {
+       "emoji": "➡️",
+       "en": "east",
+       "nl": "oosten"
+      },
+      {
+       "emoji": "⬅️",
+       "en": "west",
+       "nl": "westen"
+      }
+     ]
+    },
+    {
+     "emoji": "📏",
+     "sentences": [
+      "Is the beach far from here?"
+     ],
+     "subtitle": "Dichtbij, afstand, binnen",
+     "title": "Ver weg?",
+     "words": [
+      {
+       "emoji": "🪧",
+       "en": "signpost",
+       "nl": "wegwijzer"
+      },
+      {
+       "emoji": "🔭",
+       "en": "far",
+       "nl": "ver"
+      },
+      {
+       "emoji": "📍",
+       "en": "near",
+       "nl": "dichtbij"
+      },
+      {
+       "emoji": "📏",
+       "en": "distance",
+       "nl": "afstand"
+      },
+      {
+       "emoji": "🌳",
+       "en": "outside",
+       "nl": "buiten"
+      },
+      {
+       "emoji": "🏠",
+       "en": "inside",
+       "nl": "binnen"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 28,
+   "seasonal": false,
+   "story": {
+    "emoji": "🧭",
+    "sentences": [
+     {
+      "emoji": "🗺️",
+      "en": "We look at the map.",
+      "nl": "We kijken op de kaart."
+     },
+     {
+      "emoji": "🌉",
+      "en": "We cross the bridge and go straight on.",
+      "nl": "We steken de brug over en gaan rechtdoor."
+     },
+     {
+      "emoji": "📍",
+      "en": "The museum is next to the park.",
+      "nl": "Het museum is naast het park."
+     }
+    ],
+    "title": "De weg vinden"
+   },
+   "title": "De weg vinden",
+   "slug": "de-weg-vinden"
+  },
+  {
+   "description": "Honderd, genoeg en meten",
+   "emoji": "🔢",
+   "lessons": [
+    {
+     "emoji": "💯",
+     "sentences": [
+      "A thousand people came to the concert."
+     ],
+     "subtitle": "Honderd, duizend, miljoen",
+     "title": "Grote getallen",
+     "words": [
+      {
+       "emoji": "🧦",
+       "en": "pair",
+       "nl": "paar"
+      },
+      {
+       "emoji": "#️⃣",
+       "en": "number",
+       "nl": "getal"
+      },
+      {
+       "emoji": "🥚",
+       "en": "dozen",
+       "nl": "dozijn"
+      },
+      {
+       "emoji": "💯",
+       "en": "hundred",
+       "nl": "honderd"
+      },
+      {
+       "emoji": "🔢",
+       "en": "thousand",
+       "nl": "duizend"
+      },
+      {
+       "emoji": "💰",
+       "en": "million",
+       "nl": "miljoen"
+      }
+     ]
+    },
+    {
+     "emoji": "⚖️",
+     "sentences": [
+      "We have not got enough chairs."
+     ],
+     "subtitle": "Meer, minder, niets",
+     "title": "Hoeveel?",
+     "words": [
+      {
+       "emoji": "🤏",
+       "en": "a few",
+       "nl": "een paar"
+      },
+      {
+       "emoji": "🫙",
+       "en": "nothing",
+       "nl": "niets"
+      },
+      {
+       "emoji": "📚",
+       "en": "a lot of",
+       "nl": "veel"
+      },
+      {
+       "emoji": "➖",
+       "en": "less",
+       "nl": "minder"
+      },
+      {
+       "emoji": "➕",
+       "en": "more",
+       "nl": "meer"
+      },
+      {
+       "emoji": "0️⃣",
+       "en": "none",
+       "nl": "geen enkele"
+      }
+     ]
+    },
+    {
+     "emoji": "📐",
+     "sentences": [
+      "What size are your shoes?"
+     ],
+     "subtitle": "Gewicht, lengte, hoogte",
+     "title": "Meten",
+     "words": [
+      {
+       "emoji": "📏",
+       "en": "length",
+       "nl": "lengte"
+      },
+      {
+       "emoji": "📊",
+       "en": "percent",
+       "nl": "procent"
+      },
+      {
+       "emoji": "📐",
+       "en": "to measure",
+       "nl": "meten"
+      },
+      {
+       "emoji": "↔️",
+       "en": "width",
+       "nl": "breedte"
+      },
+      {
+       "emoji": "🏔️",
+       "en": "height",
+       "nl": "hoogte"
+      },
+      {
+       "emoji": "⚖️",
+       "en": "weight",
+       "nl": "gewicht"
+      }
+     ]
+    },
+    {
+     "emoji": "👛",
+     "sentences": [
+      "I spend my pocket money on games."
+     ],
+     "subtitle": "Wisselgeld, biljet, zakgeld",
+     "title": "Geld",
+     "words": [
+      {
+       "emoji": "🧾",
+       "en": "receipt",
+       "nl": "bon"
+      },
+      {
+       "emoji": "🪙",
+       "en": "change",
+       "nl": "wisselgeld"
+      },
+      {
+       "emoji": "💵",
+       "en": "note",
+       "nl": "biljet"
+      },
+      {
+       "emoji": "💸",
+       "en": "to afford",
+       "nl": "kunnen betalen"
+      },
+      {
+       "emoji": "💶",
+       "en": "pocket money",
+       "nl": "zakgeld"
+      },
+      {
+       "emoji": "🐷",
+       "en": "piggy bank",
+       "nl": "spaarpot"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 29,
+   "seasonal": false,
+   "story": {
+    "emoji": "🔢",
+    "sentences": [
+     {
+      "emoji": "🐷",
+      "en": "I have saved a hundred euros.",
+      "nl": "Ik heb honderd euro gespaard."
+     },
+     {
+      "emoji": "👛",
+      "en": "I put the notes in my wallet.",
+      "nl": "Ik doe de biljetten in mijn portemonnee."
+     },
+     {
+      "emoji": "💸",
+      "en": "I don't want to spend it all.",
+      "nl": "Ik wil het niet allemaal uitgeven."
+     }
+    ],
+    "title": "Getallen & hoeveelheden"
+   },
+   "title": "Getallen & hoeveelheden",
+   "slug": "getallen-en-hoeveelheden"
+  },
+  {
+   "description": "Telefoon, e-mail en beleefd zijn",
+   "emoji": "📞",
+   "lessons": [
+    {
+     "emoji": "📞",
+     "sentences": [
+      "Can you call me back later?"
+     ],
+     "subtitle": "Opnemen, ophangen, batterij",
+     "title": "Bellen",
+     "words": [
+      {
+       "emoji": "📲",
+       "en": "to answer the phone",
+       "nl": "opnemen"
+      },
+      {
+       "emoji": "🗣️",
+       "en": "voice",
+       "nl": "stem"
+      },
+      {
+       "emoji": "🔋",
+       "en": "battery",
+       "nl": "batterij"
+      },
+      {
+       "emoji": "📵",
+       "en": "missed call",
+       "nl": "gemiste oproep"
+      },
+      {
+       "emoji": "💬",
+       "en": "text message",
+       "nl": "sms'je"
+      },
+      {
+       "emoji": "☎️",
+       "en": "to hang up",
+       "nl": "ophangen"
+      }
+     ]
+    },
+    {
+     "emoji": "📧",
+     "sentences": [
+      "I sent you the photo as an attachment."
+     ],
+     "subtitle": "Afzender, bijlage, groeten",
+     "title": "Een e-mail",
+     "words": [
+      {
+       "emoji": "📎",
+       "en": "attachment",
+       "nl": "bijlage"
+      },
+      {
+       "emoji": "➡️",
+       "en": "to forward",
+       "nl": "doorsturen"
+      },
+      {
+       "emoji": "📮",
+       "en": "sender",
+       "nl": "afzender"
+      },
+      {
+       "emoji": "↩️",
+       "en": "to reply",
+       "nl": "antwoorden"
+      },
+      {
+       "emoji": "🏷️",
+       "en": "address",
+       "nl": "adres"
+      },
+      {
+       "emoji": "👋",
+       "en": "best wishes",
+       "nl": "hartelijke groeten"
+      }
+     ]
+    },
+    {
+     "emoji": "🔔",
+     "sentences": [
+      "I got a notification from the group chat."
+     ],
+     "subtitle": "Melding, dempen, groepsapp",
+     "title": "Online praten",
+     "words": [
+      {
+       "emoji": "🔔",
+       "en": "notification",
+       "nl": "melding"
+      },
+      {
+       "emoji": "🔒",
+       "en": "privacy setting",
+       "nl": "privacy-instelling"
+      },
+      {
+       "emoji": "👥",
+       "en": "group chat",
+       "nl": "groepsapp"
+      },
+      {
+       "emoji": "🏷️",
+       "en": "to tag",
+       "nl": "taggen"
+      },
+      {
+       "emoji": "🔇",
+       "en": "to mute",
+       "nl": "dempen"
+      },
+      {
+       "emoji": "➖",
+       "en": "to unfollow",
+       "nl": "ontvolgen"
+      }
+     ]
+    },
+    {
+     "emoji": "🎩",
+     "sentences": [
+      "It is rude to interrupt people."
+     ],
+     "subtitle": "Sorry zeggen, voorstellen, begroeten",
+     "title": "Beleefd zijn",
+     "words": [
+      {
+       "emoji": "😤",
+       "en": "rude",
+       "nl": "onbeleefd"
+      },
+      {
+       "emoji": "👋",
+       "en": "to greet",
+       "nl": "begroeten"
+      },
+      {
+       "emoji": "🤝",
+       "en": "to introduce",
+       "nl": "voorstellen"
+      },
+      {
+       "emoji": "🙇",
+       "en": "to apologise",
+       "nl": "sorry zeggen"
+      },
+      {
+       "emoji": "🎩",
+       "en": "polite",
+       "nl": "beleefd"
+      },
+      {
+       "emoji": "✋",
+       "en": "to interrupt",
+       "nl": "interrumperen"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 30,
+   "seasonal": false,
+   "story": {
+    "emoji": "📞",
+    "sentences": [
+     {
+      "emoji": "📲",
+      "en": "My phone rings, but I don't answer.",
+      "nl": "Mijn telefoon gaat, maar ik neem niet op."
+     },
+     {
+      "emoji": "🔋",
+      "en": "The battery is almost empty.",
+      "nl": "De batterij is bijna leeg."
+     },
+     {
+      "emoji": "💬",
+      "en": "Later I send a text message to say sorry.",
+      "nl": "Later stuur ik een sms'je om sorry te zeggen."
+     }
+    ],
+    "title": "Berichten & bellen"
+   },
+   "title": "Berichten & bellen",
+   "slug": "berichten-en-bellen"
+  },
+  {
+   "description": "Verzamelen, maken, buiten spelen en gamen",
+   "emoji": "🎯",
+   "lessons": [
+    {
+     "emoji": "♟️",
+     "sentences": [
+      "I am a member of the chess club."
+     ],
+     "subtitle": "Lid, bordspel, schaken",
+     "title": "Op de club",
+     "words": [
+      {
+       "emoji": "🪪",
+       "en": "member",
+       "nl": "lid"
+      },
+      {
+       "emoji": "📮",
+       "en": "stamp",
+       "nl": "postzegel"
+      },
+      {
+       "emoji": "🗃️",
+       "en": "collection",
+       "nl": "verzameling"
+      },
+      {
+       "emoji": "🎲",
+       "en": "board game",
+       "nl": "bordspel"
+      },
+      {
+       "emoji": "♟️",
+       "en": "chess",
+       "nl": "schaken"
+      },
+      {
+       "emoji": "🃏",
+       "en": "cards",
+       "nl": "kaarten"
+      }
+     ]
+    },
+    {
+     "emoji": "🧶",
+     "sentences": [
+      "My grandma knits a scarf for me."
+     ],
+     "subtitle": "Breien, naaien, bouwen",
+     "title": "Zelf maken",
+     "words": [
+      {
+       "emoji": "🪡",
+       "en": "to sew",
+       "nl": "naaien"
+      },
+      {
+       "emoji": "🧱",
+       "en": "to build",
+       "nl": "bouwen"
+      },
+      {
+       "emoji": "⚜️",
+       "en": "scouts",
+       "nl": "scouting"
+      },
+      {
+       "emoji": "📷",
+       "en": "photography",
+       "nl": "fotografie"
+      },
+      {
+       "emoji": "🧶",
+       "en": "to knit",
+       "nl": "breien"
+      },
+      {
+       "emoji": "🖌️",
+       "en": "to glue",
+       "nl": "lijmen"
+      }
+     ]
+    },
+    {
+     "emoji": "🪁",
+     "sentences": [
+      "We fly a kite on the beach."
+     ],
+     "subtitle": "Vlieger, zandbak, verstoppertje",
+     "title": "Buiten spelen",
+     "words": [
+      {
+       "emoji": "🪢",
+       "en": "rope",
+       "nl": "touw"
+      },
+      {
+       "emoji": "🏖️",
+       "en": "sandpit",
+       "nl": "zandbak"
+      },
+      {
+       "emoji": "⚖️",
+       "en": "seesaw",
+       "nl": "wip"
+      },
+      {
+       "emoji": "🪁",
+       "en": "kite",
+       "nl": "vlieger"
+      },
+      {
+       "emoji": "🙈",
+       "en": "hide and seek",
+       "nl": "verstoppertje"
+      },
+      {
+       "emoji": "🌳",
+       "en": "tree house",
+       "nl": "boomhut"
+      }
+     ]
+    },
+    {
+     "emoji": "🎮",
+     "sentences": [
+      "Don't forget to save the game."
+     ],
+     "subtitle": "Opslaan, levens, vijand",
+     "title": "Gamen",
+     "words": [
+      {
+       "emoji": "🔓",
+       "en": "to unlock",
+       "nl": "ontgrendelen"
+      },
+      {
+       "emoji": "💾",
+       "en": "to save a game",
+       "nl": "een spel opslaan"
+      },
+      {
+       "emoji": "🔢",
+       "en": "points",
+       "nl": "punten"
+      },
+      {
+       "emoji": "⏸️",
+       "en": "to pause",
+       "nl": "pauzeren"
+      },
+      {
+       "emoji": "❤️",
+       "en": "lives",
+       "nl": "levens"
+      },
+      {
+       "emoji": "👾",
+       "en": "enemy",
+       "nl": "vijand"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 31,
+   "seasonal": false,
+   "story": {
+    "emoji": "🎯",
+    "sentences": [
+     {
+      "emoji": "🎲",
+      "en": "On Friday I go to the board game club.",
+      "nl": "Op vrijdag ga ik naar de bordspellenclub."
+     },
+     {
+      "emoji": "♟️",
+      "en": "I play chess with a member of the club.",
+      "nl": "Ik speel schaak met een lid van de club."
+     },
+     {
+      "emoji": "🏆",
+      "en": "Today I win for the first time!",
+      "nl": "Vandaag win ik voor het eerst!"
+     }
+    ],
+    "title": "Hobby's & clubs"
+   },
+   "title": "Hobby's & clubs",
+   "slug": "hobbys-en-clubs"
+  },
+  {
+   "description": "Post, politie, gemeente en bank",
+   "emoji": "🏤",
+   "lessons": [
+    {
+     "emoji": "📦",
+     "sentences": [
+      "I want to send this parcel to London."
+     ],
+     "subtitle": "Pakketje, envelop, postbode",
+     "title": "Op het postkantoor",
+     "words": [
+      {
+       "emoji": "🏤",
+       "en": "post office",
+       "nl": "postkantoor"
+      },
+      {
+       "emoji": "📬",
+       "en": "postman",
+       "nl": "postbode"
+      },
+      {
+       "emoji": "✉️",
+       "en": "envelope",
+       "nl": "envelop"
+      },
+      {
+       "emoji": "📦",
+       "en": "parcel",
+       "nl": "pakketje"
+      },
+      {
+       "emoji": "📥",
+       "en": "recipient",
+       "nl": "ontvanger"
+      },
+      {
+       "emoji": "📤",
+       "en": "to send",
+       "nl": "versturen"
+      }
+     ]
+    },
+    {
+     "emoji": "🚨",
+     "sentences": [
+      "Someone stole my bike yesterday."
+     ],
+     "subtitle": "Dief, inbreker, brandweer",
+     "title": "Politie & brandweer",
+     "words": [
+      {
+       "emoji": "🥷",
+       "en": "burglar",
+       "nl": "inbreker"
+      },
+      {
+       "emoji": "💰",
+       "en": "to steal",
+       "nl": "stelen"
+      },
+      {
+       "emoji": "🦹",
+       "en": "thief",
+       "nl": "dief"
+      },
+      {
+       "emoji": "🚒",
+       "en": "fire brigade",
+       "nl": "brandweer"
+      },
+      {
+       "emoji": "📝",
+       "en": "to report",
+       "nl": "melden"
+      },
+      {
+       "emoji": "🚨",
+       "en": "emergency",
+       "nl": "noodgeval"
+      }
+     ]
+    },
+    {
+     "emoji": "🏛️",
+     "sentences": [
+      "Please fill in this form and sign it."
+     ],
+     "subtitle": "Formulier, invullen, rij",
+     "title": "Bij de gemeente",
+     "words": [
+      {
+       "emoji": "🏛️",
+       "en": "town hall",
+       "nl": "gemeentehuis"
+      },
+      {
+       "emoji": "🪪",
+       "en": "ID card",
+       "nl": "identiteitskaart"
+      },
+      {
+       "emoji": "✍️",
+       "en": "to sign",
+       "nl": "ondertekenen"
+      },
+      {
+       "emoji": "📄",
+       "en": "form",
+       "nl": "formulier"
+      },
+      {
+       "emoji": "🚶",
+       "en": "queue",
+       "nl": "rij (wachtenden)"
+      },
+      {
+       "emoji": "🖊️",
+       "en": "to fill in",
+       "nl": "invullen"
+      }
+     ]
+    },
+    {
+     "emoji": "🏧",
+     "sentences": [
+      "Never tell anyone your PIN."
+     ],
+     "subtitle": "Pinautomaat, pinpas, rente",
+     "title": "Bij de bank",
+     "words": [
+      {
+       "emoji": "🏦",
+       "en": "savings",
+       "nl": "spaargeld"
+      },
+      {
+       "emoji": "🏧",
+       "en": "cash machine",
+       "nl": "pinautomaat"
+      },
+      {
+       "emoji": "🔢",
+       "en": "PIN",
+       "nl": "pincode"
+      },
+      {
+       "emoji": "💳",
+       "en": "debit card",
+       "nl": "pinpas"
+      },
+      {
+       "emoji": "📈",
+       "en": "interest",
+       "nl": "rente"
+      },
+      {
+       "emoji": "🤝",
+       "en": "loan",
+       "nl": "lening"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 32,
+   "seasonal": false,
+   "story": {
+    "emoji": "🏤",
+    "sentences": [
+     {
+      "emoji": "🦹",
+      "en": "A thief steals a bag at the station.",
+      "nl": "Een dief steelt een tas op het station."
+     },
+     {
+      "emoji": "👮",
+      "en": "A police officer runs after him.",
+      "nl": "Een politieagent rent achter hem aan."
+     },
+     {
+      "emoji": "📝",
+      "en": "The woman reports it at the police station.",
+      "nl": "De vrouw doet aangifte op het politiebureau."
+     }
+    ],
+    "title": "Hulp & instanties"
+   },
+   "title": "Hulp & instanties",
+   "slug": "hulp-en-instanties"
+  },
+  {
+   "description": "Krant, landen en de wereld",
+   "emoji": "🌍",
+   "lessons": [
+    {
+     "emoji": "📰",
+     "sentences": [
+      "My dad reads the newspaper every morning."
+     ],
+     "subtitle": "Krant, verslaggever, kop",
+     "title": "Het nieuws",
+     "words": [
+      {
+       "emoji": "📌",
+       "en": "event",
+       "nl": "gebeurtenis"
+      },
+      {
+       "emoji": "📰",
+       "en": "news",
+       "nl": "nieuws"
+      },
+      {
+       "emoji": "📄",
+       "en": "article",
+       "nl": "artikel"
+      },
+      {
+       "emoji": "🗞️",
+       "en": "newspaper",
+       "nl": "krant"
+      },
+      {
+       "emoji": "🎙️",
+       "en": "reporter",
+       "nl": "verslaggever"
+      },
+      {
+       "emoji": "🔠",
+       "en": "headline",
+       "nl": "kop"
+      }
+     ]
+    },
+    {
+     "emoji": "🏳️",
+     "sentences": [
+      "London is the capital of England."
+     ],
+     "subtitle": "Vlag, grens, munteenheid",
+     "title": "Landen",
+     "words": [
+      {
+       "emoji": "🛂",
+       "en": "nationality",
+       "nl": "nationaliteit"
+      },
+      {
+       "emoji": "🧑",
+       "en": "citizen",
+       "nl": "burger"
+      },
+      {
+       "emoji": "🚩",
+       "en": "flag",
+       "nl": "vlag"
+      },
+      {
+       "emoji": "👥",
+       "en": "population",
+       "nl": "bevolking"
+      },
+      {
+       "emoji": "💱",
+       "en": "currency",
+       "nl": "munteenheid"
+      },
+      {
+       "emoji": "🛃",
+       "en": "border",
+       "nl": "grens"
+      }
+     ]
+    },
+    {
+     "emoji": "👑",
+     "sentences": [
+      "People vote in an election."
+     ],
+     "subtitle": "Regering, koning, verkiezing",
+     "title": "Wie is de baas?",
+     "words": [
+      {
+       "emoji": "🏛️",
+       "en": "government",
+       "nl": "regering"
+      },
+      {
+       "emoji": "✅",
+       "en": "to vote",
+       "nl": "stemmen"
+      },
+      {
+       "emoji": "🗳️",
+       "en": "election",
+       "nl": "verkiezing"
+      },
+      {
+       "emoji": "🧑‍💼",
+       "en": "prime minister",
+       "nl": "minister-president"
+      },
+      {
+       "emoji": "🤴",
+       "en": "king",
+       "nl": "koning"
+      },
+      {
+       "emoji": "👸",
+       "en": "queen",
+       "nl": "koningin"
+      }
+     ]
+    },
+    {
+     "emoji": "🌏",
+     "sentences": [
+      "Everybody wants peace in the world."
+     ],
+     "subtitle": "Oorlog, vrede, ramp",
+     "title": "De wereld",
+     "words": [
+      {
+       "emoji": "⚔️",
+       "en": "war",
+       "nl": "oorlog"
+      },
+      {
+       "emoji": "🌊",
+       "en": "flood",
+       "nl": "overstroming"
+      },
+      {
+       "emoji": "🌪️",
+       "en": "disaster",
+       "nl": "ramp"
+      },
+      {
+       "emoji": "🗾",
+       "en": "continent",
+       "nl": "werelddeel"
+      },
+      {
+       "emoji": "🫨",
+       "en": "earthquake",
+       "nl": "aardbeving"
+      },
+      {
+       "emoji": "🕊️",
+       "en": "peace",
+       "nl": "vrede"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 33,
+   "seasonal": false,
+   "story": {
+    "emoji": "🌍",
+    "sentences": [
+     {
+      "emoji": "📰",
+      "en": "Today there is big news.",
+      "nl": "Vandaag is er groot nieuws."
+     },
+     {
+      "emoji": "🗳️",
+      "en": "People voted in the election yesterday.",
+      "nl": "Mensen hebben gisteren gestemd bij de verkiezing."
+     },
+     {
+      "emoji": "🏛️",
+      "en": "Next month there is a new government.",
+      "nl": "Volgende maand is er een nieuwe regering."
+     }
+    ],
+    "title": "Nieuws & wereld"
+   },
+   "title": "Nieuws & wereld",
+   "slug": "nieuws-en-wereld"
+  },
+  {
+   "description": "Fietsen, auto's en veilig onderweg",
+   "emoji": "🚲",
+   "lessons": [
+    {
+     "emoji": "🚴",
+     "sentences": [
+      "I have got a flat tyre."
+     ],
+     "subtitle": "Ketting, band, remmen",
+     "title": "Op de fiets",
+     "words": [
+      {
+       "emoji": "🛣️",
+       "en": "bike lane",
+       "nl": "fietspad"
+      },
+      {
+       "emoji": "⛓️",
+       "en": "chain",
+       "nl": "ketting"
+      },
+      {
+       "emoji": "🚴",
+       "en": "cyclist",
+       "nl": "fietser"
+      },
+      {
+       "emoji": "🛞",
+       "en": "tyre",
+       "nl": "band"
+      },
+      {
+       "emoji": "🛑",
+       "en": "to brake",
+       "nl": "remmen"
+      },
+      {
+       "emoji": "🪛",
+       "en": "flat tyre",
+       "nl": "lekke band"
+      }
+     ]
+    },
+    {
+     "emoji": "🚸",
+     "sentences": [
+      "Be careful when you cross the road."
+     ],
+     "subtitle": "Voetganger, zebrapad, ongeluk",
+     "title": "Oversteken",
+     "words": [
+      {
+       "emoji": "🦓",
+       "en": "zebra crossing",
+       "nl": "zebrapad"
+      },
+      {
+       "emoji": "💥",
+       "en": "accident",
+       "nl": "ongeluk"
+      },
+      {
+       "emoji": "🤕",
+       "en": "injured",
+       "nl": "gewond"
+      },
+      {
+       "emoji": "⚠️",
+       "en": "careful",
+       "nl": "voorzichtig"
+      },
+      {
+       "emoji": "🚶",
+       "en": "pedestrian",
+       "nl": "voetganger"
+      },
+      {
+       "emoji": "🧱",
+       "en": "pavement",
+       "nl": "stoep"
+      }
+     ]
+    },
+    {
+     "emoji": "🚗",
+     "sentences": [
+      "We were in a traffic jam for an hour."
+     ],
+     "subtitle": "Bestuurder, snelweg, gordel",
+     "title": "Met de auto",
+     "words": [
+      {
+       "emoji": "🚗",
+       "en": "traffic jam",
+       "nl": "file"
+      },
+      {
+       "emoji": "🪢",
+       "en": "seat belt",
+       "nl": "gordel"
+      },
+      {
+       "emoji": "🛣️",
+       "en": "motorway",
+       "nl": "snelweg"
+      },
+      {
+       "emoji": "🧑‍✈️",
+       "en": "driver",
+       "nl": "bestuurder"
+      },
+      {
+       "emoji": "⛽",
+       "en": "petrol",
+       "nl": "benzine"
+      },
+      {
+       "emoji": "💨",
+       "en": "speed",
+       "nl": "snelheid"
+      }
+     ]
+    },
+    {
+     "emoji": "⛔",
+     "sentences": [
+      "You are not allowed to park here."
+     ],
+     "subtitle": "Toegestaan, verboden, flitspaal",
+     "title": "Regels",
+     "words": [
+      {
+       "emoji": "🪧",
+       "en": "sign",
+       "nl": "bord"
+      },
+      {
+       "emoji": "⛔",
+       "en": "forbidden",
+       "nl": "verboden"
+      },
+      {
+       "emoji": "✅",
+       "en": "allowed",
+       "nl": "toegestaan"
+      },
+      {
+       "emoji": "📜",
+       "en": "rule",
+       "nl": "regel"
+      },
+      {
+       "emoji": "📸",
+       "en": "speed camera",
+       "nl": "flitspaal"
+      },
+      {
+       "emoji": "🅿️",
+       "en": "to park",
+       "nl": "parkeren"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 34,
+   "seasonal": false,
+   "story": {
+    "emoji": "🚲",
+    "sentences": [
+     {
+      "emoji": "🚴",
+      "en": "I cycle to school on the bike lane.",
+      "nl": "Ik fiets naar school over het fietspad."
+     },
+     {
+      "emoji": "🪛",
+      "en": "Suddenly I have got a flat tyre!",
+      "nl": "Opeens heb ik een lekke band!"
+     },
+     {
+      "emoji": "🚶",
+      "en": "I walk the rest of the way.",
+      "nl": "Ik loop de rest van de weg."
+     }
+    ],
+    "title": "Verkeer"
+   },
+   "title": "Verkeer",
+   "slug": "verkeer"
+  },
+  {
+   "description": "Voor, tegen en waarom",
+   "emoji": "💭",
+   "lessons": [
+    {
+     "emoji": "🗯️",
+     "sentences": [
+      "In my opinion, school starts too early."
+     ],
+     "subtitle": "Mening, reden, idee",
+     "title": "Wat vind jij?",
+     "words": [
+      {
+       "emoji": "❔",
+       "en": "reason",
+       "nl": "reden"
+      },
+      {
+       "emoji": "🗯️",
+       "en": "opinion",
+       "nl": "mening"
+      },
+      {
+       "emoji": "👉",
+       "en": "to prefer",
+       "nl": "liever hebben"
+      },
+      {
+       "emoji": "🗣️",
+       "en": "to discuss",
+       "nl": "bespreken"
+      },
+      {
+       "emoji": "💡",
+       "en": "idea",
+       "nl": "idee"
+      },
+      {
+       "emoji": "🤜",
+       "en": "to convince",
+       "nl": "overtuigen"
+      }
+     ]
+    },
+    {
+     "emoji": "⚖️",
+     "sentences": [
+      "That is not fair!"
+     ],
+     "subtitle": "Voordeel, nadeel, eerlijk",
+     "title": "Voor en tegen",
+     "words": [
+      {
+       "emoji": "🙅",
+       "en": "to disagree",
+       "nl": "oneens zijn"
+      },
+      {
+       "emoji": "👍",
+       "en": "advantage",
+       "nl": "voordeel"
+      },
+      {
+       "emoji": "👎",
+       "en": "disadvantage",
+       "nl": "nadeel"
+      },
+      {
+       "emoji": "⚖️",
+       "en": "fair",
+       "nl": "eerlijk"
+      },
+      {
+       "emoji": "😠",
+       "en": "unfair",
+       "nl": "oneerlijk"
+      },
+      {
+       "emoji": "🧰",
+       "en": "useful",
+       "nl": "nuttig"
+      }
+     ]
+    },
+    {
+     "emoji": "🤔",
+     "sentences": [
+      "It will probably rain tomorrow."
+     ],
+     "subtitle": "Misschien, waarschijnlijk, zeker",
+     "title": "Hoe zeker?",
+     "words": [
+      {
+       "emoji": "🤷",
+       "en": "maybe",
+       "nl": "misschien"
+      },
+      {
+       "emoji": "🤔",
+       "en": "probably",
+       "nl": "waarschijnlijk"
+      },
+      {
+       "emoji": "🤏",
+       "en": "hardly",
+       "nl": "nauwelijks"
+      },
+      {
+       "emoji": "🙅",
+       "en": "unlikely",
+       "nl": "onwaarschijnlijk"
+      },
+      {
+       "emoji": "💯",
+       "en": "definitely",
+       "nl": "zeker"
+      },
+      {
+       "emoji": "☝️",
+       "en": "actually",
+       "nl": "eigenlijk"
+      }
+     ]
+    },
+    {
+     "emoji": "🔗",
+     "sentences": [
+      "I like sport, especially football."
+     ],
+     "subtitle": "Hoewel, toch, daarom",
+     "title": "Zinnen verbinden",
+     "words": [
+      {
+       "emoji": "🔗",
+       "en": "although",
+       "nl": "hoewel"
+      },
+      {
+       "emoji": "↪️",
+       "en": "however",
+       "nl": "maar / echter"
+      },
+      {
+       "emoji": "➡️",
+       "en": "so",
+       "nl": "dus"
+      },
+      {
+       "emoji": "🚧",
+       "en": "unless",
+       "nl": "tenzij"
+      },
+      {
+       "emoji": "🔄",
+       "en": "instead",
+       "nl": "in plaats daarvan"
+      },
+      {
+       "emoji": "⭐",
+       "en": "especially",
+       "nl": "vooral"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 35,
+   "seasonal": false,
+   "story": {
+    "emoji": "💭",
+    "sentences": [
+     {
+      "emoji": "🗯️",
+      "en": "In my opinion, phones are useful.",
+      "nl": "Volgens mij zijn telefoons nuttig."
+     },
+     {
+      "emoji": "👎",
+      "en": "A disadvantage is that we use them too much.",
+      "nl": "Een nadeel is dat we ze te veel gebruiken."
+     },
+     {
+      "emoji": "🤔",
+      "en": "So maybe we need a phone-free day.",
+      "nl": "Dus misschien hebben we een telefoonvrije dag nodig."
+     }
+    ],
+    "title": "Mening geven"
+   },
+   "title": "Mening geven",
+   "slug": "mening-geven"
+  },
+  {
+   "description": "Kamperen, strand en hotel",
+   "emoji": "🏕️",
+   "lessons": [
+    {
+     "emoji": "⛺",
+     "sentences": [
+      "Don't forget your torch and sleeping bag.",
+      "to put up a tent"
+     ],
+     "subtitle": "Camping, slaapzak, zaklamp",
+     "title": "Kamperen",
+     "words": [
+      {
+       "emoji": "🧳",
+       "en": "to pack",
+       "nl": "inpakken"
+      },
+      {
+       "emoji": "🎒",
+       "en": "rucksack",
+       "nl": "rugzak"
+      },
+      {
+       "emoji": "🏕️",
+       "en": "campsite",
+       "nl": "camping"
+      },
+      {
+       "emoji": "🛌",
+       "en": "sleeping bag",
+       "nl": "slaapzak"
+      },
+      {
+       "emoji": "🔦",
+       "en": "torch",
+       "nl": "zaklamp"
+      },
+      {
+       "emoji": "💬",
+       "en": "to put up a tent",
+       "nl": "een tent opzetten"
+      }
+     ]
+    },
+    {
+     "emoji": "🏖️",
+     "sentences": [
+      "Put on some sunscreen before you swim."
+     ],
+     "subtitle": "Golf, meeuw, zonnebril",
+     "title": "Op het strand",
+     "words": [
+      {
+       "emoji": "🏖️",
+       "en": "towel",
+       "nl": "handdoek"
+      },
+      {
+       "emoji": "🌊",
+       "en": "wave",
+       "nl": "golf"
+      },
+      {
+       "emoji": "🕶️",
+       "en": "sunglasses",
+       "nl": "zonnebril"
+      },
+      {
+       "emoji": "🛟",
+       "en": "lifeguard",
+       "nl": "strandwacht"
+      },
+      {
+       "emoji": "🪑",
+       "en": "deckchair",
+       "nl": "ligstoel"
+      },
+      {
+       "emoji": "🐦",
+       "en": "seagull",
+       "nl": "meeuw"
+      }
+     ]
+    },
+    {
+     "emoji": "🏨",
+     "sentences": [
+      "Our room has a view of the sea."
+     ],
+     "subtitle": "Receptie, sleutelkaart, inchecken",
+     "title": "In het hotel",
+     "words": [
+      {
+       "emoji": "🛎️",
+       "en": "reception",
+       "nl": "receptie"
+      },
+      {
+       "emoji": "🛌",
+       "en": "double room",
+       "nl": "tweepersoonskamer"
+      },
+      {
+       "emoji": "🛏️",
+       "en": "single room",
+       "nl": "eenpersoonskamer"
+      },
+      {
+       "emoji": "🗝️",
+       "en": "to check in",
+       "nl": "inchecken"
+      },
+      {
+       "emoji": "💳",
+       "en": "key card",
+       "nl": "sleutelkaart"
+      },
+      {
+       "emoji": "🏢",
+       "en": "first floor",
+       "nl": "eerste verdieping"
+      }
+     ]
+    },
+    {
+     "emoji": "📸",
+     "sentences": [
+      "We went on a trip to the mountains."
+     ],
+     "subtitle": "Uitstapje, gids, verkennen",
+     "title": "Herinneringen",
+     "words": [
+      {
+       "emoji": "🔍",
+       "en": "to explore",
+       "nl": "verkennen"
+      },
+      {
+       "emoji": "✈️",
+       "en": "foreign",
+       "nl": "buitenlands"
+      },
+      {
+       "emoji": "💭",
+       "en": "memory",
+       "nl": "herinnering"
+      },
+      {
+       "emoji": "🧑‍🏫",
+       "en": "guide",
+       "nl": "gids"
+      },
+      {
+       "emoji": "🧭",
+       "en": "journey",
+       "nl": "reis"
+      },
+      {
+       "emoji": "🚌",
+       "en": "trip",
+       "nl": "uitstapje"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 36,
+   "seasonal": false,
+   "story": {
+    "emoji": "🏕️",
+    "sentences": [
+     {
+      "emoji": "🎒",
+      "en": "We pack the car and drive to France.",
+      "nl": "We pakken de auto in en rijden naar Frankrijk."
+     },
+     {
+      "emoji": "🏕️",
+      "en": "The campsite is near the beach.",
+      "nl": "De camping ligt dicht bij het strand."
+     },
+     {
+      "emoji": "🔥",
+      "en": "At night we sit around the campfire.",
+      "nl": "'s Avonds zitten we rond het kampvuur."
+     }
+    ],
+    "title": "Op vakantie"
+   },
+   "title": "Op vakantie",
+   "slug": "op-vakantie"
+  },
+  {
+   "description": "Vakken, spullen en opdrachten",
+   "emoji": "🎒",
+   "lessons": [
+    {
+     "emoji": "📘",
+     "sentences": [
+      "We have chemistry after lunch."
+     ],
+     "subtitle": "Biologie, scheikunde, Frans",
+     "title": "Vakken",
+     "words": [
+      {
+       "emoji": "🥐",
+       "en": "French",
+       "nl": "Frans"
+      },
+      {
+       "emoji": "🧲",
+       "en": "physics",
+       "nl": "natuurkunde"
+      },
+      {
+       "emoji": "🧬",
+       "en": "biology",
+       "nl": "biologie"
+      },
+      {
+       "emoji": "⚗️",
+       "en": "chemistry",
+       "nl": "scheikunde"
+      },
+      {
+       "emoji": "📈",
+       "en": "economics",
+       "nl": "economie"
+      },
+      {
+       "emoji": "🥨",
+       "en": "German",
+       "nl": "Duits"
+      }
+     ]
+    },
+    {
+     "emoji": "✏️",
+     "sentences": [
+      "Can I borrow your ruler?"
+     ],
+     "subtitle": "Etui, schaar, rekenmachine",
+     "title": "In mijn tas",
+     "words": [
+      {
+       "emoji": "✂️",
+       "en": "scissors",
+       "nl": "schaar"
+      },
+      {
+       "emoji": "📖",
+       "en": "dictionary",
+       "nl": "woordenboek"
+      },
+      {
+       "emoji": "✏️",
+       "en": "pencil case",
+       "nl": "etui"
+      },
+      {
+       "emoji": "📎",
+       "en": "stapler",
+       "nl": "nietmachine"
+      },
+      {
+       "emoji": "🧮",
+       "en": "calculator",
+       "nl": "rekenmachine"
+      },
+      {
+       "emoji": "📂",
+       "en": "folder",
+       "nl": "map"
+      }
+     ]
+    },
+    {
+     "emoji": "📝",
+     "sentences": [
+      "Open your book at page twenty."
+     ],
+     "subtitle": "Bladzijde, onderstrepen, fout",
+     "title": "Opdrachten",
+     "words": [
+      {
+       "emoji": "🖍️",
+       "en": "to underline",
+       "nl": "onderstrepen"
+      },
+      {
+       "emoji": "✔️",
+       "en": "correct",
+       "nl": "goed"
+      },
+      {
+       "emoji": "❌",
+       "en": "mistake",
+       "nl": "fout"
+      },
+      {
+       "emoji": "📄",
+       "en": "page",
+       "nl": "bladzijde"
+      },
+      {
+       "emoji": "📝",
+       "en": "exercise",
+       "nl": "oefening"
+      },
+      {
+       "emoji": "📋",
+       "en": "to copy",
+       "nl": "overschrijven"
+      }
+     ]
+    },
+    {
+     "emoji": "🧠",
+     "sentences": [
+      "I write a summary before the test."
+     ],
+     "subtitle": "Herhalen, samenvatten, opzoeken",
+     "title": "Slim leren",
+     "words": [
+      {
+       "emoji": "🗒️",
+       "en": "summary",
+       "nl": "samenvatting"
+      },
+      {
+       "emoji": "🔁",
+       "en": "to repeat",
+       "nl": "herhalen"
+      },
+      {
+       "emoji": "🎯",
+       "en": "to concentrate",
+       "nl": "je concentreren"
+      },
+      {
+       "emoji": "📈",
+       "en": "to improve",
+       "nl": "verbeteren"
+      },
+      {
+       "emoji": "🧠",
+       "en": "knowledge",
+       "nl": "kennis"
+      },
+      {
+       "emoji": "📚",
+       "en": "to look up",
+       "nl": "opzoeken"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 37,
+   "seasonal": false,
+   "story": {
+    "emoji": "🎒",
+    "sentences": [
+     {
+      "emoji": "📘",
+      "en": "On Monday I have geography and history.",
+      "nl": "Op maandag heb ik aardrijkskunde en geschiedenis."
+     },
+     {
+      "emoji": "✏️",
+      "en": "I can't find my pencil case!",
+      "nl": "Ik kan mijn etui niet vinden!"
+     },
+     {
+      "emoji": "📓",
+      "en": "Luckily my friend lends me a pen.",
+      "nl": "Gelukkig leent mijn vriend me een pen."
+     }
+    ],
+    "title": "Schoolvakken & leren"
+   },
+   "title": "Schoolvakken & leren",
+   "slug": "schoolvakken-en-leren"
+  },
+  {
+   "description": "Al, nog, net en binnenkort",
+   "emoji": "⏳",
+   "lessons": [
+    {
+     "emoji": "🏺",
+     "sentences": [
+      "I moved to this town two years ago."
+     ],
+     "subtitle": "Eeuw, verleden, vroeger",
+     "title": "Lang geleden",
+     "words": [
+      {
+       "emoji": "🔙",
+       "en": "ago",
+       "nl": "geleden"
+      },
+      {
+       "emoji": "📱",
+       "en": "nowadays",
+       "nl": "tegenwoordig"
+      },
+      {
+       "emoji": "🏺",
+       "en": "century",
+       "nl": "eeuw"
+      },
+      {
+       "emoji": "⏪",
+       "en": "past",
+       "nl": "verleden"
+      },
+      {
+       "emoji": "📜",
+       "en": "in the old days",
+       "nl": "vroeger"
+      },
+      {
+       "emoji": "🗓️",
+       "en": "fortnight",
+       "nl": "twee weken"
+      }
+     ]
+    },
+    {
+     "emoji": "📆",
+     "sentences": [
+      "The holidays start soon."
+     ],
+     "subtitle": "Eergisteren, overmorgen, binnenkort",
+     "title": "Voor en na",
+     "words": [
+      {
+       "emoji": "⏭️",
+       "en": "the day after tomorrow",
+       "nl": "overmorgen"
+      },
+      {
+       "emoji": "⏮️",
+       "en": "the day before yesterday",
+       "nl": "eergisteren"
+      },
+      {
+       "emoji": "🔜",
+       "en": "soon",
+       "nl": "binnenkort"
+      },
+      {
+       "emoji": "🆕",
+       "en": "recently",
+       "nl": "onlangs"
+      },
+      {
+       "emoji": "🔀",
+       "en": "meanwhile",
+       "nl": "ondertussen"
+      },
+      {
+       "emoji": "🌃",
+       "en": "tonight",
+       "nl": "vanavond"
+      }
+     ]
+    },
+    {
+     "emoji": "⌛",
+     "sentences": [
+      "I have already done my homework."
+     ],
+     "subtitle": "Al, nog steeds, net",
+     "title": "Al of nog?",
+     "words": [
+      {
+       "emoji": "❌",
+       "en": "yet",
+       "nl": "nog (niet)"
+      },
+      {
+       "emoji": "✅",
+       "en": "already",
+       "nl": "al"
+      },
+      {
+       "emoji": "⏳",
+       "en": "still",
+       "nl": "nog steeds"
+      },
+      {
+       "emoji": "👆",
+       "en": "just",
+       "nl": "net"
+      },
+      {
+       "emoji": "📍",
+       "en": "since",
+       "nl": "sinds"
+      },
+      {
+       "emoji": "🎉",
+       "en": "finally",
+       "nl": "eindelijk"
+      }
+     ]
+    },
+    {
+     "emoji": "🗓️",
+     "sentences": [
+      "I write my homework in my diary."
+     ],
+     "subtitle": "Agenda, planning, uitstellen",
+     "title": "Plannen",
+     "words": [
+      {
+       "emoji": "📆",
+       "en": "weekly",
+       "nl": "wekelijks"
+      },
+      {
+       "emoji": "📋",
+       "en": "schedule",
+       "nl": "planning"
+      },
+      {
+       "emoji": "🤝",
+       "en": "to arrange",
+       "nl": "afspreken"
+      },
+      {
+       "emoji": "⏩",
+       "en": "to postpone",
+       "nl": "uitstellen"
+      },
+      {
+       "emoji": "⏰",
+       "en": "deadline",
+       "nl": "inleverdatum"
+      },
+      {
+       "emoji": "📒",
+       "en": "diary",
+       "nl": "agenda"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 38,
+   "seasonal": false,
+   "story": {
+    "emoji": "⏳",
+    "sentences": [
+     {
+      "emoji": "🏺",
+      "en": "This castle is eight centuries old.",
+      "nl": "Dit kasteel is acht eeuwen oud."
+     },
+     {
+      "emoji": "🔙",
+      "en": "We visited it two weeks ago.",
+      "nl": "We bezochten het twee weken geleden."
+     },
+     {
+      "emoji": "🔜",
+      "en": "Soon we will go there again.",
+      "nl": "Binnenkort gaan we er weer heen."
+     }
+    ],
+    "title": "Tijd"
+   },
+   "title": "Tijd",
+   "slug": "tijd"
+  },
+  {
+   "description": "Kleine woorden die je steeds nodig hebt",
+   "emoji": "🧩",
+   "lessons": [
+    {
+     "emoji": "🍀",
+     "sentences": [
+      "Unfortunately, the shop was closed."
+     ],
+     "subtitle": "Gelukkig, helaas, hopelijk",
+     "title": "Gelukkig en helaas",
+     "words": [
+      {
+       "emoji": "⚡",
+       "en": "suddenly",
+       "nl": "opeens"
+      },
+      {
+       "emoji": "🍀",
+       "en": "luckily",
+       "nl": "gelukkig"
+      },
+      {
+       "emoji": "🤞",
+       "en": "hopefully",
+       "nl": "hopelijk"
+      },
+      {
+       "emoji": "🐇",
+       "en": "quickly",
+       "nl": "snel"
+      },
+      {
+       "emoji": "🐢",
+       "en": "carefully",
+       "nl": "voorzichtig"
+      },
+      {
+       "emoji": "😕",
+       "en": "unfortunately",
+       "nl": "helaas"
+      }
+     ]
+    },
+    {
+     "emoji": "🎚️",
+     "sentences": [
+      "I am almost ready."
+     ],
+     "subtitle": "Bijna, best, helemaal",
+     "title": "Hoeveel precies?",
+     "words": [
+      {
+       "emoji": "🔜",
+       "en": "almost",
+       "nl": "bijna"
+      },
+      {
+       "emoji": "🙂",
+       "en": "quite",
+       "nl": "best wel"
+      },
+      {
+       "emoji": "😮",
+       "en": "even",
+       "nl": "zelfs"
+      },
+      {
+       "emoji": "☝️",
+       "en": "only",
+       "nl": "alleen maar"
+      },
+      {
+       "emoji": "💯",
+       "en": "completely",
+       "nl": "helemaal"
+      },
+      {
+       "emoji": "‼️",
+       "en": "really",
+       "nl": "echt"
+      }
+     ]
+    },
+    {
+     "emoji": "➕",
+     "sentences": [
+      "I can't find my keys anywhere."
+     ],
+     "subtitle": "Ook, ook niet, iets anders",
+     "title": "Ook en anders",
+     "words": [
+      {
+       "emoji": "🚫",
+       "en": "either",
+       "nl": "ook (niet)"
+      },
+      {
+       "emoji": "➕",
+       "en": "also",
+       "nl": "ook"
+      },
+      {
+       "emoji": "🔀",
+       "en": "else",
+       "nl": "anders"
+      },
+      {
+       "emoji": "🌐",
+       "en": "everywhere",
+       "nl": "overal"
+      },
+      {
+       "emoji": "🕳️",
+       "en": "nowhere",
+       "nl": "nergens"
+      },
+      {
+       "emoji": "📍",
+       "en": "somewhere",
+       "nl": "ergens"
+      }
+     ]
+    },
+    {
+     "emoji": "💬",
+     "sentences": [
+      "By the way, I saw your brother yesterday."
+     ],
+     "subtitle": "Trouwens, ik bedoel, nou ja",
+     "title": "In gesprek",
+     "words": [
+      {
+       "emoji": "🤷",
+       "en": "anyway",
+       "nl": "hoe dan ook"
+      },
+      {
+       "emoji": "🙂",
+       "en": "at least",
+       "nl": "tenminste"
+      },
+      {
+       "emoji": "💬",
+       "en": "by the way",
+       "nl": "trouwens"
+      },
+      {
+       "emoji": "📊",
+       "en": "in fact",
+       "nl": "in feite"
+      },
+      {
+       "emoji": "📝",
+       "en": "for example",
+       "nl": "bijvoorbeeld"
+      },
+      {
+       "emoji": "👉",
+       "en": "I mean",
+       "nl": "ik bedoel"
+      }
+     ]
+    }
+   ],
+   "level": "brugklas",
+   "order": 39,
+   "seasonal": false,
+   "story": {
+    "emoji": "🧩",
+    "sentences": [
+     {
+      "emoji": "😕",
+      "en": "Unfortunately, it was raining all day.",
+      "nl": "Helaas regende het de hele dag."
+     },
+     {
+      "emoji": "⚡",
+      "en": "Suddenly the sun came out.",
+      "nl": "Opeens kwam de zon tevoorschijn."
+     },
+     {
+      "emoji": "🍀",
+      "en": "Luckily, we could go to the beach after all.",
+      "nl": "Gelukkig konden we toch nog naar het strand."
+     }
+    ],
+    "title": "Handige woordjes"
+   },
+   "title": "Handige woordjes",
+   "slug": "handige-woordjes"
   }
  ]
 }
