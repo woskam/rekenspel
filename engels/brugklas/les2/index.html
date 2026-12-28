@@ -4,66 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hobbies - Brugklas Engels</title>
-    <link rel="stylesheet" href="css/styles.css?v=2">
-    <style>
-        .lesson-container {
-            width: 100%;
-            max-width: 800px;
-            text-align: center;
-        }
-
-        .lesson-container h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .lesson-container .subtitle {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.2em;
-            margin-bottom: 30px;
-        }
-
-        .podcast-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            margin-bottom: 30px;
-        }
-
-        .podcast-card h2 {
-            color: #1f63c4;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-        }
-
-        .podcast-icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-
-        audio {
-            width: 100%;
-            margin-top: 15px;
-        }
-
-        .games-section {
-            margin-top: 30px;
-        }
-
-        .games-section h2 {
-            color: white;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-        }
-
-        .no-games {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 30px;
-            color: rgba(255, 255, 255, 0.8);
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <link rel="stylesheet" href="/assets/spel.css?v=1">
 <link rel="icon" href="/app/img/icon.png">
 <!-- meta -->
 <meta name="description" content="Brugklas Engels les 2: hobby&#x27;s. Leer de Engelse woorden voor wat je in je vrije tijd doet.">
@@ -78,30 +20,35 @@
 <!-- /meta -->
 </head>
 <body>
-<a class="ag-home" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
-    <div class="game-container">
-        <a href="../index.html" class="back-link">← Terug naar Brugklas</a>
-        <div class="lesson-container">
-            <h1>Les 2: Hobbies</h1>
-            <p class="subtitle">Eerste les hobbies</p>
+<div class="top">
+  <nav class="nav on-brand"><div class="wrap">
+    <a class="logo" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
+    <div class="nav-links"><a class="pill" href="/app/">📱 De app</a></div>
+  </div></nav>
+  <header class="wrap kop">
+    <div class="crumbs"><a href="/">ArtGames</a> › <a href="/engels/">Engels</a> › <a href="/engels/brugklas/">Brugklas</a></div>
+    <h1>Les 2: Hobbies</h1>
+    <p class="lead">Eerste les hobbies. Luister naar de podcast.</p>
+  </header>
+</div>
+<main class="wrap spel-main">
+  <div class="podcast-card">
+    <h2><span aria-hidden="true">🎧</span>Luister naar de podcast</h2>
+    <audio controls preload="metadata">
+      <source src="../../podcasts/Eerste%20les%20hobbies.m4a" type="audio/x-m4a">
+      Je browser ondersteunt geen audio.
+    </audio>
+  </div>
 
-            <div class="podcast-card">
-                <div class="podcast-icon">🎧</div>
-                <h2>Luister naar de podcast</h2>
-                <audio controls preload="metadata">
-                    <source src="../../podcasts/Eerste%20les%20hobbies.m4a" type="audio/x-m4a">
-                    Je browser ondersteunt geen audio.
-                </audio>
-            </div>
-
-            <div class="games-section">
-                <h2>Spellen</h2>
-                <div class="no-games">
-                    <p>Spellen worden binnenkort toegevoegd</p>
-                </div>
-            </div>
-        </div>
-    </div>
+  <div class="les-sectie">
+    <h2>Spellen</h2>
+    <div class="card soon"><p>Spellen worden binnenkort toegevoegd</p></div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Wychert Oskam · ArtGames</span>
+  <span><a href="/">Alle spellen</a> · <a href="/leerkrachten/">Voor leerkrachten</a> · <a href="/app/">ArtGames-app</a> · <a href="/app/privacy.html#website">Privacy</a></span>
+</div></footer>
 <script src="/assets/progress.js?v=2"></script>
 <script>
 AG.spel({ id: "engels-bk-les2", titel: "Les 2: Hobbies", vak: "engels" });

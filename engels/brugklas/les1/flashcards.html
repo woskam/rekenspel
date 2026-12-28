@@ -4,209 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flashcards - Les 1 Introductie</title>
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <link rel="stylesheet" href="/assets/spel.css?v=1">
     <style>
-        .lesson-container {
-            width: 100%;
-            max-width: 600px;
-            text-align: center;
-        }
-
-        .lesson-container h1 {
-            font-size: 2.2em;
-            margin-bottom: 10px;
-        }
-
-        .lesson-container .subtitle {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1em;
-            margin-bottom: 20px;
-        }
-
-        .category-select {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        .category-select label {
-            color: white;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .category-select select {
-            padding: 10px 15px;
-            font-size: 1em;
-            border-radius: 8px;
-            border: none;
-            background: white;
-            color: #1f63c4;
-            cursor: pointer;
-        }
-
-        .progress-info {
-            color: white;
-            margin-bottom: 20px;
-            font-size: 1.1em;
-        }
-
-        .flashcard-container {
-            perspective: 1000px;
-            margin-bottom: 30px;
-        }
-
-        .flashcard {
-            width: 100%;
-            height: 250px;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s;
-            cursor: pointer;
-        }
-
-        .flashcard.flipped {
-            transform: rotateY(180deg);
-        }
-
-        .flashcard-front, .flashcard-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .flashcard-front {
-            background: white;
-        }
-
-        .flashcard-back {
-            background: #1f63c4;
-            transform: rotateY(180deg);
-        }
-
-        .flashcard-word {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #1f63c4;
-        }
-
-        .flashcard-back .flashcard-word {
-            color: white;
-        }
-
-        .flashcard-hint {
-            font-size: 1em;
-            color: #888;
-            margin-top: 15px;
-        }
-
-        .flashcard-back .flashcard-hint {
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .tap-hint {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9em;
-            margin-top: 10px;
-        }
-
-        .controls {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .control-btn {
-            padding: 15px 30px;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .control-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-wrong {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
-        .btn-correct {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .btn-next {
-            background: white;
-            color: #1f63c4;
-        }
-
-        .stats {
-            margin-top: 20px;
-            color: white;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-        }
-
-        .stat-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 10px 20px;
-            border-radius: 8px;
-        }
-
-        .results-screen {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            text-align: center;
-            display: none;
-        }
-
-        .results-screen h2 {
-            color: #1f63c4;
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
-
-        .results-screen p {
-            color: #666;
-            font-size: 1.2em;
-            margin-bottom: 10px;
-        }
-
-        .results-screen .score {
-            font-size: 3em;
-            font-weight: bold;
-            color: #1f63c4;
-            margin: 20px 0;
-        }
-
-        .play-again-btn {
-            margin-top: 20px;
-            padding: 15px 30px;
-            font-size: 1.1em;
-            font-weight: bold;
-            background: #1f63c4;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
+        .progress-info { color: var(--muted); font-weight: 700; margin-bottom: 14px; }
+        .flashcard-container { perspective: 1000px; max-width: 460px; margin: 0 auto 18px; }
+        .flashcard { position: relative; width: 100%; height: 240px; transform-style: preserve-3d; transition: transform .6s; cursor: pointer; }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
+        .flashcard-front { background: var(--card); border: 3px solid var(--line); box-shadow: var(--shadow); }
+        .flashcard-back { background: var(--brand); color: #fff; transform: rotateY(180deg); box-shadow: 0 16px 36px rgba(10,40,80,.18); }
+        .flashcard-word { font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 800; color: var(--blue); line-height: 1.15; overflow-wrap: anywhere; }
+        .flashcard-back .flashcard-word { color: #fff; text-shadow: 0 2px 10px rgba(10,40,80,.2); }
+        .flashcard-hint { color: var(--muted); margin-top: 10px; }
+        .flashcard-back .flashcard-hint { color: rgba(255,255,255,.92); }
+        .tap-hint { color: var(--muted); font-size: .9rem; margin-top: 10px !important; }
+        .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .control-btn { font: inherit; font-weight: 800; border: 2px solid transparent; border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+        .btn-wrong { background: var(--nee-bg); color: var(--nee-ink); border-color: var(--nee-line); }
+        .btn-correct { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
     </style>
 <link rel="icon" href="/app/img/icon.png">
 <!-- meta -->
@@ -222,65 +38,72 @@
 <!-- /meta -->
 </head>
 <body>
-<a class="ag-home" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
-    <div class="game-container">
-        <a href="index.html" class="back-link">← Terug naar Les 1</a>
-        <div class="lesson-container">
-            <h1>Flashcards</h1>
-            <p class="subtitle">Klik op de kaart om de vertaling te zien</p>
-
-            <div class="category-select">
-                <label for="category">Categorie:</label>
-                <select id="category" onchange="loadCategory()">
-                    <option value="all">Alle woorden</option>
-                    <option value="pronouns">Voornaamwoorden</option>
-                    <option value="questions">Vraagwoorden</option>
-                    <option value="connecting">Verbindingswoorden</option>
-                    <option value="prepositions">Tijd en Plaats</option>
-                    <option value="opposites">Tegenstellingen</option>
-                    <option value="verbs">Werkwoorden</option>
-                </select>
-            </div>
-
-            <div class="progress-info">
-                Kaart <span id="current">1</span> van <span id="total">0</span>
-            </div>
-
-            <div class="flashcard-container" id="flashcardContainer">
-                <div class="flashcard" id="flashcard" onclick="flipCard()">
-                    <div class="flashcard-front">
-                        <div class="flashcard-word" id="frontWord">Loading...</div>
-                        <div class="flashcard-hint" id="frontHint"></div>
-                    </div>
-                    <div class="flashcard-back">
-                        <div class="flashcard-word" id="backWord">Loading...</div>
-                        <div class="flashcard-hint" id="backHint"></div>
-                    </div>
-                </div>
-                <p class="tap-hint">Tik op de kaart om om te draaien</p>
-            </div>
-
-            <div class="controls" id="controls">
-                <button class="control-btn btn-wrong" onclick="markWrong()">✗ Niet goed</button>
-                <button class="control-btn btn-correct" onclick="markCorrect()">✓ Goed!</button>
-            </div>
-
-            <div class="stats">
-                <div class="stat-item">Goed: <span id="correctCount">0</span></div>
-                <div class="stat-item">Fout: <span id="wrongCount">0</span></div>
-            </div>
-
-            <div class="results-screen" id="resultsScreen">
-                <h2>Goed gedaan!</h2>
-                <p>Je hebt alle kaarten gehad</p>
-                <div class="score"><span id="finalScore">0</span>%</div>
-                <p><span id="finalCorrect">0</span> goed van de <span id="finalTotal">0</span></p>
-                <button class="play-again-btn" onclick="restart()">Opnieuw spelen</button>
-            </div>
-        </div>
+<div class="top">
+  <nav class="nav on-brand"><div class="wrap">
+    <a class="logo" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
+    <div class="nav-links"><a class="pill" href="/app/">📱 De app</a></div>
+  </div></nav>
+  <header class="wrap kop">
+    <div class="crumbs"><a href="/">ArtGames</a> › <a href="/engels/">Engels</a> › <a href="/engels/brugklas/">Brugklas</a> › <a href="/engels/brugklas/les1/">Les 1</a></div>
+    <h1>Flashcards</h1>
+    <p class="lead">Klik op de kaart om de vertaling te zien.</p>
+  </header>
+</div>
+<main class="wrap spel-main">
+  <div class="game-container">
+    <div class="category-select">
+      <label for="category">Categorie:</label>
+      <select id="category" onchange="loadCategory()">
+        <option value="all">Alle woorden</option>
+        <option value="pronouns">Voornaamwoorden</option>
+        <option value="questions">Vraagwoorden</option>
+        <option value="connecting">Verbindingswoorden</option>
+        <option value="prepositions">Tijd en Plaats</option>
+        <option value="opposites">Tegenstellingen</option>
+        <option value="verbs">Werkwoorden</option>
+      </select>
     </div>
 
-    <script>
+    <div class="progress-info">Kaart <span id="current">1</span> van <span id="total">0</span></div>
+
+    <div class="flashcard-container" id="flashcardContainer">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-front">
+          <div class="flashcard-word" id="frontWord">Loading...</div>
+          <div class="flashcard-hint" id="frontHint"></div>
+        </div>
+        <div class="flashcard-back">
+          <div class="flashcard-word" id="backWord">Loading...</div>
+          <div class="flashcard-hint" id="backHint"></div>
+        </div>
+      </div>
+      <p class="tap-hint">Tik op de kaart om om te draaien</p>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="control-btn btn-wrong" onclick="markWrong()">✗ Niet goed</button>
+      <button class="control-btn btn-correct" onclick="markCorrect()">✓ Goed!</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">Goed: <span id="correctCount">0</span></div>
+      <div class="stat-item">Fout: <span id="wrongCount">0</span></div>
+    </div>
+
+    <div class="results-screen" id="resultsScreen">
+      <h2>Goed gedaan!</h2>
+      <p>Je hebt alle kaarten gehad</p>
+      <div class="score"><span id="finalScore">0</span>%</div>
+      <p><span id="finalCorrect">0</span> goed van de <span id="finalTotal">0</span></p>
+      <button class="play-again-btn" onclick="restart()">Opnieuw spelen</button>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Wychert Oskam · ArtGames</span>
+  <span><a href="/">Alle spellen</a> · <a href="/leerkrachten/">Voor leerkrachten</a> · <a href="/app/">ArtGames-app</a> · <a href="/app/privacy.html#website">Privacy</a></span>
+</div></footer>
+<script>
         const wordData = {
             pronouns: [
                 { en: "I", nl: "Ik" },

@@ -4,109 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Introductie - Brugklas Engels</title>
-    <link rel="stylesheet" href="css/styles.css?v=2">
-    <style>
-        .lesson-container {
-            width: 100%;
-            max-width: 800px;
-            text-align: center;
-        }
-
-        .lesson-container h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .lesson-container .subtitle {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.2em;
-            margin-bottom: 30px;
-        }
-
-        .podcast-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            margin-bottom: 30px;
-        }
-
-        .podcast-card h2 {
-            color: #1f63c4;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-        }
-
-        .podcast-icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-
-        audio {
-            width: 100%;
-            margin-top: 15px;
-        }
-
-        .games-section {
-            margin-top: 30px;
-        }
-
-        .games-section h2 {
-            color: white;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        @media (max-width: 500px) {
-            .games-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .game-card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            text-decoration: none;
-            color: #1f63c4;
-            transition: all 0.3s;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-            display: block;
-        }
-
-        .game-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .game-card .game-icon {
-            font-size: 2em;
-            margin-bottom: 10px;
-        }
-
-        .game-card h3 {
-            font-size: 1.2em;
-            margin-bottom: 5px;
-            color: #1f63c4;
-        }
-
-        .game-card p {
-            color: #666;
-            font-size: 0.9em;
-            margin: 0;
-        }
-
-        .wordlist-card {
-            background: #e8f5e9;
-            border: 2px solid #1f63c4;
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <link rel="stylesheet" href="/assets/spel.css?v=1">
 <link rel="icon" href="/app/img/icon.png">
 <!-- meta -->
 <meta name="description" content="Brugklas Engels les 1: basiswoorden zoals voornaamwoorden en vraagwoorden. Oefen ze met flashcards, memory, meerkeuze en een woordenlijst.">
@@ -121,49 +20,40 @@
 <!-- /meta -->
 </head>
 <body>
-<a class="ag-home" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
-    <div class="game-container">
-        <a href="../index.html" class="back-link">← Terug naar Brugklas</a>
-        <div class="lesson-container">
-            <h1>Les 1: Introductie</h1>
-            <p class="subtitle">Introductie brugklas Engels</p>
+<div class="top">
+  <nav class="nav on-brand"><div class="wrap">
+    <a class="logo" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
+    <div class="nav-links"><a class="pill" href="/app/">📱 De app</a></div>
+  </div></nav>
+  <header class="wrap kop">
+    <div class="crumbs"><a href="/">ArtGames</a> › <a href="/engels/">Engels</a> › <a href="/engels/brugklas/">Brugklas</a></div>
+    <h1>Les 1: Introductie</h1>
+    <p class="lead">Introductie brugklas Engels. Luister naar de podcast en oefen daarna de woorden.</p>
+  </header>
+</div>
+<main class="wrap spel-main">
+  <div class="podcast-card">
+    <h2><span aria-hidden="true">🎧</span>Luister naar de podcast</h2>
+    <audio controls preload="metadata">
+      <source src="../../podcasts/Introductie%20brugklas%20Engels.m4a" type="audio/x-m4a">
+      Je browser ondersteunt geen audio.
+    </audio>
+  </div>
 
-            <div class="podcast-card">
-                <div class="podcast-icon">🎧</div>
-                <h2>Luister naar de podcast</h2>
-                <audio controls preload="metadata">
-                    <source src="../../podcasts/Introductie%20brugklas%20Engels.m4a" type="audio/x-m4a">
-                    Je browser ondersteunt geen audio.
-                </audio>
-            </div>
-
-            <div class="games-section">
-                <h2>Leren</h2>
-                <div class="games-grid">
-                    <a href="woordenlijst.html" class="game-card wordlist-card">
-                        <div class="game-icon">📚</div>
-                        <h3>Woordenlijst</h3>
-                        <p>Bekijk alle woorden en zinnen</p>
-                    </a>
-                    <a href="flashcards.html" class="game-card">
-                        <div class="game-icon">🎴</div>
-                        <h3>Flashcards</h3>
-                        <p>Oefen met omdraaien</p>
-                    </a>
-                    <a href="multiple-choice.html" class="game-card">
-                        <div class="game-icon">🎯</div>
-                        <h3>Multiple Choice</h3>
-                        <p>Kies de juiste vertaling</p>
-                    </a>
-                    <a href="memory.html" class="game-card">
-                        <div class="game-icon">🧠</div>
-                        <h3>Memory</h3>
-                        <p>Match NL en EN woorden</p>
-                    </a>
-                </div>
-            </div>
-        </div>
+  <div class="les-sectie">
+    <h2>Leren</h2>
+    <div class="grid games-grid">
+      <a class="card" href="woordenlijst.html"><span class="icon">📚</span><h3>Woordenlijst</h3><p>Bekijk alle woorden en zinnen</p><span class="meta"><span class="tag">Begin hier</span><span class="go">Bekijk →</span></span></a>
+      <a class="card" href="flashcards.html"><span class="icon">🎴</span><h3>Flashcards</h3><p>Oefen met omdraaien</p><span class="meta"><span class="tag">Oefenen</span><span class="go">Start →</span></span></a>
+      <a class="card" href="multiple-choice.html"><span class="icon">🎯</span><h3>Multiple Choice</h3><p>Kies de juiste vertaling</p><span class="meta"><span class="tag">Oefenen</span><span class="go">Start →</span></span></a>
+      <a class="card" href="memory.html"><span class="icon">🧠</span><h3>Memory</h3><p>Match NL en EN woorden</p><span class="meta"><span class="tag">Oefenen</span><span class="go">Start →</span></span></a>
     </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Wychert Oskam · ArtGames</span>
+  <span><a href="/">Alle spellen</a> · <a href="/leerkrachten/">Voor leerkrachten</a> · <a href="/app/">ArtGames-app</a> · <a href="/app/privacy.html#website">Privacy</a></span>
+</div></footer>
 <script src="/assets/progress.js?v=2"></script>
 <script>
 AG.spel({ id: "engels-bk-les1", titel: "Les 1: Introductie", vak: "engels" });

@@ -4,95 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Speed Challenge - Rekenspel</title>
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <link rel="stylesheet" href="/assets/spel.css?v=1">
     <style>
-        .table-selector {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .table-btn {
-            padding: 15px;
-            font-size: 1.2em;
-            font-weight: bold;
-            background: white;
-            color: #1f63c4;
-            border: 2px solid #2f7fe8;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .table-btn:hover {
-            background: #2f7fe8;
-            color: white;
-            transform: scale(1.05);
-        }
-
-        .table-btn:active {
-            transform: scale(0.95);
-        }
-
-        .timer {
-            font-size: 2em;
-            font-weight: bold;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            margin-bottom: 20px;
-        }
-
-        .timer.warning {
-            background: rgba(255, 100, 100, 0.3);
-            animation: pulse 0.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .selection-screen {
-            text-align: center;
-        }
-
-        .selection-screen h2 {
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        .speed-game {
-            display: none;
-        }
-
-        .results-screen {
-            display: none;
-            text-align: center;
-            color: white;
-        }
-
-        .results-screen h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
-
-        .result-stat {
-            font-size: 1.3em;
-            margin: 15px 0;
-        }
-
-        .result-stat strong {
-            font-size: 1.5em;
-            color: #b3e5fc;
-        }
-
-        .play-again-btn {
-            margin-top: 30px;
-        }
+        .timer { display: inline-block; min-width: 120px; font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; background: var(--soft); border-radius: 999px; padding: 6px 22px; margin-bottom: 16px; }
+        .timer.warning { background: var(--nee-bg); color: var(--nee-ink); animation: pulse .5s infinite; }
+        @keyframes pulse { 50% { opacity: .7; } }
+        @media (prefers-reduced-motion: reduce) { .timer.warning { animation: none; } }
+        .result-stat.groot { font-size: 1.4rem; margin-top: 20px; }
     </style>
 <link rel="icon" href="/app/img/icon.png">
 <!-- meta -->
@@ -108,66 +27,59 @@
 <!-- /meta -->
 </head>
 <body>
-<a class="ag-home" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
-    <div class="game-container">
-        <a href="index.html" class="back-link">← Terug naar Home</a>
-
-        <!-- Selection Screen -->
-        <div class="selection-screen" id="selectionScreen">
-            <h1>⚡ Speed Challenge</h1>
-            <h2>Kies een tafel (1-20):</h2>
-            <div class="table-selector" id="tableSelector"></div>
-        </div>
-
-        <!-- Game Screen -->
-        <div class="speed-game" id="speedGame">
-            <h1>⚡ Speed Challenge - Tafel <span id="selectedTable">0</span></h1>
-            
-            <div class="timer" id="timer">60</div>
-
-            <div class="question-box">
-                <div class="question" id="question">0 × 0 =</div>
-                
-                <div class="input-group">
-                    <input 
-                        type="number" 
-                        id="answer-input" 
-                        placeholder="Antwoord..." 
-                        autofocus>
-                    <button id="submit-btn" onclick="submitAnswer()">OK</button>
-                </div>
-            </div>
-
-            <div class="feedback" id="feedback"></div>
-
-            <div class="stats">
-                <div class="stat">Goed: <span id="correct-count">0</span></div>
-                <div class="stat">Fout: <span id="incorrect-count">0</span></div>
-            </div>
-        </div>
-
-        <!-- Results Screen -->
-        <div class="results-screen" id="resultsScreen">
-            <h1>⚡ Speed Challenge Afgelopen!</h1>
-            
-            <div class="result-stat">
-                Goed beantwoord: <strong><span id="finalCorrect">0</span></strong>
-            </div>
-            <div class="result-stat">
-                Fout beantwoord: <strong><span id="finalIncorrect">0</span></strong>
-            </div>
-            <div class="result-stat">
-                Totaal: <strong><span id="finalTotal">0</span></strong>
-            </div>
-            <div class="result-stat" style="font-size: 1.5em; margin-top: 30px;">
-                Percentage: <strong><span id="finalPercentage">0</span>%</strong>
-            </div>
-
-            <button onclick="location.href='spel-speed.html'" class="reset-btn play-again-btn">🔄 Nog een keer</button>
-        </div>
+<div class="top reken-top">
+  <nav class="nav on-brand"><div class="wrap">
+    <a class="logo" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
+    <div class="nav-links"><a href="/leerkrachten/">Voor leerkrachten</a></div>
+  </div></nav>
+  <header class="wrap kop">
+    <div class="crumbs"><a href="/">ArtGames</a> › <a href="/rekenen/">Rekenen</a> › <a href="/rekenspel/">Grote tafels</a></div>
+    <h1>Speed Challenge</h1>
+    <p class="lead">Kies een tafel en beantwoord zoveel mogelijk sommen in 60 seconden.</p>
+  </header>
+</div>
+<main class="wrap spel-main">
+  <div class="game-container">
+    <!-- Kies een tafel -->
+    <div class="selection-screen" id="selectionScreen">
+      <h2>Kies een tafel (1-20):</h2>
+      <div class="table-selector" id="tableSelector"></div>
     </div>
 
-    <script src="src/speed.js"></script>
+    <!-- Spel -->
+    <div class="speed-game" id="speedGame">
+      <h2>⚡ Tafel <span id="selectedTable">0</span></h2>
+      <div class="timer" id="timer">60</div>
+      <div class="question-box">
+        <div class="question" id="question">0 × 0 =</div>
+        <div class="input-group">
+          <input type="number" id="answer-input" placeholder="Antwoord..." autofocus>
+          <button id="submit-btn" onclick="submitAnswer()">OK</button>
+        </div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <div class="stats">
+        <div class="stat">Goed: <span id="correct-count">0</span></div>
+        <div class="stat">Fout: <span id="incorrect-count">0</span></div>
+      </div>
+    </div>
+
+    <!-- Uitslag -->
+    <div class="results-screen" id="resultsScreen">
+      <h2>⚡ Speed Challenge afgelopen!</h2>
+      <div class="result-stat">Goed beantwoord: <strong><span id="finalCorrect">0</span></strong></div>
+      <div class="result-stat">Fout beantwoord: <strong><span id="finalIncorrect">0</span></strong></div>
+      <div class="result-stat">Totaal: <strong><span id="finalTotal">0</span></strong></div>
+      <div class="result-stat groot">Percentage: <strong><span id="finalPercentage">0</span>%</strong></div>
+      <button onclick="location.href='spel-speed.html'" class="play-again-btn">🔄 Nog een keer</button>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Wychert Oskam · ArtGames</span>
+  <span><a href="/">Alle spellen</a> · <a href="/rekenen/">Rekenen</a> · <a href="/app/privacy.html#website">Privacy</a></span>
+</div></footer>
+<script src="src/speed.js"></script>
     <script src="/assets/progress.js?v=2"></script>
     <script>
 AG.spel({ id: "rekenen-speed", titel: "Speed challenge", vak: "rekenen" });

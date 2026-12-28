@@ -4,152 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Woordenlijst - Les 1 Introductie</title>
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <link rel="stylesheet" href="/assets/spel.css?v=1">
     <style>
-        .lesson-container {
-            width: 100%;
-            max-width: 900px;
-        }
-
-        .lesson-container h1 {
-            font-size: 2.2em;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .lesson-container .subtitle {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1em;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .category {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .category h2 {
-            color: #1f63c4;
-            font-size: 1.4em;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e8f5e9;
-        }
-
-        .category-icon {
-            margin-right: 10px;
-        }
-
-        .word-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 10px;
-        }
-
-        .word-item {
-            background: #f5f5f5;
-            padding: 12px 15px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .word-en {
-            font-weight: bold;
-            color: #1f63c4;
-        }
-
-        .word-nl {
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        .verb-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 10px;
-        }
-
-        .verb-item {
-            background: #f5f5f5;
-            padding: 12px 15px;
-            border-radius: 8px;
-        }
-
-        .verb-base {
-            font-weight: bold;
-            color: #1f63c4;
-            font-size: 1.1em;
-        }
-
-        .verb-forms {
-            color: #666;
-            font-size: 0.85em;
-            margin-top: 5px;
-        }
-
-        .verb-nl {
-            color: #888;
-            font-size: 0.85em;
-            font-style: italic;
-        }
-
-        .sentence-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .sentence-list li {
-            background: #f5f5f5;
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 8px;
-        }
-
-        .sentence-en {
-            font-weight: bold;
-            color: #1f63c4;
-        }
-
-        .sentence-nl {
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        .opposites-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 10px;
-        }
-
-        .opposite-item {
-            background: #f5f5f5;
-            padding: 12px 15px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .opposite-pair {
-            font-weight: bold;
-            color: #1f63c4;
-        }
-
-        .opposite-vs {
-            color: #999;
-            margin: 0 8px;
-        }
-
-        .opposite-nl {
-            color: #666;
-            font-size: 0.85em;
-        }
+        .woordenlijst .category { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px; }
+        .woordenlijst .category h2 { font-size: 1.25rem; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+        .category-icon { margin-right: 10px; }
+        .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+        .verb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+        .opposites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+        .word-item, .opposite-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .word-item, .verb-item, .opposite-item, .sentence-list li { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+        .word-en, .verb-base, .sentence-en, .opposite-pair { font-weight: 800; color: var(--blue); }
+        .verb-base { font-size: 1.08rem; }
+        .word-nl, .sentence-nl, .opposite-nl, .verb-forms, .verb-nl { color: var(--muted); font-size: .9rem; }
+        .verb-forms { margin-top: 4px; }
+        .verb-nl { font-style: italic; }
+        .opposite-vs { color: var(--muted); margin: 0 6px; }
+        .sentence-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+        @media (max-width: 400px) { .word-grid, .verb-grid, .opposites-grid { grid-template-columns: 1fr; } }
     </style>
 <link rel="icon" href="/app/img/icon.png">
 <!-- meta -->
@@ -165,322 +38,330 @@
 <!-- /meta -->
 </head>
 <body>
-<a class="ag-home" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
-    <div class="game-container">
-        <a href="index.html" class="back-link">← Terug naar Les 1</a>
-        <div class="lesson-container">
-            <h1>Woordenlijst</h1>
-            <p class="subtitle">Alle woorden en zinnen van Les 1: Introductie</p>
+<div class="top">
+  <nav class="nav on-brand"><div class="wrap">
+    <a class="logo" href="/"><img src="/app/img/icon.png" alt="">ArtGames</a>
+    <div class="nav-links"><a class="pill" href="/app/">📱 De app</a></div>
+  </div></nav>
+  <header class="wrap kop">
+    <div class="crumbs"><a href="/">ArtGames</a> › <a href="/engels/">Engels</a> › <a href="/engels/brugklas/">Brugklas</a> › <a href="/engels/brugklas/les1/">Les 1</a></div>
+    <h1>Woordenlijst</h1>
+    <p class="lead">Alle woorden en zinnen van Les 1: Introductie.</p>
+  </header>
+</div>
+<main class="wrap spel-main woordenlijst">
 
-            <!-- Persoonlijke voornaamwoorden -->
-            <div class="category">
-                <h2><span class="category-icon">👤</span>Persoonlijke voornaamwoorden</h2>
-                <div class="word-grid">
-                    <div class="word-item">
-                        <span class="word-en">I</span>
-                        <span class="word-nl">Ik</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">You</span>
-                        <span class="word-nl">Jij / Je</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">He</span>
-                        <span class="word-nl">Hij</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">She</span>
-                        <span class="word-nl">Zij (vrouw)</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">It</span>
-                        <span class="word-nl">Het</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">We</span>
-                        <span class="word-nl">Wij</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">They</span>
-                        <span class="word-nl">Zij (meervoud)</span>
-                    </div>
-                </div>
+    <!-- Persoonlijke voornaamwoorden -->
+    <div class="category">
+        <h2><span class="category-icon">👤</span>Persoonlijke voornaamwoorden</h2>
+        <div class="word-grid">
+            <div class="word-item">
+                <span class="word-en">I</span>
+                <span class="word-nl">Ik</span>
             </div>
-
-            <!-- Vraagwoorden -->
-            <div class="category">
-                <h2><span class="category-icon">❓</span>Vraagwoorden (Question words)</h2>
-                <div class="word-grid">
-                    <div class="word-item">
-                        <span class="word-en">Who</span>
-                        <span class="word-nl">Wie</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">What</span>
-                        <span class="word-nl">Wat</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Where</span>
-                        <span class="word-nl">Waar</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">When</span>
-                        <span class="word-nl">Wanneer</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Why</span>
-                        <span class="word-nl">Waarom</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">How</span>
-                        <span class="word-nl">Hoe</span>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">You</span>
+                <span class="word-nl">Jij / Je</span>
             </div>
-
-            <!-- Verbindingswoorden -->
-            <div class="category">
-                <h2><span class="category-icon">🔗</span>Verbindingswoorden (Connecting words)</h2>
-                <div class="word-grid">
-                    <div class="word-item">
-                        <span class="word-en">And</span>
-                        <span class="word-nl">En</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">But</span>
-                        <span class="word-nl">Maar</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Because</span>
-                        <span class="word-nl">Omdat</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Also</span>
-                        <span class="word-nl">Ook</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Then</span>
-                        <span class="word-nl">Toen / Dan</span>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">He</span>
+                <span class="word-nl">Hij</span>
             </div>
-
-            <!-- Hoeveelheden -->
-            <div class="category">
-                <h2><span class="category-icon">📊</span>Hoeveelheden (Quantities)</h2>
-                <div class="word-grid">
-                    <div class="word-item">
-                        <span class="word-en">Some</span>
-                        <span class="word-nl">Sommige / Wat</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Any</span>
-                        <span class="word-nl">Iets / Enige</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Many</span>
-                        <span class="word-nl">Veel (telbaar)</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Much</span>
-                        <span class="word-nl">Veel (ontelbaar)</span>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">She</span>
+                <span class="word-nl">Zij (vrouw)</span>
             </div>
-
-            <!-- Tijd en Plaats -->
-            <div class="category">
-                <h2><span class="category-icon">📍</span>Tijd en Plaats (Prepositions)</h2>
-                <div class="word-grid">
-                    <div class="word-item">
-                        <span class="word-en">In</span>
-                        <span class="word-nl">In</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">On</span>
-                        <span class="word-nl">Op</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Under</span>
-                        <span class="word-nl">Onder</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Next to</span>
-                        <span class="word-nl">Naast</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">At</span>
-                        <span class="word-nl">Bij / Aan</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Today</span>
-                        <span class="word-nl">Vandaag</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Tomorrow</span>
-                        <span class="word-nl">Morgen</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Yesterday</span>
-                        <span class="word-nl">Gisteren</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Now</span>
-                        <span class="word-nl">Nu</span>
-                    </div>
-                    <div class="word-item">
-                        <span class="word-en">Later</span>
-                        <span class="word-nl">Later</span>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">It</span>
+                <span class="word-nl">Het</span>
             </div>
-
-            <!-- Tegenstellingen -->
-            <div class="category">
-                <h2><span class="category-icon">↔️</span>Tegenstellingen (Opposites)</h2>
-                <div class="opposites-grid">
-                    <div class="opposite-item">
-                        <span>
-                            <span class="opposite-pair">Big</span>
-                            <span class="opposite-vs">↔</span>
-                            <span class="opposite-pair">Small</span>
-                        </span>
-                        <span class="opposite-nl">Groot ↔ Klein</span>
-                    </div>
-                    <div class="opposite-item">
-                        <span>
-                            <span class="opposite-pair">Happy</span>
-                            <span class="opposite-vs">↔</span>
-                            <span class="opposite-pair">Sad</span>
-                        </span>
-                        <span class="opposite-nl">Blij ↔ Verdrietig</span>
-                    </div>
-                    <div class="opposite-item">
-                        <span>
-                            <span class="opposite-pair">Easy</span>
-                            <span class="opposite-vs">↔</span>
-                            <span class="opposite-pair">Difficult</span>
-                        </span>
-                        <span class="opposite-nl">Makkelijk ↔ Moeilijk</span>
-                    </div>
-                    <div class="opposite-item">
-                        <span>
-                            <span class="opposite-pair">Fast</span>
-                            <span class="opposite-vs">↔</span>
-                            <span class="opposite-pair">Slow</span>
-                        </span>
-                        <span class="opposite-nl">Snel ↔ Langzaam</span>
-                    </div>
-                    <div class="opposite-item">
-                        <span>
-                            <span class="opposite-pair">Cheap</span>
-                            <span class="opposite-vs">↔</span>
-                            <span class="opposite-pair">Expensive</span>
-                        </span>
-                        <span class="opposite-nl">Goedkoop ↔ Duur</span>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">We</span>
+                <span class="word-nl">Wij</span>
             </div>
-
-            <!-- Onregelmatige werkwoorden -->
-            <div class="category">
-                <h2><span class="category-icon">📝</span>Onregelmatige werkwoorden</h2>
-                <div class="verb-grid">
-                    <div class="verb-item">
-                        <div class="verb-base">To be</div>
-                        <div class="verb-forms">was/were — been</div>
-                        <div class="verb-nl">zijn</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To have</div>
-                        <div class="verb-forms">had — had</div>
-                        <div class="verb-nl">hebben</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To go</div>
-                        <div class="verb-forms">went — gone</div>
-                        <div class="verb-nl">gaan</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To see</div>
-                        <div class="verb-forms">saw — seen</div>
-                        <div class="verb-nl">zien</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To do</div>
-                        <div class="verb-forms">did — done</div>
-                        <div class="verb-nl">doen</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To eat</div>
-                        <div class="verb-forms">ate — eaten</div>
-                        <div class="verb-nl">eten</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To drink</div>
-                        <div class="verb-forms">drank — drunk</div>
-                        <div class="verb-nl">drinken</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To make</div>
-                        <div class="verb-forms">made — made</div>
-                        <div class="verb-nl">maken</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To write</div>
-                        <div class="verb-forms">wrote — written</div>
-                        <div class="verb-nl">schrijven</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To read</div>
-                        <div class="verb-forms">read — read ⚠️</div>
-                        <div class="verb-nl">lezen (let op uitspraak!)</div>
-                    </div>
-                    <div class="verb-item">
-                        <div class="verb-base">To come</div>
-                        <div class="verb-forms">came — come</div>
-                        <div class="verb-nl">komen</div>
-                    </div>
-                </div>
+            <div class="word-item">
+                <span class="word-en">They</span>
+                <span class="word-nl">Zij (meervoud)</span>
             </div>
-
-            <!-- Basiszinnen -->
-            <div class="category">
-                <h2><span class="category-icon">💬</span>Basiszinnen</h2>
-                <ul class="sentence-list">
-                    <li>
-                        <span class="sentence-en">I am...</span>
-                        <span class="sentence-nl">— Ik ben...</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">I have...</span>
-                        <span class="sentence-nl">— Ik heb...</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">I like...</span>
-                        <span class="sentence-nl">— Ik hou van... / Ik vind ... leuk</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">Do you like...?</span>
-                        <span class="sentence-nl">— Hou jij van...? / Vind jij ... leuk?</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">My name is...</span>
-                        <span class="sentence-nl">— Mijn naam is...</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">I live in...</span>
-                        <span class="sentence-nl">— Ik woon in...</span>
-                    </li>
-                    <li>
-                        <span class="sentence-en">I am ... years old.</span>
-                        <span class="sentence-nl">— Ik ben ... jaar oud.</span>
-                    </li>
-                </ul>
-            </div>
-
         </div>
     </div>
+
+    <!-- Vraagwoorden -->
+    <div class="category">
+        <h2><span class="category-icon">❓</span>Vraagwoorden (Question words)</h2>
+        <div class="word-grid">
+            <div class="word-item">
+                <span class="word-en">Who</span>
+                <span class="word-nl">Wie</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">What</span>
+                <span class="word-nl">Wat</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Where</span>
+                <span class="word-nl">Waar</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">When</span>
+                <span class="word-nl">Wanneer</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Why</span>
+                <span class="word-nl">Waarom</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">How</span>
+                <span class="word-nl">Hoe</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verbindingswoorden -->
+    <div class="category">
+        <h2><span class="category-icon">🔗</span>Verbindingswoorden (Connecting words)</h2>
+        <div class="word-grid">
+            <div class="word-item">
+                <span class="word-en">And</span>
+                <span class="word-nl">En</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">But</span>
+                <span class="word-nl">Maar</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Because</span>
+                <span class="word-nl">Omdat</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Also</span>
+                <span class="word-nl">Ook</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Then</span>
+                <span class="word-nl">Toen / Dan</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hoeveelheden -->
+    <div class="category">
+        <h2><span class="category-icon">📊</span>Hoeveelheden (Quantities)</h2>
+        <div class="word-grid">
+            <div class="word-item">
+                <span class="word-en">Some</span>
+                <span class="word-nl">Sommige / Wat</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Any</span>
+                <span class="word-nl">Iets / Enige</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Many</span>
+                <span class="word-nl">Veel (telbaar)</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Much</span>
+                <span class="word-nl">Veel (ontelbaar)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tijd en Plaats -->
+    <div class="category">
+        <h2><span class="category-icon">📍</span>Tijd en Plaats (Prepositions)</h2>
+        <div class="word-grid">
+            <div class="word-item">
+                <span class="word-en">In</span>
+                <span class="word-nl">In</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">On</span>
+                <span class="word-nl">Op</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Under</span>
+                <span class="word-nl">Onder</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Next to</span>
+                <span class="word-nl">Naast</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">At</span>
+                <span class="word-nl">Bij / Aan</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Today</span>
+                <span class="word-nl">Vandaag</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Tomorrow</span>
+                <span class="word-nl">Morgen</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Yesterday</span>
+                <span class="word-nl">Gisteren</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Now</span>
+                <span class="word-nl">Nu</span>
+            </div>
+            <div class="word-item">
+                <span class="word-en">Later</span>
+                <span class="word-nl">Later</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tegenstellingen -->
+    <div class="category">
+        <h2><span class="category-icon">↔️</span>Tegenstellingen (Opposites)</h2>
+        <div class="opposites-grid">
+            <div class="opposite-item">
+                <span>
+                    <span class="opposite-pair">Big</span>
+                    <span class="opposite-vs">↔</span>
+                    <span class="opposite-pair">Small</span>
+                </span>
+                <span class="opposite-nl">Groot ↔ Klein</span>
+            </div>
+            <div class="opposite-item">
+                <span>
+                    <span class="opposite-pair">Happy</span>
+                    <span class="opposite-vs">↔</span>
+                    <span class="opposite-pair">Sad</span>
+                </span>
+                <span class="opposite-nl">Blij ↔ Verdrietig</span>
+            </div>
+            <div class="opposite-item">
+                <span>
+                    <span class="opposite-pair">Easy</span>
+                    <span class="opposite-vs">↔</span>
+                    <span class="opposite-pair">Difficult</span>
+                </span>
+                <span class="opposite-nl">Makkelijk ↔ Moeilijk</span>
+            </div>
+            <div class="opposite-item">
+                <span>
+                    <span class="opposite-pair">Fast</span>
+                    <span class="opposite-vs">↔</span>
+                    <span class="opposite-pair">Slow</span>
+                </span>
+                <span class="opposite-nl">Snel ↔ Langzaam</span>
+            </div>
+            <div class="opposite-item">
+                <span>
+                    <span class="opposite-pair">Cheap</span>
+                    <span class="opposite-vs">↔</span>
+                    <span class="opposite-pair">Expensive</span>
+                </span>
+                <span class="opposite-nl">Goedkoop ↔ Duur</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onregelmatige werkwoorden -->
+    <div class="category">
+        <h2><span class="category-icon">📝</span>Onregelmatige werkwoorden</h2>
+        <div class="verb-grid">
+            <div class="verb-item">
+                <div class="verb-base">To be</div>
+                <div class="verb-forms">was/were — been</div>
+                <div class="verb-nl">zijn</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To have</div>
+                <div class="verb-forms">had — had</div>
+                <div class="verb-nl">hebben</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To go</div>
+                <div class="verb-forms">went — gone</div>
+                <div class="verb-nl">gaan</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To see</div>
+                <div class="verb-forms">saw — seen</div>
+                <div class="verb-nl">zien</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To do</div>
+                <div class="verb-forms">did — done</div>
+                <div class="verb-nl">doen</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To eat</div>
+                <div class="verb-forms">ate — eaten</div>
+                <div class="verb-nl">eten</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To drink</div>
+                <div class="verb-forms">drank — drunk</div>
+                <div class="verb-nl">drinken</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To make</div>
+                <div class="verb-forms">made — made</div>
+                <div class="verb-nl">maken</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To write</div>
+                <div class="verb-forms">wrote — written</div>
+                <div class="verb-nl">schrijven</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To read</div>
+                <div class="verb-forms">read — read ⚠️</div>
+                <div class="verb-nl">lezen (let op uitspraak!)</div>
+            </div>
+            <div class="verb-item">
+                <div class="verb-base">To come</div>
+                <div class="verb-forms">came — come</div>
+                <div class="verb-nl">komen</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Basiszinnen -->
+    <div class="category">
+        <h2><span class="category-icon">💬</span>Basiszinnen</h2>
+        <ul class="sentence-list">
+            <li>
+                <span class="sentence-en">I am...</span>
+                <span class="sentence-nl">— Ik ben...</span>
+            </li>
+            <li>
+                <span class="sentence-en">I have...</span>
+                <span class="sentence-nl">— Ik heb...</span>
+            </li>
+            <li>
+                <span class="sentence-en">I like...</span>
+                <span class="sentence-nl">— Ik hou van... / Ik vind ... leuk</span>
+            </li>
+            <li>
+                <span class="sentence-en">Do you like...?</span>
+                <span class="sentence-nl">— Hou jij van...? / Vind jij ... leuk?</span>
+            </li>
+            <li>
+                <span class="sentence-en">My name is...</span>
+                <span class="sentence-nl">— Mijn naam is...</span>
+            </li>
+            <li>
+                <span class="sentence-en">I live in...</span>
+                <span class="sentence-nl">— Ik woon in...</span>
+            </li>
+            <li>
+                <span class="sentence-en">I am ... years old.</span>
+                <span class="sentence-nl">— Ik ben ... jaar oud.</span>
+            </li>
+        </ul>
+    </div>
+</main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Wychert Oskam · ArtGames</span>
+  <span><a href="/">Alle spellen</a> · <a href="/leerkrachten/">Voor leerkrachten</a> · <a href="/app/">ArtGames-app</a> · <a href="/app/privacy.html#website">Privacy</a></span>
+</div></footer>
 <script src="/assets/progress.js?v=2"></script>
 <script>
 AG.spel({ id: "engels-bk-les1-woordenlijst", titel: "Les 1 · Woordenlijst", vak: "engels" });
