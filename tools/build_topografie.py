@@ -58,6 +58,7 @@ def pagina(gid, map_, naam, titel, uitleg, n_plaatsen, n_etappes):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-itunes-app" content="app-id=6843003888">
 <title>{e(kop)}: topo oefenen op de kaart | ArtGames</title>
 <meta name="description" content="{e(beschrijving)}">
 <link rel="canonical" href="https://artgames.nl/topografie/{map_}/">
