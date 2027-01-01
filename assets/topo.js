@@ -53,6 +53,7 @@
     rings.forEach(function (r) { r.forEach(function (q) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }); });
     return [x0, y0, x1 - x0, y1 - y0];
   }
+  function oppervlak(r) { var a = 0; for (var i = 0; i < r.length; i++) { var p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; }
   function padVan(rings) { return rings.map(function (r) { return "M" + r.map(function (q) { return q[0] + " " + q[1]; }).join("L") + "Z"; }).join(""); }
   function lijnPad(lijnen) { return (lijnen || []).map(function (l) { return "M" + l.map(function (q) { return q[0] + " " + q[1]; }).join("L"); }).join(""); }
   function cirkelPad(c) { var x = c[0], y = c[1], r = c[2]; return "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z"; }
@@ -63,9 +64,13 @@
     var k = { naam: naam, w: d.breedte, h: d.hoogte, groot: naam === "europa" || naam === "wereld" || naam === "vs", fijn: naam === "wereld", byId: {} };
     function vlakken(laag) {
       return (d.lagen[laag] || []).map(function (it) {
-        var rings = [], buiten = [];
-        (it.vorm || []).forEach(function (poly) { poly.forEach(function (r, i) { rings.push(r); if (i === 0) buiten.push(r); }); });
-        var v = { id: it.id, naam: it.naam, kleur: it.kleur, rings: rings, buiten: buiten, d: padVan(rings), bbox: vak(rings) };
+        var rings = [], buiten = [], dik = [], dun = [];
+        // Kleine stukjes (de Waddeneilanden) krijgen een dunne zijkant en rand, anders zie je alleen klei.
+        (it.vorm || []).forEach(function (poly) {
+          var klein = poly[0] && oppervlak(poly[0]) < 2500;
+          poly.forEach(function (r, i) { rings.push(r); if (i === 0) buiten.push(r); (klein ? dun : dik).push(r); });
+        });
+        var v = { id: it.id, naam: it.naam, kleur: it.kleur, rings: rings, buiten: buiten, d: padVan(rings), dikD: padVan(dik), dunD: padVan(dun), bbox: vak(rings) };
         return v;
       });
     }
@@ -76,7 +81,7 @@
     k.panelen = d.panelen || [];
     k.land = k.provincies.map(function (v) { return v.d; }).join("");
     if (d.beeld) k.kader = d.beeld.slice();
-    else { var b = vak([].concat.apply([], k.provincies.map(function (v) { return v.rings; }))); k.kader = [b[0] - b[2] * 0.04, b[1] - b[3] * 0.03, b[2] * 1.08, b[3] * 1.06]; }
+    else { var b = vak([].concat.apply([], k.provincies.map(function (v) { return v.rings; }))); k.kader = [b[0] - b[2] * 0.04, b[1] - b[3] * 0.07, b[2] * 1.08, b[3] * 1.10]; }  // boven extra zee voor de Waddeneilanden
     return k;
   }
   /** Een punt binnen het vlak: zwaartepunt van de grootste ring, of het dichtste punt erbinnen. */
@@ -359,9 +364,12 @@
     s.push('<path class="tk-surf" d="' + k.land + '" fill="none" stroke="rgba(255,255,255,' + (k.fijn ? ".45" : ".55") + ')" stroke-linejoin="round" vector-effect="non-scaling-stroke"' + (k.fijn ? "" : ' filter="url(#tk-blur)"') + "/>");
     // Eerst alle zijkanten, dan alle bovenkanten: één stuk klei
     s.push('<g class="tk-zij"' + (k.fijn ? "" : ' filter="url(#tk-schaduw)"') + ">");
-    k.provincies.forEach(function (v) { s.push('<path data-id="' + v.id + '" d="' + v.d + '" fill-rule="evenodd"/>'); });
+    k.provincies.forEach(function (v) { s.push('<path data-id="' + v.id + '" d="' + v.dikD + '" fill-rule="evenodd"/>'); });
+    s.push('</g><g class="tk-zijdun">');
+    k.provincies.forEach(function (v) { if (v.dunD) s.push('<path data-id="' + v.id + '" d="' + v.dunD + '" fill-rule="evenodd"/>'); });
     s.push('</g><g class="tk-boven">');
-    k.provincies.forEach(function (v) { s.push('<path data-id="' + v.id + '" d="' + v.d + '" fill-rule="evenodd" stroke="#fff" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'); });
+    k.provincies.forEach(function (v) { s.push('<path data-id="' + v.id + '" d="' + v.dikD + '" fill-rule="evenodd" stroke="#fff" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'); });
+    k.provincies.forEach(function (v) { if (v.dunD) s.push('<path data-dun="' + v.id + '" d="' + v.dunD + '" fill-rule="evenodd" stroke="#fff" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'); });
     s.push('</g><g class="tk-op"></g>');
     k.water.forEach(function (v) { s.push('<path d="' + v.d + '" fill-rule="evenodd" fill="' + K.water + '" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'); });
     if (k.rivieren) {
@@ -375,7 +383,10 @@
     var self = this;
     this.zij = {}; this.boven = {};
     this.svg.querySelectorAll(".tk-zij path").forEach(function (p) { self.zij[p.getAttribute("data-id")] = p; });
-    this.svg.querySelectorAll(".tk-boven path").forEach(function (p) { self.boven[p.getAttribute("data-id")] = p; });
+    this.zijdun = {}; this.bovendun = {};
+    this.svg.querySelectorAll(".tk-boven path[data-id]").forEach(function (p) { self.boven[p.getAttribute("data-id")] = p; });
+    this.svg.querySelectorAll(".tk-boven path[data-dun]").forEach(function (p) { self.bovendun[p.getAttribute("data-dun")] = p; });
+    this.svg.querySelectorAll(".tk-zijdun path").forEach(function (p) { self.zijdun[p.getAttribute("data-id")] = p; });
     this.q = function (c) { return self.svg.querySelector(c); };
     this.gebouwd = true;
     this.kleuren = {};
@@ -395,7 +406,7 @@
     // Losse vakken (Caribisch Nederland) en namen: klein, dus gewoon opnieuw
     this.q(".tk-panelen").innerHTML = k.panelen.map(function (p) {
       return '<rect x="' + (p[0] + 4) + '" y="' + (p[1] + 4) + '" width="' + (p[2] - 8) + '" height="' + (p[3] - 8) + '" rx="' + 18 * u + '" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>' +
-        '<text x="' + (p[0] + p[2] / 2) + '" y="' + (p[1] - 10 * u) + '" text-anchor="middle" font-size="' + 12 * u + '" font-weight="800" fill="' + K.inkt + '" fill-opacity=".55">' + esc(p[4]) + "</text>";
+        (k.naam === "vs" ? "" : '<text x="' + (p[0] + p[2] / 2) + '" y="' + (p[1] - 10 * u) + '" text-anchor="middle" font-size="' + 12 * u + '" font-weight="800" fill="' + K.inkt + '" fill-opacity=".55">' + esc(p[4]) + "</text>");  // bij de VS is de naam het antwoord
     }).join("");
     this.q(".tk-namen").innerHTML = o.namen && k.naam === "nederland" ?
       '<text x="748" y="1075" font-size="' + 12 * u + '" font-weight="900" letter-spacing="' + 1.5 * u + '" fill="' + K.inkt + '" fill-opacity=".28">DUITSLAND</text>' +
@@ -403,6 +414,7 @@
       '<text x="150" y="330" text-anchor="middle" font-size="' + 17 * u + '" font-style="italic" font-family="Georgia,serif" fill="#fff" fill-opacity=".9">Noordzee</text>' : "";
     this.q(".tk-surf").setAttribute("stroke-width", k.fijn ? Math.min(6, Math.max(3, 6 * b[4])) : Math.max(8, 12 * b[4]));
     this.q(".tk-zij").setAttribute("transform", "translate(0 " + diepte + ")");
+    this.q(".tk-zijdun").setAttribute("transform", "translate(0 " + Math.min(diepte, 1.5 * u) + ")");
     // Alleen kleuren aanpassen die veranderd zijn
     k.provincies.forEach(function (v) {
       var c = kleurVan(v), vlak = sets.gekend[v.id] ? c : sets.bezig[v.id] ? pastel(c) : K.mist;
@@ -410,6 +422,8 @@
         self.kleuren[v.id] = vlak;
         self.boven[v.id].setAttribute("fill", vlak);
         self.zij[v.id].setAttribute("fill", donker(vlak, sets.gekend[v.id] ? 0.72 : 0.84));
+        if (self.bovendun[v.id]) self.bovendun[v.id].setAttribute("fill", vlak);
+        if (self.zijdun[v.id]) self.zijdun[v.id].setAttribute("fill", donker(vlak, sets.gekend[v.id] ? 0.72 : 0.84));
       }
     });
     if (this.rand !== rand) { this.rand = rand; k.provincies.forEach(function (v) { self.boven[v.id].setAttribute("stroke-width", rand); }); }
@@ -631,7 +645,8 @@
         // Binnen een vingertop is goed, als er niets van dezelfde soort dichterbij ligt (Waal of Maas).
         var d = vormAfstand(v.vorm, q) * sch;
         var ander = Math.min.apply(null, [Infinity].concat(G.plaatsen.filter(function (x) { return x.id !== v.id && x.kaart === v.kaart && klasse(x.soort) === klasse(v.soort) && x.vorm && !ONZICHTBAAR[x.soort]; }).map(function (x) { return vormAfstand(x.vorm, q) * sch; })));
-        goed = d === 0 || (d <= 22 && d < ander);
+        // Eilanden zijn smal: daar telt een hele vingertop ernaast.
+        goed = d === 0 || (d <= (v.soort === "eiland" ? 30 : 22) && d < ander);
         bijna = !goed && d <= 50;
       } else if (punt(v)) {
         // Een tik telt voor de dichtstbijzijnde stip, als die binnen een vingertop ligt.
